@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
-import 'ui/core/widgets/app_shell.dart';
+import 'ui/features/auth/phone_number_entry_screen.dart';
 
 void main() {
   runApp(const FreshFreezeApp());
@@ -17,7 +17,9 @@ class FreshFreezeApp extends StatelessWidget {
       title: 'Fresh Freeze',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const AppShell(),
+      // TEMPORARY DEVELOPMENT PREVIEW: launches into auth flow.
+      // Remove when proper navigation is implemented in Unit 002/003.
+      home: const PhoneNumberEntryScreen(),
     );
   }
 }

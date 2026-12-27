@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:freshfreeze/core/theme/app_theme.dart';
 import 'package:freshfreeze/main.dart';
 import 'package:freshfreeze/ui/core/widgets/app_shell.dart';
+import 'package:freshfreeze/ui/features/auth/phone_number_entry_screen.dart';
 
 void main() {
   testWidgets('Fresh Freeze application starts successfully', (
@@ -11,8 +12,8 @@ void main() {
   ) async {
     await tester.pumpWidget(const FreshFreezeApp());
 
-    expect(find.byType(AppShell), findsOneWidget);
-    expect(find.text('Home'), findsWidgets);
+    // TEMPORARY PREVIEW: app launches into auth flow.
+    expect(find.byType(PhoneNumberEntryScreen), findsOneWidget);
   });
 
   testWidgets('Fresh Freeze uses Material 3', (

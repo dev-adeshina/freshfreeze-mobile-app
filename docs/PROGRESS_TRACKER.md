@@ -6,9 +6,10 @@
 |---|---|
 | Project Name | Fresh Freeze |
 | Project Type | Flutter Mobile Application |
-| Current Phase | Documentation and Planning |
+| Current Phase | Documentation, SDD Review and Planning |
 | Current Parent Unit | 001 — Overall Application UI |
-| Current Sub-Unit | Not started |
+| Current Sub-Unit | 001.001 — Application Foundation and Theme |
+| Current Activity | Reviewing the first sub-unit specification |
 | Overall Project Status | Preparation and SDD Setup |
 | Last Updated | 2026-12-27 |
 
@@ -21,12 +22,14 @@
 | Needs Review | Work is ready for review or verification. |
 | Awaiting Approval | User approval is required before proceeding. |
 | Blocked | Work cannot proceed because of an unresolved dependency. |
-| Completed | The work has met its requirements and has been verified. |
-| Deferred | The work has intentionally been postponed. |
+| Completed | Work has met its requirements and has been verified. |
+| Deferred | Work has intentionally been postponed. |
 
 For specifications, Completed means the specification has been reviewed and approved.
 
 For implementation tasks, Completed means the implementation meets its acceptance criteria and has been verified.
+
+A draft specification is not approved simply because it has been created.
 
 ---
 
@@ -56,11 +59,48 @@ For implementation tasks, Completed means the implementation meets its acceptanc
 | `PROJECT_OVERVIEW.md` | Completed | Project purpose, scope, features and business requirements |
 | `ARCHITECTURE.md` | Completed | Application architecture and technology decisions |
 | `UI_CONTEXT.md` | Completed | Approved design system and UI guidance |
-| `PROGRESS_TRACKER.md` | In Progress | Updating to include SDD workflow |
+| `PROGRESS_TRACKER.md` | In Progress | Updating as the project progresses |
 | `CODING_STANDARDS.md` | Needs Review | Revised version prepared; confirm it is saved |
 | `AI_WORKFLOW_RULES.md` | Needs Review | Revised SDD workflow version prepared; confirm it is saved |
 | `AGENTS.md` | Completed | Revised version saved |
-| `specs/README.md` | Needs Review | SDD specification structure and conventions |
+| `specs/README.md` | Completed | Specification directory guidance |
+| `specs/INDEX.md` | Completed | Index of parent units and sub-unit specifications |
+| `specs/SPECIFICATION_TEMPLATE.md` | Completed | Standard specification template |
+
+### Specification Package
+
+The initial SDD roadmap package has been extracted and inserted into the project.
+
+| Item | Count | Status |
+|---|---:|---|
+| Supporting Markdown documents | 3 | Completed |
+| Parent-unit plans | 5 | Drafted |
+| Sub-unit specifications | 53 | Drafted |
+| Total Markdown files | 61 | Created |
+
+The specifications are located under:
+
+```text
+specs/
+├── README.md
+├── INDEX.md
+├── SPECIFICATION_TEMPLATE.md
+└── units/
+    ├── 001-overall-application-ui.md
+    ├── 001.001-application-foundation-and-theme.md
+    ├── ...
+    ├── 002-ui-interactions-and-application-state.md
+    ├── ...
+    ├── 003-api-integration.md
+    ├── ...
+    ├── 004-validation-and-testing.md
+    ├── ...
+    └── 005-refinement-and-release-preparation.md
+```
+
+The ellipses above represent the remaining files, not missing specifications.
+
+**Important:** The package provides an initial roadmap. All parent and sub-unit specifications remain drafts until individually reviewed and approved.
 
 ---
 
@@ -74,7 +114,7 @@ For implementation tasks, Completed means the implementation meets its acceptanc
 | Dart MCP configuration | Completed | Configured in `.kilo/kilo.json` |
 | Root `mcp.json` | Needs Review | Purpose and usage outside Kilo Code remain unconfirmed |
 | Custom AI agents | Deferred | No custom agents currently configured |
-| SDD workflow | In Progress | Documentation and specification workflow being established |
+| SDD workflow | In Progress | Roadmap and draft specifications created; approval process underway |
 
 ### Installed Skills
 
@@ -110,17 +150,20 @@ The following 25 skills are available:
 
 ## 5. Specification-Driven Development Plan
 
-Development will follow five parent units. Each parent unit can contain multiple smaller sub-units.
+Development will follow five parent units. Each parent unit contains smaller, independently specified sub-units.
 
 Sub-units must be completed sequentially within their parent unit. The next parent unit must not begin implementation until the current parent unit has been completed and reviewed.
 
-| Unit | Focus | Status |
-|---|---|---|
-| 001 | Overall Application UI | Not Started |
-| 002 | UI Interactions and Application State | Not Started |
-| 003 | API Integration | Not Started |
-| 004 | Validation and Testing | Not Started |
-| 005 | Refinement and Release Preparation | Not Started |
+| Unit | Focus | Sub-Units | Status |
+|---|---|---:|---|
+| 001 | Overall Application UI | 15 | In Progress — specification review |
+| 002 | UI Interactions and Application State | 11 | Not Started — implementation pending |
+| 003 | API Integration | 13 | Not Started — implementation pending |
+| 004 | Validation and Testing | 7 | Not Started — implementation pending |
+| 005 | Refinement and Release Preparation | 7 | Not Started — implementation pending |
+| **Total** | | **53** | |
+
+The sub-unit counts represent the current roadmap and may be revised through an explicit specification update.
 
 ### Unit 001 — Overall Application UI
 
@@ -152,14 +195,19 @@ The unit covers:
 - Do not implement full business operations during this unit.
 - Screens and controls should communicate the intended design without prematurely implementing later-unit behaviour.
 
+**Sub-unit roadmap:**
+
+| Sub-Unit Range | Count | Status |
+|---|---:|---|
+| 001.001–001.015 | 15 | Drafted; review and approval pending |
+
+The current sub-unit is:
+
 | Sub-Unit | Specification | Status |
 |---|---|---|
-| 001.001 | Not yet defined | Not Started |
-| 001.002 | Not yet defined | Not Started |
-| 001.003 | Not yet defined | Not Started |
-| Additional sub-units | To be defined as needed | Not Started |
+| 001.001 | Application Foundation and Theme | Awaiting Review |
 
-The sub-units above are placeholders for planning. They are not approved specifications or implementation tasks.
+Only the current sub-unit should be prepared for implementation. Later sub-units remain in the roadmap until their turn.
 
 ### Unit 002 — UI Interactions and Application State
 
@@ -178,9 +226,7 @@ Expected areas include:
 
 Real API integration remains outside this unit unless explicitly approved.
 
-| Sub-Unit | Specification | Status |
-|---|---|---|
-| To be defined | To be defined | Not Started |
+**Sub-unit roadmap:** 11 draft specifications created. Review and approval will follow Unit 001 completion.
 
 ### Unit 003 — API Integration
 
@@ -201,9 +247,7 @@ Expected areas include:
 - Quotation requests.
 - API error and response handling.
 
-| Sub-Unit | Specification | Status |
-|---|---|---|
-| To be defined | To be defined | Not Started |
+**Sub-unit roadmap:** 13 draft specifications created. Implementation must wait until Unit 002 is completed and reviewed.
 
 ### Unit 004 — Validation and Testing
 
@@ -223,9 +267,7 @@ Expected areas include:
 
 Testing and verification must still happen during earlier units. Unit 004 is the dedicated overall validation phase, not permission to postpone all testing until then.
 
-| Sub-Unit | Specification | Status |
-|---|---|---|
-| To be defined | To be defined | Not Started |
+**Sub-unit roadmap:** 7 draft specifications created. Implementation must wait until Unit 003 is completed and reviewed.
 
 ### Unit 005 — Refinement and Release Preparation
 
@@ -243,9 +285,7 @@ Expected areas include:
 - Final documentation.
 - Release readiness checks.
 
-| Sub-Unit | Specification | Status |
-|---|---|---|
-| To be defined | To be defined | Not Started |
+**Sub-unit roadmap:** 7 draft specifications created. Implementation must wait until Unit 004 is completed and reviewed.
 
 ---
 
@@ -257,15 +297,22 @@ Specifications must be drafted, reviewed and explicitly approved before they are
 
 | Specification Item | Status | Notes |
 |---|---|---|
-| SDD methodology | In Progress | Defined in project instructions |
-| Specification directory structure | Needs Review | Establish under `specs/` |
-| Specification template | Not Started | To be established |
-| Unit 001 breakdown | Not Started | Divide the overall UI into manageable sub-units |
-| Unit 001 specifications | Not Started | Draft and approve sequentially |
-| Unit 002 planning | Not Started | Can be planned ahead; implementation must wait |
-| Unit 003 planning | Not Started | Can be planned ahead; implementation must wait |
-| Unit 004 planning | Not Started | Can be planned ahead; implementation must wait |
-| Unit 005 planning | Not Started | Can be planned ahead; implementation must wait |
+| SDD methodology | Completed | Defined in project instructions |
+| Specification directory structure | Completed | Created under `specs/` |
+| Specification README | Completed | `specs/README.md` |
+| Specification index | Completed | `specs/INDEX.md` |
+| Specification template | Completed | `specs/SPECIFICATION_TEMPLATE.md` |
+| Parent-unit plans | Completed | Five initial plans created; approval remains pending |
+| Unit 001 sub-unit breakdown | Completed | 15 draft sub-units |
+| Unit 002 sub-unit breakdown | Completed | 11 draft sub-units |
+| Unit 003 sub-unit breakdown | Completed | 13 draft sub-units |
+| Unit 004 sub-unit breakdown | Completed | 7 draft sub-units |
+| Unit 005 sub-unit breakdown | Completed | 7 draft sub-units |
+| Unit 001 specifications | In Progress | 15 drafts created; sequential review pending |
+| Unit 002 specifications | Needs Review | Drafts created; review deferred until their turn |
+| Unit 003 specifications | Needs Review | Drafts created; review deferred until their turn |
+| Unit 004 specifications | Needs Review | Drafts created; review deferred until their turn |
+| Unit 005 specifications | Needs Review | Drafts created; review deferred until their turn |
 
 ### Specification Approval Rules
 
@@ -279,6 +326,8 @@ Specifications must be drafted, reviewed and explicitly approved before they are
 AI must never approve its own specification.
 
 No sub-unit may be skipped, silently combined, or marked complete without satisfying its acceptance criteria.
+
+Planning future units does not authorize their implementation ahead of schedule.
 
 ---
 
@@ -304,7 +353,7 @@ No sub-unit may be skipped, silently combined, or marked complete without satisf
 
 | Item | Status | Notes |
 |---|---|---|
-| Flutter theme implementation | Not Started | Based on approved design system |
+| Flutter theme implementation | Not Started | Covered by 001.001 |
 | Shared typography styles | Not Started | |
 | Reusable buttons | Not Started | |
 | Reusable text fields | Not Started | |
@@ -358,6 +407,8 @@ These are known items that may affect later implementation. They should be resol
 | Offline caching requirements | Needs Review | Confirm expected offline behaviour |
 | Rider contact information | Needs Review | Confirm whether and how customer-facing contact details are exposed |
 | Root `mcp.json` purpose | Needs Review | Determine whether another tool uses this configuration |
+| Inter font asset availability | Needs Review | Verify font asset source before implementation |
+| Material 3 theme setting | Needs Review | Resolve through 001.001 review |
 
 ---
 
@@ -366,12 +417,13 @@ These are known items that may affect later implementation. They should be resol
 | Milestone | Description | Status |
 |---|---|---|
 | M1 | Development environment and project documentation | In Progress |
-| M2 | SDD structure and initial specifications | In Progress |
-| M3 | Unit 001 — Overall Application UI | Not Started |
-| M4 | Unit 002 — UI Interactions and Application State | Not Started |
-| M5 | Unit 003 — API Integration | Not Started |
-| M6 | Unit 004 — Validation and Testing | Not Started |
-| M7 | Unit 005 — Refinement and Release Preparation | Not Started |
+| M2 | SDD structure and initial specification roadmap | Completed |
+| M3 | Review and approval of Unit 001 specifications | In Progress |
+| M4 | Unit 001 — Overall Application UI implementation | Not Started |
+| M5 | Unit 002 — UI Interactions and Application State | Not Started |
+| M6 | Unit 003 — API Integration | Not Started |
+| M7 | Unit 004 — Validation and Testing | Not Started |
+| M8 | Unit 005 — Refinement and Release Preparation | Not Started |
 
 ---
 
@@ -381,14 +433,16 @@ Work should proceed in this order:
 
 1. Confirm the revised `AI_WORKFLOW_RULES.md` is saved.
 2. Confirm the revised `CODING_STANDARDS.md` is saved.
-3. Create and confirm the `specs/` directory structure and `specs/README.md`.
-4. Review this updated progress tracker.
-5. Verify Git repository status and ignore rules.
-6. Confirm the initial Flutter application launches successfully on the Pixel 7 emulator.
-7. Establish the specification template.
-8. Begin breaking Unit 001 — Overall Application UI into manageable sub-units.
-9. Draft and review the first Unit 001 specification.
-10. Begin implementation only after the first specification is explicitly approved.
+3. Verify Git repository status and ignore rules.
+4. Confirm the initial Flutter application launches successfully on the Pixel 7 emulator.
+5. Review the Unit 001 parent plan.
+6. Review `001.001 — Application Foundation and Theme`.
+7. Resolve the open questions in that specification.
+8. Update the specification to reflect agreed decisions.
+9. Obtain explicit user approval for 001.001.
+10. Begin implementation only after approval.
+11. Verify the implementation against its acceptance criteria.
+12. Update the tracker and proceed to the next sub-unit.
 
 ---
 
@@ -404,6 +458,8 @@ Work should proceed in this order:
 - Record blockers and unresolved decisions instead of making assumptions.
 - Keep this tracker consistent with `AGENTS.md`, `AI_WORKFLOW_RULES.md`, and the approved specifications.
 - Update the current parent unit and sub-unit as work progresses.
+- Drafting future specifications does not mean they are approved or ready for implementation.
+- Only work on the current approved sub-unit unless the user explicitly authorizes otherwise.
 
 ---
 

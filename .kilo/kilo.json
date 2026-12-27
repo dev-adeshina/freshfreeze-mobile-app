@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "dart": {
+      "type": "local",
+      "command": ["mcp-server", "--experimental-mcp-server"],
+      "enabled": true,
+      "timeout": 30000
+    }
+  }
+}

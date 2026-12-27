@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_text_field.dart';
+import 'otp_verification_screen.dart';
 
 /// Phone-number entry screen for customer authentication.
 ///
@@ -99,7 +100,17 @@ class _PhoneNumberEntryScreenState extends State<PhoneNumberEntryScreen> {
               const SizedBox(height: 24),
               AppButton(
                 label: 'Continue',
-                onPressed: _hasPhone ? () {} : null,
+                // TEMPORARY DEVELOPMENT PREVIEW: navigates to OTP screen.
+                // Remove when proper navigation is implemented in Unit 002/003.
+                onPressed: _hasPhone
+                    ? () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const OtpVerificationScreen(),
+                          ),
+                        );
+                      }
+                    : null,
               ),
               const SizedBox(height: 16),
               Text(

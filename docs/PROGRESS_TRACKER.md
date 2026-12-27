@@ -8,8 +8,8 @@
 | Project Type | Flutter Mobile Application |
 | Current Phase | Documentation, SDD Review and Planning |
 | Current Parent Unit | 001 — Overall Application UI |
-| Current Sub-Unit | 001.003 — Application Shell and Navigation Presentation |
-| Current Activity | Ready to begin sub-unit 001.004 — Authentication Screens UI |
+| Current Sub-Unit | 001.004 — Authentication Screens UI |
+| Current Activity | Ready to begin sub-unit 001.005 — Home Screen UI |
 | Overall Project Status | Preparation and SDD Setup |
 | Last Updated | 2026-12-27 |
 
@@ -208,6 +208,7 @@ The current sub-unit is:
 | 001.001 | Application Foundation and Theme | Completed |
 | 001.002 | Shared UI Components | Completed |
 | 001.003 | Application Shell and Navigation Presentation | Completed |
+| 001.004 | Authentication Screens UI | Completed |
 
 Only the current sub-unit should be prepared for implementation. Later sub-units remain in the roadmap until their turn.
 
@@ -310,7 +311,7 @@ Specifications must be drafted, reviewed and explicitly approved before they are
 | Unit 003 sub-unit breakdown | Completed | 13 draft sub-units |
 | Unit 004 sub-unit breakdown | Completed | 7 draft sub-units |
 | Unit 005 sub-unit breakdown | Completed | 7 draft sub-units |
-| Unit 001 specifications | In Progress | 001.001, 001.002, 001.003 Completed (accepted); remaining 12 drafts pending review |
+| Unit 001 specifications | In Progress | 001.001–001.004 Completed (accepted); remaining 11 drafts pending review |
 | Unit 002 specifications | Needs Review | Drafts created; review deferred until their turn |
 | Unit 003 specifications | Needs Review | Drafts created; review deferred until their turn |
 | Unit 004 specifications | Needs Review | Drafts created; review deferred until their turn |
@@ -365,6 +366,7 @@ Planning future units does not authorize their implementation ahead of schedule.
 | Shared loading and empty states | Not Started | |
 | Shared error states | Not Started | |
 | App shell and navigation presentation | Completed | Implemented in 001.003; accepted by project owner |
+| Authentication screens | Completed | Implemented in 001.004; accepted by project owner |
 | Feature screens | Not Started | To be handled through Unit 001 sub-units |
 
 ---
@@ -434,9 +436,9 @@ These are known items that may affect later implementation. They should be resol
 
 Work should proceed in this order:
 
-1. Review `001.004 — Authentication Screens UI` specification.
-2. Obtain project-owner approval for 001.004 before implementation.
-3. Implement 001.004 only after approval.
+1. Review `001.005 — Home Screen UI` specification.
+2. Obtain project-owner approval for 001.005 before implementation.
+3. Implement 001.005 only after approval.
 4. Continue through remaining Unit 001 sub-units in sequence.
 
 ---

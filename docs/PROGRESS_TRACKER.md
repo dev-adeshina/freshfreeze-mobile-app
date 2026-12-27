@@ -9,7 +9,7 @@
 | Current Phase | Documentation, SDD Review and Planning |
 | Current Parent Unit | 001 — Overall Application UI |
 | Current Sub-Unit | 001.001 — Application Foundation and Theme |
-| Current Activity | Reviewing the first sub-unit specification |
+| Current Activity | Ready to begin sub-unit 001.002 — Shared UI Components |
 | Overall Project Status | Preparation and SDD Setup |
 | Last Updated | 2026-12-27 |
 
@@ -156,7 +156,7 @@ Sub-units must be completed sequentially within their parent unit. The next pare
 
 | Unit | Focus | Sub-Units | Status |
 |---|---|---:|---|
-| 001 | Overall Application UI | 15 | In Progress — specification review |
+| 001 | Overall Application UI | 15 | In Progress — implementation |
 | 002 | UI Interactions and Application State | 11 | Not Started — implementation pending |
 | 003 | API Integration | 13 | Not Started — implementation pending |
 | 004 | Validation and Testing | 7 | Not Started — implementation pending |
@@ -205,7 +205,7 @@ The current sub-unit is:
 
 | Sub-Unit | Specification | Status |
 |---|---|---|
-| 001.001 | Application Foundation and Theme | Awaiting Review |
+| 001.001 | Application Foundation and Theme | Completed |
 
 Only the current sub-unit should be prepared for implementation. Later sub-units remain in the roadmap until their turn.
 
@@ -308,7 +308,7 @@ Specifications must be drafted, reviewed and explicitly approved before they are
 | Unit 003 sub-unit breakdown | Completed | 13 draft sub-units |
 | Unit 004 sub-unit breakdown | Completed | 7 draft sub-units |
 | Unit 005 sub-unit breakdown | Completed | 7 draft sub-units |
-| Unit 001 specifications | In Progress | 15 drafts created; sequential review pending |
+| Unit 001 specifications | In Progress | 001.001 Completed (accepted); remaining 14 drafts pending review |
 | Unit 002 specifications | Needs Review | Drafts created; review deferred until their turn |
 | Unit 003 specifications | Needs Review | Drafts created; review deferred until their turn |
 | Unit 004 specifications | Needs Review | Drafts created; review deferred until their turn |
@@ -353,7 +353,7 @@ Planning future units does not authorize their implementation ahead of schedule.
 
 | Item | Status | Notes |
 |---|---|---|
-| Flutter theme implementation | Not Started | Covered by 001.001 |
+| Flutter theme implementation | Completed | Implemented in 001.001; accepted by project owner |
 | Shared typography styles | Not Started | |
 | Reusable buttons | Not Started | |
 | Reusable text fields | Not Started | |
@@ -431,18 +431,10 @@ These are known items that may affect later implementation. They should be resol
 
 Work should proceed in this order:
 
-1. Confirm the revised `AI_WORKFLOW_RULES.md` is saved.
-2. Confirm the revised `CODING_STANDARDS.md` is saved.
-3. Verify Git repository status and ignore rules.
-4. Confirm the initial Flutter application launches successfully on the Pixel 7 emulator.
-5. Review the Unit 001 parent plan.
-6. Review `001.001 — Application Foundation and Theme`.
-7. Resolve the open questions in that specification.
-8. Update the specification to reflect agreed decisions.
-9. Obtain explicit user approval for 001.001.
-10. Begin implementation only after approval.
-11. Verify the implementation against its acceptance criteria.
-12. Update the tracker and proceed to the next sub-unit.
+1. Review `001.002 — Shared UI Components` specification.
+2. Obtain project-owner approval for 001.002 before implementation.
+3. Implement 001.002 only after approval.
+4. Continue through remaining Unit 001 sub-units in sequence.
 
 ---
 

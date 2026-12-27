@@ -59,10 +59,15 @@ Complete the following sub-units in numerical order. This table is a planning in
 
 ## 7. Exit Conditions
 
-- Every mandatory child specification in this unit has been implemented, verified and accepted.
-- Required tests for the unit have been completed.
+- Every mandatory child specification in this unit has been implemented according to its approved requirements.
+- Every implemented sub-unit has satisfied its acceptance criteria and passed the required verification.
+- Required UI-level tests and checks have been completed throughout the unit.
+- The complete customer-facing UI is consistent with the approved design system and relevant UI references.
+- No real API integration or production business operations have been introduced.
 - Blocking defects and unresolved dependencies are documented.
-- The user has reviewed the unit completion summary.
+- The user has reviewed and accepted the unit completion summary.
+
+Approval of all child specifications alone does not mean Unit 001 is complete. Completion requires implementation, verification and user acceptance.
 
 ## 8. Dependencies and Open Decisions
 

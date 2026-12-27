@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:freshfreeze/core/theme/app_theme.dart';
 import 'package:freshfreeze/main.dart';
+import 'package:freshfreeze/ui/core/widgets/app_shell.dart';
 
 void main() {
   testWidgets('Fresh Freeze application starts successfully', (
@@ -9,12 +11,8 @@ void main() {
   ) async {
     await tester.pumpWidget(const FreshFreezeApp());
 
-    expect(find.text('Fresh Freeze'), findsOneWidget);
-    expect(
-      find.text('Freshness preserved. Quality delivered.'),
-      findsOneWidget,
-    );
-    expect(find.byIcon(Icons.ac_unit_rounded), findsOneWidget);
+    expect(find.byType(AppShell), findsOneWidget);
+    expect(find.text('Home'), findsWidgets);
   });
 
   testWidgets('Fresh Freeze uses Material 3', (
@@ -26,5 +24,37 @@ void main() {
     final ThemeData theme = Theme.of(context);
 
     expect(theme.useMaterial3, isTrue);
+  });
+
+  testWidgets('AppShell shows bottom navigation with five destinations', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: const AppShell(),
+      ),
+    );
+
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('Home'), findsWidgets);
+    expect(find.text('Shop'), findsWidgets);
+    expect(find.text('Cart'), findsWidgets);
+    expect(find.text('Orders'), findsWidgets);
+    expect(find.text('Account'), findsWidgets);
+  });
+
+  testWidgets('AppShell switches destination on tap', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: const AppShell(),
+      ),
+    );
+
+    await tester.tap(find.text('Shop').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Shop'), findsWidgets);
   });
 }

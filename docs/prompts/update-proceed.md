@@ -1,9 +1,9 @@
 # FRESH FREEZE — IMPLEMENTATION CONTINUATION PROMPT
-## Assignment: 001.013 — Notifications UI
+## Assignment: 001.014 — Quotation Requests UI
 
 You are continuing implementation work in the existing Fresh Freeze Flutter repository.
 
-This prompt is an execution instruction for **only Specification 001.013**. Follow the approved specification and all repository-level instructions. Do not treat this prompt as permission to expand scope, bypass verification gates, overwrite unrelated work, commit, or push.
+This prompt is an execution instruction for **only Specification 001.014**. Follow the approved specification and all repository-level instructions. Do not treat this prompt as permission to expand scope, bypass verification gates, overwrite unrelated work, commit, or push.
 
 ---
 
@@ -18,21 +18,21 @@ Mandatory rules:
 3. Treat the approved specification as the source of truth for this assignment.
 4. Preserve existing architecture, design-system conventions, coding standards and working configuration.
 5. Preserve all existing user changes and unrelated work.
-6. Do not invent requirements, notification fields, categories, priority levels, timestamps or product behaviour.
-7. Do not implement functionality outside 001.013.
+6. Do not invent quotation fields, status labels, confirmation wording, prices, calculations, policies or product behaviour.
+7. Do not implement functionality outside 001.014.
 8. Do not claim that tests, analysis or manual verification passed unless actually performed.
 9. Do not commit or push unless the user separately and explicitly authorizes that action.
-10. Stop after completing or reaching a blocker for 001.013. Do not proceed to another sub-unit.
+10. Stop after completing or reaching a blocker for 001.014. Do not proceed to another sub-unit.
 
 ## 2. ASSIGNMENT AND APPROVAL
 
 ### 2.1 Assigned specification
 
-- Specification ID: `001.013`
-- Title: `Notifications UI`
+- Specification ID: `001.014`
+- Title: `Quotation Requests UI`
 - Parent unit: `001 — Overall Application UI`
 - Approved specification path in the working repository:
-  `docs/specs/units/001.013-notifications-ui.md`
+  `docs/specs/units/001.014-quotation-requests-ui.md`
 - Parent specification:
   `docs/specs/units/001-overall-application-ui.md`
 
@@ -41,13 +41,11 @@ The approved specification is authorized by explicit user approval, subject to a
 ### 2.2 Scope summary
 
 Implement only the presentation layer for:
-- In-app notification list using clearly identified mock data.
-- Read and unread visual states.
-- Priority/category indicators only where supported by approved references or authoritative project documentation.
-- Notification detail or expanded-content presentation using only supported fields.
-- Timestamps or relative-time labels only where supported by references and available mock data.
-- Empty state, and loading state only where supported.
-- Visual-only notification affordances where supported, without state changes or navigation.
+- Quotation request form using fields supported by approved references or authoritative project requirements.
+- Static request summary/preview using clearly identified mock data.
+- Illustrative confirmation visual state only.
+- Quotation history and static status examples only where approved requirements and references support them.
+- Existing approved navigation affordances where supported, without submission-triggered navigation.
 - Responsive presentation consistent with the existing design system.
 
 ### 2.3 Dependencies and project inputs
@@ -60,20 +58,20 @@ Independently inspect and verify:
 - `docs/UI_CONTEXT.md`
 - `docs/CODING_STANDARDS.md`
 - `docs/AI_WORKFLOW_RULES.md`
-- `001.011` and `001.012` for potentially relevant presentation conventions only; do not assume either is a prerequisite unless repository documentation confirms it.
 
-Do not infer that a dependency is complete, approved or applicable. Record its actual status and relevance. If a blocking dependency is missing or unresolved, stop the affected work and report the blocker rather than guessing.
+Verify the quotation scope in `docs/PROJECT_OVERVIEW.md`. Do not infer that a dependency is complete, approved or applicable. Record its actual status and relevance. If a blocking dependency or project input is missing or unresolved, stop the affected work and report the blocker rather than guessing.
 
 ### 2.4 Approval boundary
 
-Approval applies only to 001.013 as documented. It does not authorize:
-- Push notification registration, permissions, device tokens or provider setup.
-- Receiving or processing remote/push notifications through a production service.
-- Read/unread state mutation or persistence.
-- Notification deletion, bulk actions or notification-management operations.
-- Deep-linking, notification routing or navigation triggered by a notification.
-- API or backend integration, production data access or persistence.
-- Background notification services, scheduled notifications or real-time updates.
+Approval applies only to 001.014 as documented. It does not authorize:
+- Real quotation-request submission, transmission or receipt.
+- Quote generation, quote acceptance, quote negotiation or quotation lifecycle processing.
+- Pricing calculations, estimates, totals, discounts, taxes, delivery charges or other financial/business calculations.
+- Form submission, business-rule validation, request persistence or production data access.
+- Editing, updating, deleting or cancelling submitted quotation requests.
+- Live quotation history retrieval, status updates, polling, streaming or real-time tracking.
+- API calls, backend communication, staff workflows or administrative quotation operations.
+- Authentication/account operations or functionality belonging to another unit.
 - Work on another specification.
 
 ## 3. REQUIRED INITIAL INSPECTION
@@ -82,11 +80,11 @@ Before editing:
 
 1. Inspect repository root, current branch, working tree and project structure.
 2. Read `AGENTS.md` and all applicable nested agent instructions.
-3. Read the approved 001.013 specification from the repository.
+3. Read the approved 001.014 specification from the repository.
 4. Read the parent unit specification and relevant dependency specifications.
 5. Read the relevant project documentation listed in Section 2.3.
-6. Inspect existing notification-related screens, navigation, shared components, theme/design tokens, mock-data conventions and tests.
-7. Identify the existing progress-tracker format and current status of 001.013.
+6. Inspect existing quotation-related screens, forms, summaries, confirmation patterns, navigation, shared components, theme/design tokens, mock-data conventions and tests.
+7. Identify the existing progress-tracker format and current status of 001.014.
 8. Identify any uncommitted user changes. Do not overwrite, discard, reset, stash, reformat or otherwise disturb them.
 9. Confirm the current branch and repository workflow. Do not switch branches without explicit authorization.
 
@@ -101,13 +99,13 @@ Create a concise implementation plan based on repository evidence. If the approv
 - Do not create commits or push changes unless separately and explicitly authorized.
 - Avoid unrelated refactoring, dependency changes and formatting churn.
 - Inspect diffs before reporting completion.
-- Keep all changes focused on 001.013.
+- Keep all changes focused on 001.014.
 
 If the repository's required workflow conflicts with these safeguards, stop and report the conflict.
 
 ## 5. SPECIFICATION REVIEW AND TRACEABILITY
 
-Review all eight functional requirements and eight acceptance criteria in the approved specification.
+Review all five functional requirements and eight acceptance criteria in the approved specification.
 
 Create an internal or documented traceability mapping from each requirement to:
 - The screen/component or presentation element that satisfies it.
@@ -117,14 +115,14 @@ Create an internal or documented traceability mapping from each requirement to:
 Resolve the six open questions only from approved references, existing project documentation or established implementation patterns. Do not invent answers.
 
 The open questions are:
-- Q-001: Supported notification categories or priority levels.
-- Q-002: Fields shown in each notification item.
-- Q-003: Fields shown in expanded or detailed content.
-- Q-004: Visual treatment distinguishing read and unread notifications.
-- Q-005: Whether timestamps or relative-time labels are supported.
-- Q-006: Supported empty and loading states.
+- Q-001: Supported quotation request form fields.
+- Q-002: Supported information shown in the static request summary.
+- Q-003: Supported wording and visual elements for the illustrative confirmation state.
+- Q-004: Whether quotation history and status presentation are supported.
+- Q-005: Supported status labels and visual treatments, if history/status is in scope.
+- Q-006: Existing approved navigation pattern for the quotation screens.
 
-If an answer cannot be established without an unsupported assumption, record it as unresolved and request clarification before implementing the affected element.
+If an answer cannot be established without an unsupported assumption, record it as unresolved and request clarification before implementing the affected element. Do not treat a future API contract as permission to implement integration.
 
 ## 6. VISUAL REFERENCE INSPECTION
 
@@ -153,14 +151,12 @@ Implement only the presentation scope defined in the approved specification.
 ### 7.1 Allowed presentation work
 
 Where supported by approved references and project documentation:
-- In-app notification list.
-- Read and unread visual states.
-- Priority/category indicators.
-- Notification detail or expanded-content presentation.
-- Notification timestamps or relative-time labels.
-- Empty state.
-- Loading state only where supported.
-- Visual-only notification interaction affordances, without state changes or navigation.
+- Quotation request form layout and supported fields.
+- Visual presentation of form controls.
+- Static request summary/preview using clearly identified mock data.
+- Illustrative confirmation visual state.
+- Quotation history and static status examples only where supported.
+- Existing approved navigation affordances, without submission-triggered or status-triggered navigation.
 - Responsive layout and visual adaptation.
 
 Use existing shared components, theme values and design tokens wherever possible.
@@ -170,116 +166,123 @@ Use existing shared components, theme values and design tokens wherever possible
 All content and states must remain presentation-only.
 
 Do not implement:
-- Push notification registration, permissions, device tokens or provider setup.
-- Receiving or processing remote/push notifications through a production service.
-- Read/unread state updates, mutation or persistence.
-- Notification deletion, bulk actions or notification-management operations.
-- Deep-linking, notification routing or navigation triggered by a notification.
-- API calls, backend communication, production data access or persistence.
-- Background notification services, scheduled notifications or real-time updates.
+- Real request submission, transmission or receipt.
+- Quote generation, quote acceptance, quote negotiation or quotation lifecycle processing.
+- Pricing calculations, estimates, totals, discounts, taxes, delivery charges or other financial/business calculations.
+- Form submission or business-rule validation.
+- Request persistence or production data access.
+- Editing, updating, deleting or cancelling submitted quotation requests.
+- Live history retrieval, status updates, polling, streaming or real-time tracking.
+- API calls, backend communication, staff workflows or administrative quotation operations.
+- Authentication/account operations or functionality belonging to another unit.
 
-A row, button, chip or other control may communicate an intended capability visually, but it must not perform an excluded operation. Do not create misleading interactions that imply notification state has changed or an action has occurred.
+A field, button, card or other control may communicate an intended capability visually, but it must not perform an excluded operation. Do not create misleading interactions that imply a request was submitted, a quotation was generated or a status was updated.
 
-### 7.3 Read/unread and priority presentation
+### 7.3 Form and request summary
 
-- Use static, clearly identified mock notification data.
-- Distinguish read and unread states visually only.
-- Do not mutate or persist read/unread state.
-- Show priority/category indicators only when supported by approved references or authoritative project documentation.
-- Do not invent notification categories, priority levels, fields or timestamps.
+- Use only fields supported by approved references or authoritative project documentation.
+- Do not invent required/optional rules, validation rules, policies or field semantics.
+- Controls must not submit, persist or perform business-rule validation.
+- Use clearly identified mock data for the summary.
+- Display only supported summary information.
+- Do not calculate or display derived prices, totals, estimates, discounts, taxes, delivery charges or other business values.
 
-### 7.4 Detail, timestamps and empty states
+### 7.4 Confirmation, history and status presentation
 
-- Present only fields supported by approved references or authoritative project documentation.
-- Show timestamps or relative-time labels only where supported and use mock values.
-- Implement empty and loading states only to the extent supported by approved references or project documentation.
-- Do not imply live retrieval or remote updates.
+- Confirmation is an illustrative visual state only.
+- Do not generate a real request ID, receipt, quote number or claim that a request was received.
+- Include quotation history/status screens only if approved references or authoritative project requirements support them.
+- Any history entries and status labels must be static mock examples.
+- Do not imply live retrieval, lifecycle processing, status changes or real-time tracking.
+- Use only existing approved navigation patterns where supported; do not trigger navigation as a consequence of a simulated submission or status action.
 
 ## 8. DATA, ARCHITECTURE AND DEPENDENCIES
 
-- Use clearly identified mock/sample notification data only.
-- Do not use real customer, personal or notification information.
-- Do not add push registration, remote notification processing, API, backend, persistence or production data dependencies.
-- Do not introduce unnecessary packages.
-- Do not modify architecture or shared components beyond what is necessary and justified for this scope.
-- Keep mock data and presentation components organized according to existing project conventions.
-- Record any missing contract, field, category, priority definition or configuration as an open question or blocker.
+- Use clearly identified mock quotation data only for visual presentation.
+- Do not use real customer, personal, request or quotation data.
+- Preserve the existing architecture and design-system conventions.
+- Do not add dependencies unless essential, justified and permitted by the approved scope.
+- Do not add API clients, repositories, services, persistence layers or backend integration for quotation operations.
+- Do not modify unrelated modules or project configuration.
+- Record unresolved dependency, field, status or design questions as blockers.
+- If project documentation contradicts the approved presentation-only scope, stop and report the conflict rather than expanding scope.
 
 ## 9. TESTING AND VERIFICATION
 
-Perform and record actual outcomes.
+Perform and record verification appropriate to the repository and changed code.
 
 At minimum, where applicable:
+
 1. Run `flutter analyze`.
 2. Run relevant existing Flutter tests.
-3. Add or update tests for the changed presentation components and visual-only behaviour.
-4. Verify the notification list and details/expanded-content presentation using the available emulator/device or project-supported UI test setup.
-5. Verify read/unread visual distinction and supported priority/category indicators.
-6. Verify supported empty/loading states and timestamps.
-7. Verify visual-only affordances do not mutate or persist notification state or trigger navigation.
-8. Verify no push, remote notification, API, backend, persistence or background-service integration was introduced.
-9. Inspect changed files and final diffs for unrelated modifications.
+3. Add or update tests for changed presentation code.
+4. Verify the quotation form layout and supported fields against approved references.
+5. Verify form controls do not submit, validate business rules or persist data.
+6. Verify the request summary uses only supported mock information and performs no business calculations.
+7. Verify the confirmation state is illustrative and does not imply a real submission or receipt.
+8. Verify history/status examples are included only when supported and remain static.
+9. Verify no API, backend, persistence, staff workflow or production business operation was introduced.
+10. Perform emulator/device visual verification when available and appropriate.
+11. Inspect the final diff for unrelated or accidental changes.
 
-If a command cannot run, record the exact command, the reason and the resulting limitation. Never report an unperformed check as passed.
+Do not claim a command passed unless it was run and its actual result was checked. Record unavailable tools, blocked tests and skipped manual checks accurately.
 
 ## 10. PROGRESS TRACKER
 
-Inspect `docs/PROGRESS_TRACKER.md` and follow its existing format and workflow.
+Inspect the existing `docs/PROGRESS_TRACKER.md` format and update it only according to the repository's established workflow.
 
-- Update only the 001.013 entry and only when supported by actual verified progress.
-- Do not mark the unit Completed merely because implementation work has been written.
-- Do not mark acceptance criteria passed without evidence.
-- Keep implementation status, test results and outstanding blockers accurate.
-- Do not change unrelated tracker entries.
+- Update only the 001.014 entry and directly relevant status fields.
+- Do not mark the unit Completed merely because code has been written.
+- Mark criteria passed only when verified with evidence.
+- Preserve the tracker structure and unrelated entries.
+- Record blockers and unresolved questions accurately.
+- Do not claim user acceptance; leave that status pending until the user explicitly accepts the completed work.
 
-## 11. COMMIT AND PUSH AUTHORIZATION
+## 11. COMPLETION REPORT
 
-No commit or push is authorized by this prompt.
+Provide a concise completion report containing:
 
-Do not:
-- Create commits.
-- Push branches or tags.
-- Open or merge pull requests.
-- Rewrite Git history.
-- Change branches.
+1. Summary of implemented presentation work.
+2. Files created or modified.
+3. Dependency and project-document verification results.
+4. Visual reference folders inspected and any missing/ambiguous references.
+5. Traceability status for FR-001 through FR-005.
+6. Results for AC-001 through AC-008, with evidence.
+7. Tests and commands run, including actual outcomes.
+8. Manual emulator/device verification performed or not performed.
+9. Confirmation that no real submission, quote generation, pricing calculations, persistence, API/backend integration or production business operations were introduced.
+10. Outstanding blockers, assumptions or open questions.
+11. Progress-tracker changes.
+12. Git status and confirmation that no commit or push was performed unless separately authorized.
 
-These actions require separate, explicit user authorization.
+Do not overstate completion. If a blocker prevents safe implementation, report the completed safe portion and the blocker, and leave the affected criteria incomplete.
 
-## 12. COMPLETION REPORT
+## 12. STOP CONDITIONS
 
-When implementation is complete, provide a concise report containing:
+Stop the affected work and request clarification if:
+- The approved specification is missing, materially different or not approved in the repository.
+- A required dependency is missing or its status blocks implementation.
+- Required visual references are missing or materially ambiguous.
+- A form field, summary item, confirmation detail, status label or navigation pattern cannot be established from approved sources.
+- Project documentation conflicts with the approved scope.
+- Implementation would require real submission, business validation, pricing calculations, persistence, API/backend integration or production business operations.
+- Existing user changes or repository integrity could be put at risk.
 
-1. Assignment: `001.013 — Notifications UI`.
-2. Files created or modified and the purpose of each.
-3. Summary of implemented screens/components.
-4. Confirmation that implementation remained presentation-only.
-5. Dependency and open-question resolution summary.
-6. Visual-reference inspection summary.
-7. Test and verification commands with actual outcomes.
-8. Acceptance-criteria table for AC-001 through AC-008, with Passed/Failed/Blocked and evidence.
-9. Progress-tracker changes.
-10. Remaining issues, blockers or deferred items.
-11. Confirmation that no commit or push was made.
+Do not guess or silently broaden scope to work around a blocker.
 
-Do not claim full completion if any mandatory acceptance criterion is failed, blocked or unverified.
+## 13. GIT AND DELIVERY AUTHORIZATION
 
-## 13. IMPORTANT RESTRICTIONS
-
-- This assignment is limited to 001.013.
-- Do not implement push notification registration, permissions, remote notification processing or provider integration.
-- Do not mutate or persist read/unread notification state.
-- Do not implement notification deletion, bulk actions or notification-management operations.
-- Do not implement deep-linking, notification routing or notification-triggered navigation.
-- Do not add API/backend integration, production data access or persistence.
-- Do not add background notification services, scheduled notifications or real-time updates.
-- Do not use real customer or notification data.
-- Do not invent categories, priority levels, fields, timestamps, states or visual decisions.
-- Do not modify unrelated files or user work.
-- Do not commit or push without separate explicit authorization.
-- Follow repository instructions and all verification gates.
+- No commit is authorized by this prompt.
+- No push is authorized by this prompt.
+- Do not commit or push unless the user separately and explicitly authorizes the specific action.
+- Do not switch branches without explicit authorization.
+- Do not discard or overwrite user changes.
+- Report the final branch and working-tree status.
 
 ## 14. FINAL INSTRUCTION
 
-Complete only the approved 001.013 presentation work, or stop and report any blocker that prevents safe implementation. Update the progress tracker accurately, provide the completion report required by Section 12, and then stop.
+Complete only **001.014 — Quotation Requests UI**.
 
-Do not begin 001.014 or any other unit. Wait for the user's next explicit instruction.
+Follow the approved specification, inspect all required project materials and references, implement only the supported presentation layer, verify the result, update the progress tracker accurately and provide the completion report.
+
+Then stop and wait for the user's next instruction. Do not begin 001.015 or any other sub-unit.

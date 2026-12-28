@@ -8,8 +8,8 @@
 | Project Type | Flutter Mobile Application |
 | Current Phase | Documentation, SDD Review and Planning |
 | Current Parent Unit | 001 — Overall Application UI |
-| Current Sub-Unit | 001.009 — Cart Screen UI |
-| Current Activity | Implemented 001.009; static analysis passes; existing tests pass (15 pass) |
+| Current Sub-Unit | 001.010 — Checkout and Payment Screens UI |
+| Current Activity | Implemented 001.010; static analysis passes; existing tests pass (15 pass) |
 | Overall Project Status | Preparation and SDD Setup |
 | Last Updated | 2026-12-28 |
 
@@ -214,6 +214,7 @@ The current sub-unit is:
 | 001.007 | Product Details UI | Implemented |
 | 001.008 | Promotional Packages UI | Implemented |
 | 001.009 | Cart Screen UI | Implemented |
+| 001.010 | Checkout and Payment Screens UI | Implemented |
 
 Only the current sub-unit should be prepared for implementation. Later sub-units remain in the roadmap until their turn.
 
@@ -316,7 +317,7 @@ Specifications must be drafted, reviewed and explicitly approved before they are
 | Unit 003 sub-unit breakdown | Completed | 13 draft sub-units |
 | Unit 004 sub-unit breakdown | Completed | 7 draft sub-units |
 | Unit 005 sub-unit breakdown | Completed | 7 draft sub-units |
-| Unit 001 specifications | In Progress | 001.001–001.009 Implemented (001.001–001.004 accepted); remaining 6 drafts pending review |
+| Unit 001 specifications | In Progress | 001.001–001.010 Implemented (001.001–001.004 accepted); remaining 5 drafts pending review |
 | Unit 002 specifications | Needs Review | Drafts created; review deferred until their turn |
 | Unit 003 specifications | Needs Review | Drafts created; review deferred until their turn |
 | Unit 004 specifications | Needs Review | Drafts created; review deferred until their turn |
@@ -376,6 +377,7 @@ Planning future units does not authorize their implementation ahead of schedule.
 | Product details UI | Implemented | Implemented in 001.007; static analysis passes; existing tests pass |
 | Promotional packages UI | Implemented | Implemented in 001.008; static analysis passes; existing tests pass |
 | Cart screen UI | Implemented | Implemented in 001.009; static analysis passes; existing tests pass |
+| Checkout and payment screens UI | Implemented | Implemented in 001.010; static analysis passes; existing tests pass |
 | Feature screens | Not Started | To be handled through Unit 001 sub-units |
 
 ---
@@ -394,7 +396,7 @@ This section tracks the major customer-facing application features. It does not 
 | Cart | Completed | Not Started | Not Started | Implemented |
 | Customer Profile | Not Started | Not Started | Not Started | Not Started |
 | Address Management | Not Started | Not Started | Not Started | Not Started |
-| Checkout | Not Started | Not Started | Not Started | Not Started |
+| Checkout | Completed | Not Started | Not Started | Implemented |
 | Payments | Not Started | Not Started | Not Started | Not Started |
 | Order History | Not Started | Not Started | Not Started | Not Started |
 | Order Details | Not Started | Not Started | Not Started | Not Started |

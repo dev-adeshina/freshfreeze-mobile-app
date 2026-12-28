@@ -8,8 +8,8 @@
 | Project Type | Flutter Mobile Application |
 | Current Phase | Documentation, SDD Review and Planning |
 | Current Parent Unit | 001 — Overall Application UI |
-| Current Sub-Unit | 001.006 — Product Catalogue UI |
-| Current Activity | Implemented 001.006; static analysis passes; widget tests written but not runnable in this environment (flutter_test resolution failure) |
+| Current Sub-Unit | 001.007 — Product Details UI |
+| Current Activity | Implemented 001.007; static analysis passes; existing tests pass (15 pass) |
 | Overall Project Status | Preparation and SDD Setup |
 | Last Updated | 2026-12-28 |
 
@@ -211,6 +211,7 @@ The current sub-unit is:
 | 001.004 | Authentication Screens UI | Completed |
 | 001.005 | Home Screen UI | Implemented |
 | 001.006 | Product Catalogue UI | Implemented |
+| 001.007 | Product Details UI | Implemented |
 
 Only the current sub-unit should be prepared for implementation. Later sub-units remain in the roadmap until their turn.
 
@@ -313,7 +314,7 @@ Specifications must be drafted, reviewed and explicitly approved before they are
 | Unit 003 sub-unit breakdown | Completed | 13 draft sub-units |
 | Unit 004 sub-unit breakdown | Completed | 7 draft sub-units |
 | Unit 005 sub-unit breakdown | Completed | 7 draft sub-units |
-| Unit 001 specifications | In Progress | 001.001–001.005 Implemented (001.001–001.004 accepted); remaining 10 drafts pending review |
+| Unit 001 specifications | In Progress | 001.001–001.007 Implemented (001.001–001.004 accepted); remaining 8 drafts pending review |
 | Unit 002 specifications | Needs Review | Drafts created; review deferred until their turn |
 | Unit 003 specifications | Needs Review | Drafts created; review deferred until their turn |
 | Unit 004 specifications | Needs Review | Drafts created; review deferred until their turn |
@@ -370,6 +371,7 @@ Planning future units does not authorize their implementation ahead of schedule.
 | App shell and navigation presentation | Completed | Implemented in 001.003; accepted by project owner |
 | Authentication screens | Completed | Implemented in 001.004; accepted by project owner |
 | Home screen UI | Implemented | Implemented in 001.005; awaiting verification and acceptance |
+| Product details UI | Implemented | Implemented in 001.007; static analysis passes; existing tests pass |
 | Feature screens | Not Started | To be handled through Unit 001 sub-units |
 
 ---
@@ -383,7 +385,7 @@ This section tracks the major customer-facing application features. It does not 
 | Authentication | Not Started | Not Started | Not Started | Not Started |
 | Home | Completed | Not Started | Not Started | Implemented |
 | Product Catalogue | Completed | Not Started | Not Started | Implemented |
-| Product Details | Not Started | Not Started | Not Started | Not Started |
+| Product Details | Completed | Not Started | Not Started | Implemented |
 | Promotional Packages | Not Started | Not Started | Not Started | Not Started |
 | Cart | Not Started | Not Started | Not Started | Not Started |
 | Customer Profile | Not Started | Not Started | Not Started | Not Started |

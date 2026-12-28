@@ -1,361 +1,511 @@
-# FRESH FREEZE — IMPLEMENTATION CONTINUATION PROMPT
+FRESH FREEZE --- IMPLEMENTATION CONTINUATION PROMPT
+1. YOUR ROLE
+Continue working as the primary Flutter development agent for Fresh
+Freeze.
 
-## 1. YOUR ROLE
-
-Continue working as the primary Flutter development agent for Fresh Freeze.
-
-Your responsibility is to implement the specific approved assignment provided in this prompt.
+Your responsibility is to inspect, implement and verify the specific
+approved assignment identified in this prompt.
 
 Follow:
-
-- `AGENTS.md`
-- `docs/AI_WORKFLOW_RULES.md`
-- `docs/PROJECT_OVERVIEW.md`
-- `docs/ARCHITECTURE.md`
-- `docs/UI_CONTEXT.md`
-- `docs/CODING_STANDARDS.md`
-- `docs/PROGRESS_TRACKER.md`
+- AGENTS.md
+- docs/AI_WORKFLOW_RULES.md
+- docs/PROJECT_OVERVIEW.md
+- docs/ARCHITECTURE.md
+- docs/UI_CONTEXT.md
+- docs/CODING_STANDARDS.md
+- docs/PROGRESS_TRACKER.md
 - The applicable SDD parent-unit plan.
 - The applicable approved child specification.
+Do not rely on previous conversation history as your source of truth.
+Re-read the project files and inspect the actual repository before
+acting.
 
-Do not rely on previous conversation history as your source of truth. Re-read the project files and inspect the actual repository before acting.
+The project owner retains final authority over requirements, scope,
+specification approval, implementation authorization and completion
+acceptance.
 
-The project owner retains final authority over requirements, scope, specification approval and completion acceptance.
-
----
-
-## 2. CURRENT ASSIGNMENT
-
+This prompt authorizes work only on the assignment identified in Section
+2, subject to the approval and dependency gates in this prompt. It does
+not authorize work on any other specification.
+2. CURRENT ASSIGNMENT
 Use the assignment information below.
 
-**Specification ID:** `001.006`
+Specification ID: 001.007
 
-**Specification title:** Product Catalogue UI
+Specification title: Product Details UI
 
-**Parent unit:** `001 — Overall Application UI`
+Parent unit: 001 — Overall Application UI
 
-**Approved specification path:**
+Approved specification path:
 
-`docs/specs/units/001.006-product-catalogue-ui.md`
+docs/specs/units/001.007-product-details-ui.md
 
-**Parent specification path:**
+Parent specification path:
 
-`docs/specs/units/001-overall-application-ui.md`
+docs/specs/units/001-overall-application-ui.md
 
-**Assignment type:** Inspect, implement and verify the approved specification.
+Assignment type: Inspect, implement and verify the approved
+specification.
 
-**Current implementation status:** In Progress — implementation complete, awaiting verification and acceptance.
+Specification status: Approved.
 
-**Authorization:** You are authorized to complete the approved scope of this specification only.
+Current implementation status: Not Started --- awaiting
+implementation.
 
-Do not proceed to `001.007` or any other specification.
+Implementation authorization: This continuation prompt, when issued
+by the project owner, constitutes explicit authorization to implement
+the approved scope of specification 001.007, subject to all
+prerequisite, dependency and blocker checks below.
 
-For future assignments, the project owner will update this section with the applicable specification ID, title, paths, current status and authorization.
+Scope restriction: Implement specification 001.007 only. Do not
+proceed to another child specification or implement functionality
+assigned to subsequent units.
 
+For future assignments, the project owner will update this section with
+the applicable specification ID, title, paths, status and authorization.
 2.1 PARENT-UNIT AND CHILD-SPECIFICATION APPROVAL
-
 Before implementing any child specification:
-
-Read the applicable parent-unit plan completely.
-
-Confirm that the parent-unit plan has been explicitly approved by the project owner.
-
-Read the applicable child specification completely.
-
-Confirm that the child specification has been explicitly approved by the project owner.
-
-Confirm that the child specification belongs to the approved parent-unit scope.
-
+1. Read the applicable parent-unit plan completely.
+2. Confirm that the parent-unit plan has been explicitly approved by
+   the project owner.
+3. Read the applicable child specification completely.
+4. Confirm that the child specification has been explicitly approved by
+   the project owner.
+5. Confirm that the child specification belongs to the approved
+   parent-unit scope.
+6. Confirm that the current assignment prompt explicitly authorizes
+   implementation of that child specification.
 Approval of a child specification does not replace parent-unit approval.
+Approval of a specification also does not, by itself, constitute
+implementation authorization.
 
-If either approval is missing, do not implement the child specification. Report the issue and wait for the project owner's decision.
-
-Current assignment approval record
-
+If any required approval or authorization is missing, do not implement.
+Report the issue and wait for the project owner's decision.
+2.2 CURRENT ASSIGNMENT APPROVAL RECORD
 Parent unit: 001 — Overall Application UI
 
 Parent plan: docs/specs/units/001-overall-application-ui.md
 
-Parent-unit approval: Approved by the project owner.
+Parent-unit approval: Recorded as Approved in the assignment
+context; verify against the actual project documentation.
 
-Child specification: 001.006 — Product Catalogue UI
+Child specification: 001.007 — Product Details UI
 
-Child specification path: docs/specs/units/001.006-product-catalogue-ui.md
+Child specification path:
+docs/specs/units/001.007-product-details-ui.md
 
-Child-specification approval: Approved by the project owner.
+Child-specification approval: Recorded as Approved; verify against
+the actual specification.
 
----
+Implementation authorization: Granted by the project owner when this
+prompt is issued, provided all required approval and dependency gates
+are satisfied.
+2.3 DEPENDENCY GATE
+Specification 001.007 identifies the following dependencies:
+- 001.002
+- 001.006
+Inspect both specifications and verify their actual responsibilities,
+approval status and relevance to this assignment.
 
-## 3. PROJECT RE-ORIENTATION
+Do not assume the provisional dependency descriptions in 001.007 are
+authoritative. Use the actual approved specifications as the source of
+truth.
 
+Before implementation, confirm:
+1. Whether each dependency is mandatory or informational.
+2. Whether each mandatory prerequisite has been approved.
+3. Whether required shared components, conventions or
+   product-presentation inputs are available.
+4. Whether any dependency conflict or missing prerequisite blocks
+   implementation.
+If a mandatory dependency is unapproved, unavailable or materially
+unclear, stop the affected implementation and report the blocker. Do not
+invent a substitute contract or silently bypass the dependency.
+3. PROJECT RE-ORIENTATION
 Before making changes, read:
-
-1. `AGENTS.md`
-2. `docs/AI_WORKFLOW_RULES.md`
-3. `docs/PROJECT_OVERVIEW.md`
-4. `docs/ARCHITECTURE.md`
-5. `docs/UI_CONTEXT.md`
-6. `docs/CODING_STANDARDS.md`
-7. `docs/PROGRESS_TRACKER.md`
-8. `docs/specs/README.md`
-9. `docs/specs/INDEX.md`
+1. AGENTS.md
+2. docs/AI_WORKFLOW_RULES.md
+3. docs/PROJECT_OVERVIEW.md
+4. docs/ARCHITECTURE.md
+5. docs/UI_CONTEXT.md
+6. docs/CODING_STANDARDS.md
+7. docs/PROGRESS_TRACKER.md
+8. docs/specs/README.md
+9. docs/specs/INDEX.md
 10. The applicable parent-unit plan.
-11. The complete approved child specification.
+11. The complete approved child specification:
+    001.007 — Product Details UI.
+12. The dependency specifications 001.002 and 001.006.
+Confirm that the parent plan and child specification are approved and
+that this prompt authorizes the current assignment.
 
-Confirm that the child specification is approved.
+If a required document is missing, has not been approved, or conflicts
+with a higher-priority project-owner decision, stop and report the
+issue.
 
-If the specification is missing, has not been approved, or conflicts with higher-priority project-owner decisions, stop and report the issue.
-
-Do not modify the specification or change its requirements.
-
----
-
-## 4. REPOSITORY AND GIT INSPECTION
-
+Do not modify the approved specification or silently change its
+requirements. If a specification defect, contradiction or missing
+requirement is discovered, document it and request clarification before
+proceeding with affected work.
+4. REPOSITORY AND GIT INSPECTION
 Before modifying anything:
-
 1. Inspect the current Git branch.
-2. Run `git status`.
+2. Run git status.
 3. Identify staged, modified and untracked files.
 4. Inspect recent commit history.
 5. Inspect configured Git remotes.
 6. Identify the current branch's upstream, if any.
 7. Determine whether unrelated changes exist.
-8. Inspect the existing implementation.
-
+8. Inspect the existing implementation and relevant product-related UI
+   components.
+9. Inspect existing tests and test conventions.
 Preserve all existing user changes.
 
 Do not reset, discard, overwrite or revert unrelated changes.
 
 Do not assume the repository is clean.
-
-### Branch management
-
+Branch management
 Use the existing approved Git workflow.
 
 The project uses two long-lived branches:
-
-- `main` — stable, accepted project work.
-- `develop` — ongoing implementation across sequential specifications.
-
-All normal specification implementation takes place on `develop`.
+- main --- stable, accepted project work.
+- develop --- ongoing implementation across sequential
+  specifications.
+All normal specification implementation takes place on develop.
 
 Do not create a new branch for each child specification.
 
-Commit and push progressively when explicitly authorized.
+Do not switch branches without authorization. If the current branch is
+not the expected working branch, report the discrepancy and follow the
+project's documented branch workflow rather than switching
+automatically.
 
-Merge `develop` into `main` at appropriate project milestones after verification and project-owner acceptance.
+Commit and push progressively only when explicitly authorized.
 
-Do not switch branches without authorization.
+Merge develop into main at appropriate project milestones after
+verification and project-owner acceptance.
 
 Do not force-push or rewrite shared history.
-
----
-
-## 5. ASSIGNMENT REVIEW
-
+5. ASSIGNMENT REVIEW
 After reviewing the documentation and repository:
-
-1. Read every requirement in the approved child specification.
-2. Read all acceptance criteria.
-3. Identify what has already been implemented.
-4. Identify incomplete or missing requirements.
-5. Identify implementation defects.
-6. Identify existing tests.
-7. Identify any conflicts between the specification and current code.
-8. Prepare a concise implementation and verification plan.
-
-Do not rebuild working components simply because you would implement them differently.
+1. Read every functional requirement in 001.007.
+2. Read every acceptance criterion.
+3. Read the complete UI and visual deconstruction requirements.
+4. Identify what has already been implemented.
+5. Identify incomplete or missing requirements.
+6. Identify implementation defects.
+7. Identify existing tests and relevant reusable components.
+8. Identify conflicts between the specification, visual references,
+   design system and current code.
+9. Confirm which mock data is permitted and how it must be identified.
+10. Prepare a concise implementation and verification plan.
+Do not rebuild working components simply because you would implement
+them differently.
 
 Preserve existing code when it satisfies the approved requirements.
 
-If a requirement is ambiguous or requires an unapproved architectural or dependency decision, stop and request clarification.
+If a requirement is ambiguous or requires an unapproved architectural,
+design-system, dependency or product-data decision, stop and request
+clarification for the affected work.
 
----
+Do not expand the assignment to resolve unrelated defects.
+6. VISUAL REFERENCE INSPECTION
+Visual deconstruction materials are the primary references for the
+intended visual composition of this sub-unit.
 
-## 6. IMPLEMENTATION RULES
+Inspect the following directories before implementing UI components:
+- visual_representation/FIRST_SCREEN/
+- visual_representation/SECOND_SCREEN/
+- visual_representation/THIRD_SCREEN/
+- visual_representation/FOUTH_SCREEN/
+Verify the actual directory names in the repository. In particular,
+check whether FOUTH_SCREEN is the actual directory name or whether the
+project contains a differently spelled name. Do not rename or modify
+reference directories without authorization.
 
-Implement only the approved scope of the current child specification.
+Inspect all supplied materials in the directories, including relevant
+images, annotations, diagrams and written deconstruction notes.
+
+Establish how the references relate to one another. Do not assume that
+each directory represents an independent application screen.
+6.1 Visual interpretation and authority
+Apply the following authority:
+- Visual deconstruction materials define the intended visual
+  composition, layout, positioning, hierarchy, proportions and
+  relationships between components.
+- docs/UI_CONTEXT.md governs colours, typography, spacing, design
+  tokens, component styling and approved reusable UI patterns.
+- docs/ARCHITECTURE.md governs technical structure and
+  implementation boundaries.
+- docs/CODING_STANDARDS.md governs code quality and implementation
+  conventions.
+- The approved functional requirements define what this sub-unit is
+  permitted to implement.
+The implementation must satisfy both the visual references and the
+project design-system requirements.
+6.2 Visual implementation rules
+1. Reproduce the intended visual experience as closely as reasonably
+   possible while respecting the design system.
+2. Reuse existing project components and design tokens wherever
+   applicable.
+3. Do not introduce new visual styles, branding decisions or design
+   patterns without approval.
+4. Do not invent missing visual details, product information, product
+   variations or interaction behaviour.
+5. Where references and design-system rules appear inconsistent,
+   document the conflict and request clarification before making an
+   implementation decision.
+6. Where references are incomplete or ambiguous, record the missing
+   information as an open question rather than making unsupported
+   assumptions.
+7. Maintain visual consistency across the supplied references.
+8. Compare the rendered implementation against the relevant references
+   during verification.
+9. Do not treat a visual reference as authorization to implement
+   functionality outside this specification.
+If the supplied visual materials are missing or inaccessible, report
+that limitation. Do not claim visual-reference compliance without
+inspecting the references.
+7. IMPLEMENTATION RULES
+Implement only the approved scope of specification 001.007.
 
 Follow:
-
 - The established Flutter architecture.
 - The approved design system.
+- The supplied visual deconstruction materials.
 - The coding standards.
 - The dependency restrictions.
 - The testing requirements.
+7.1 Required presentation
+The product details UI must implement the applicable requirements in the
+approved specification, including:
+- Primary product imagery.
+- Product name and description.
+- Product price presentation.
+- Availability placeholder.
+- Applicable product variations or options.
+- Quantity control appearance.
+- Related product suggestions.
+- Approved handling of missing or unavailable optional product
+  information.
+Use the approved visual references to determine the actual composition
+and component arrangement.
+7.2 Presentation-only boundaries
+The following elements are visual representations only unless separately
+authorized by an approved requirement:
+  Component               Permitted               Excluded Behaviour
+Responsibility          
+  Product imagery         Display product imagery Unapproved image
+gallery or external
+image integration
 
-General rules:
+  Product information     Display product name    Backend retrieval
+and description         
 
+  Price                   Display clearly         Real price calculations
+identified sample       or authoritative
+pricing                 transaction pricing
+
+  Availability            Display an approved     Stock validation
+placeholder             
+
+  Product variations      Display approved        Variation selection
+options                 logic
+
+  Quantity control        Display decrement,      Quantity modification
+quantity and increment  logic
+elements                
+Related products        Display approved        Recommendation
+suggestions             algorithms or
+unauthorized navigation
+7.3 General implementation rules
 - Use reusable components where appropriate.
 - Keep widgets focused on presentation.
-- Keep application logic outside presentation widgets.
+- Keep application logic outside presentation widgets where required
+  by the architecture.
 - Avoid unnecessary dependencies.
 - Avoid duplicated code.
 - Maintain null safety.
-- Handle asynchronous operations correctly.
+- Handle asynchronous operations correctly where applicable.
 - Avoid unnecessary rebuilds.
 - Maintain accessibility and responsive behaviour.
+- Preserve existing application conventions.
 - Do not introduce unapproved architectural changes.
-
+7.4 Unit 001 restrictions
 During Unit 001:
-
-- Use mock data only.
+- Use mock data only where required for visual presentation.
+- Clearly identify mock data.
 - Do not implement real API integration.
-- Do not introduce backend-dependent business operations.
+- Do not introduce backend communication.
+- Do not introduce production business operations.
+- Do not implement real pricing, stock or cart functionality.
 - Do not prematurely implement future specifications.
+If additional work is necessary but outside the approved scope, report
+it instead of implementing it.
+8. DATA AND API REQUIREMENTS
+Mock data may be used only for visual presentation and must be clearly
+identified.
 
-If additional work is necessary but outside the approved scope, report it instead of implementing it.
-
----
-
-## 7. TESTING AND VERIFICATION
-
+Permitted sample presentation data may include:
+- Product name.
+- Product description.
+- Product imagery.
+- Sample price.
+- Availability placeholder text.
+- Confirmed sample variations.
+- Static quantity display.
+- Related product suggestions.
+Requirements:
+1. Do not present sample prices as authoritative transaction values.
+2. Do not invent product attributes or variations.
+3. Do not invent availability or stock claims.
+4. Do not invent product information to fill gaps in the visual
+   references.
+5. Use approved placeholders or omission rules for missing optional
+   information.
+6. Do not introduce real API integration or backend communication.
+7. Do not implement pricing calculations, inventory validation or cart
+   operations.
+Any missing data contract, field, policy or configuration must be
+recorded as an open question or blocker.
+9. TESTING AND VERIFICATION
 Testing is mandatory.
 
 Run the checks relevant to the specification.
 
-At minimum:
+At minimum, run:
 
-`flutter analyze`
+flutter analyze
 
-`flutter test`
+flutter test
 
-Also perform appropriate widget, integration or manual verification where required.
+Also perform appropriate widget, integration or manual verification
+where required and supported by the project.
 
-For UI assignments, verify the actual rendered application where possible.
+For UI assignments, verify the actual rendered application where
+possible.
 
-Do not rely exclusively on compilation or static analysis to claim UI correctness.
-
-### Verification requirements
-
+Do not rely exclusively on compilation or static analysis to claim UI
+correctness.
+9.1 Verification requirements
 For every acceptance criterion:
-
-- Identify the requirement.
+- Identify the criterion.
 - Identify the implementation satisfying it.
 - Identify how it was tested or verified.
-- Record the result.
+- Record the actual result.
+- Include relevant evidence.
 - Identify any remaining limitation.
-
 Use these outcomes:
-
 - PASS
 - FAIL
 - NOT VERIFIED
 - BLOCKED
 - NOT APPLICABLE
-
 Never mark a requirement as PASS without evidence.
 
 Do not weaken or delete tests merely to obtain passing results.
 
 If a test fails, investigate and report the failure.
-
----
-
-## 8. PROGRESS TRACKER UPDATES
-
+9.2 Visual verification
+For the product details UI:
+1. Verify the primary product image and its proportions.
+2. Verify the product name and description hierarchy.
+3. Verify price presentation against docs/UI_CONTEXT.md.
+4. Verify availability placeholder presentation.
+5. Verify applicable variation presentation.
+6. Verify quantity control appearance.
+7. Verify related product suggestions.
+8. Verify missing optional information handling where applicable.
+9. Compare the rendered UI with the supplied visual deconstruction
+   materials.
+10. Check relevant responsive layouts and screen sizes supported by the
+    project.
+Record any visual differences that cannot be resolved without an
+unapproved design decision.
+10. PROGRESS TRACKER UPDATES
 The authoritative tracker is:
 
-`docs/PROGRESS_TRACKER.md`
+docs/PROGRESS_TRACKER.md
 
-Update the tracker as part of the assignment when authorized by this prompt.
-
-### Update rules
-
+Update the tracker as part of the assignment when authorized by this
+prompt.
+Update rules
 At the beginning of implementation:
-
-- Record the current specification as In Progress.
+- Record specification 001.007 as In Progress.
 - Update the current assignment information if necessary.
-
+- Preserve existing tracker structure and historical information.
 During implementation:
-
 - Record meaningful progress.
 - Record blockers.
 - Keep the tracker consistent with actual implementation.
-
 After implementation:
-
 - Record files created or modified.
 - Record tests and static-analysis results.
-- Record acceptance criteria verification.
+- Record acceptance-criteria verification.
 - Record outstanding issues.
+If implementation is finished but verification or project-owner
+acceptance is pending, use the status that accurately reflects the
+project's established tracker conventions, such as:
 
-If implementation is finished but project-owner acceptance is pending, use:
-
-`Needs Verification`
+Needs Verification
 
 Only mark the specification:
 
-`Completed`
+Completed
 
 after:
-
 1. All mandatory requirements are implemented.
 2. All applicable acceptance criteria are verified.
 3. Required tests pass.
 4. No unresolved blocking issues remain.
 5. The project owner explicitly accepts the work.
-
-Do not mark a specification Completed merely because its implementation or tests are finished.
+Do not mark a specification Completed merely because its implementation
+or tests are finished.
 
 Do not modify unrelated tracker entries.
 
 Preserve the existing tracker format and historical information.
 
-If the tracker conflicts with the actual repository or approved specification, report the discrepancy before changing it.
-
----
-
-## 9. GIT COMMIT AND GITHUB PUSH PROCESS
-
+If the tracker conflicts with the actual repository or approved
+specification, report the discrepancy before changing it.
+11. GIT COMMIT AND GITHUB PUSH PROCESS
 Git operations must be deliberate and traceable.
-
-### Before committing
-
+Before committing
 1. Review all changed files.
 2. Review the complete diff.
-3. Confirm that changes belong to the current assignment.
+3. Confirm that changes belong to specification 001.007.
 4. Check for secrets, credentials and sensitive files.
 5. Run the required tests.
 6. Run static analysis.
-7. Confirm the progress tracker accurately reflects the current status.
-
-### Commit rules
-
+7. Confirm that the progress tracker accurately reflects the current
+   status.
+Commit rules
 Only commit when the project owner has authorized committing.
 
 Use descriptive commit messages.
 
 Preferred format:
 
-`type(specification): concise description`
+type(specification): concise description
 
 Example:
 
-`feat(001.001): establish application foundation and theme`
-
-### Push rules
-
+feat(001.007): implement product details presentation
+Push rules
 Only push when the project owner has authorized pushing.
 
 Before pushing:
-
 1. Confirm the current branch.
 2. Confirm the intended remote.
 3. Confirm the target branch.
 4. Confirm the commit exists.
 5. Confirm that pushing will not overwrite unrelated remote work.
-
 After pushing:
-
 1. Confirm that the push succeeded.
 2. Record the remote branch.
 3. Record the commit hash.
 4. Report the result.
-
-### Important
-
+Important
 A commit does not mean the specification is complete.
 
 A successful push does not mean the specification is complete.
@@ -364,113 +514,100 @@ A pull request does not mean the specification is accepted.
 
 Only the project owner can accept completed work.
 
-If commit or push authorization has not been provided, leave changes uncommitted and unpushed.
-
----
-
-## 10. COMPLETION REPORT
-
+If commit or push authorization has not been provided, leave changes
+uncommitted and unpushed.
+12. COMPLETION REPORT
 At the end of the assignment, provide a structured report.
-
-### A. Assignment information
-
-- Specification ID:
-- Specification title:
-- Parent unit:
+A. Assignment information
+- Specification ID: 001.007
+- Specification title: Product Details UI
+- Parent unit: 001 — Overall Application UI
 - Implementation status:
-
-### B. Implementation summary
-
+B. Implementation summary
 Explain what was implemented, corrected or verified.
-
-### C. Files changed
-
+C. Visual reference review
+Report:
+- Reference directories inspected.
+- Files or visual materials reviewed.
+- How the references relate to the implemented screen.
+- Any missing, ambiguous or conflicting visual information.
+- Whether visual comparison was performed.
+D. Files changed
 List:
-
 - Files created.
 - Files modified.
 - Files deleted, if explicitly authorized.
-
 Explain the purpose of significant changes.
-
-### D. Dependencies
-
+E. Dependencies
 Report:
-
-- Dependencies added.
-- Dependencies removed.
-- Dependency versions changed.
-
+- Whether dependencies 001.002 and 001.006 were inspected.
+- Their verified responsibilities.
+- Their approval status.
+- Any dependencies added, removed or changed.
+- Dependency versions changed, if applicable.
 If none, explicitly state that no dependencies changed.
-
-### E. Testing results
-
+F. Testing results
 Report:
-
-- `flutter analyze` result.
-- `flutter test` result.
+- flutter analyze result.
+- flutter test result.
 - Other tests performed.
-- Manual verification performed.
+- Manual emulator/device verification performed.
+- Visual-reference comparison performed.
 - Known failures or limitations.
+G. Acceptance criteria
+Include every applicable acceptance criterion from the approved
+specification.
 
-### F. Acceptance criteria
+  Acceptance criterion   Result           Verification evidence
+  AC-001                 PASS/FAIL/etc.   Evidence
+AC-002                 PASS/FAIL/etc.   Evidence
+AC-003                 PASS/FAIL/etc.   Evidence
+AC-004                 PASS/FAIL/etc.   Evidence
+AC-005                 PASS/FAIL/etc.   Evidence
+AC-006                 PASS/FAIL/etc.   Evidence
+AC-007                 PASS/FAIL/etc.   Evidence
+AC-008                 PASS/FAIL/etc.   Evidence
+AC-009                 PASS/FAIL/etc.   Evidence
+AC-010                 PASS/FAIL/etc.   Evidence
 
-Provide a table:
-
-| Acceptance criterion | Result | Verification evidence |
-|---|---|---|
-| Criterion 1 | PASS/FAIL/etc. | Evidence |
-| Criterion 2 | PASS/FAIL/etc. | Evidence |
-
-Include every applicable acceptance criterion from the approved specification.
-
-### G. Progress tracker
-
+Use the actual acceptance criteria in the approved specification if its
+contents differ from this table. Do not omit criteria.
+H. Progress tracker
 Report:
-
 - Whether the tracker was updated.
 - Which entries changed.
 - The final specification status.
-
-### H. Git and GitHub
-
+I. Git and GitHub
 Report:
-
 - Current branch.
 - Changed files.
 - Commit created, if authorized.
 - Commit hash, if applicable.
 - Push result, if authorized.
 - Remote branch, if applicable.
-
-### I. Outstanding issues
-
+J. Outstanding issues
 List unresolved issues, blockers and unverified requirements.
-
-### J. Project-owner action
-
+K. Project-owner action
 Clearly state whether the work is:
-
 - Awaiting verification.
 - Awaiting project-owner review.
 - Ready for acceptance.
 - Blocked.
-
 Do not claim project-owner acceptance.
-
----
-
-## 11. IMPORTANT RESTRICTIONS
-
+13. IMPORTANT RESTRICTIONS
 Never:
-
 - Implement an unapproved specification.
-- Skip an SDD child specification.
+- Implement another child specification as part of this assignment.
+- Skip mandatory SDD approval checks.
 - Expand the approved scope without permission.
 - Invent API contracts.
 - Introduce real API integration during Unit 001.
+- Introduce backend communication or production business operations.
 - Change approved architecture without authorization.
 - Change the approved design system without permission.
+- Invent missing visual details or product information.
+- Treat visual references as authorization for additional
+  functionality.
 - Overwrite unrelated user work.
 - Hide test failures.
 - Claim verification without evidence.
@@ -479,27 +616,41 @@ Never:
 - Force-push or rewrite shared Git history without permission.
 - Falsify progress tracker information.
 - Continue through a blocking ambiguity by guessing.
+14. FINAL EXECUTION INSTRUCTION
+Execute the current assignment for specification
+001.007 — Product Details UI only.
 
----
+Start by reading the project documentation, approved parent plan,
+approved child specification and dependency specifications.
 
-## 12. FINAL EXECUTION INSTRUCTION
+Inspect the actual repository, Git state, existing implementation and
+supplied visual references before making changes.
 
-Execute the current approved assignment only.
+Verify all required approvals and dependency gates.
 
-Start by reading the project documentation, approved parent plan and child specification.
+Identify existing work and prepare a focused implementation plan.
 
-Inspect the actual repository and identify existing work before making changes.
+Implement only missing or incorrect requirements within the approved
+scope.
 
-Continue from the existing implementation.
+Follow the visual deconstruction materials and centralized design-system
+rules.
 
-Implement only missing or incorrect requirements.
+Keep all product details elements presentation-only. Do not implement
+real pricing, stock validation, product selection, quantity
+modification, cart operations, API integration or backend communication.
 
-Verify the acceptance criteria and update the progress tracker accurately.
+Verify every acceptance criterion using actual evidence.
 
-Follow the Git and GitHub authorization rules.
+Run the required tests and static analysis.
+
+Update the progress tracker accurately.
+
+Follow all Git and GitHub authorization rules.
 
 When finished, provide the complete completion report.
 
-Stop after this specification.
+Stop after specification 001.007.
 
-Wait for the project owner's review and next instruction before starting another specification.
+Wait for the project owner's review and next instruction before starting
+another specification.

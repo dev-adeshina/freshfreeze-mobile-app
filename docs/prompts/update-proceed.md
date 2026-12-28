@@ -30,15 +30,15 @@ not authorize work on any other specification.
 2. CURRENT ASSIGNMENT
 Use the assignment information below.
 
-Specification ID: 001.009
+Specification ID: 001.010
 
-Specification title: Cart Screen UI
+Specification title: Checkout and Payment Screens UI
 
 Parent unit: 001 --- Overall Application UI
 
 Approved specification path:
 
-docs/specs/units/001.009-cart-screen-ui.md
+docs/specs/units/001.010-checkout-and-payment-screens-ui.md
 
 Parent specification path:
 
@@ -53,11 +53,11 @@ Current implementation status: Not Started --- awaiting
 implementation.
 
 Implementation authorization: The project owner has explicitly
-approved specification 001.009 and authorized implementation of its
+approved specification 001.010 and authorized implementation of its
 approved scope. This continuation prompt records that authorization,
 subject to all prerequisite, dependency and blocker checks below.
 
-Scope restriction: Implement specification 001.009 only. Do not
+Scope restriction: Implement specification 001.010 only. Do not
 proceed to another child specification or implement functionality
 assigned to subsequent units.
 
@@ -72,8 +72,8 @@ Before implementing any child specification:
 2. Confirm that the parent-unit plan has been explicitly approved by
    the project owner.
 3. Read the applicable child specification completely.
-4. Confirm that the child specification has been explicitly approved by
-   the project owner.
+4. Confirm that the child specification has been explicitly approved
+   by the project owner.
 5. Confirm that the child specification belongs to the approved
    parent-unit scope.
 6. Confirm that the current assignment prompt explicitly authorizes
@@ -101,40 +101,44 @@ Parent plan: docs/specs/units/001-overall-application-ui.md
 Parent-unit approval: Recorded as Approved in the assignment
 context; verify against the actual project documentation.
 
-Child specification: 001.009 --- Cart Screen UI
+Child specification: 001.010 --- Checkout and Payment Screens UI
 
 Child specification path:
-docs/specs/units/001.009-cart-screen-ui.md
+docs/specs/units/001.010-checkout-and-payment-screens-ui.md
 
 Child-specification approval: Explicitly approved by the project owner.
 Verify that the actual specification in the repository records the
 approved status.
 
 Implementation authorization: Explicitly granted by the project owner
-for specification 001.009, subject to the required approval, dependency
+for specification 001.010, subject to the required approval, dependency
 and blocker gates.
 
 2.3 DEPENDENCY GATE
 
-Specification 001.009 identifies the following dependencies:
+Specification 001.010 identifies the following dependencies:
 - 001.002
-- 001.007
-- 001.008
-Inspect all three specifications and verify their actual
-responsibilities, approval status and relevance to this assignment.
+- 001.009
+- Confirmed payment options in docs/PROJECT_OVERVIEW.md.
 
-Do not assume the provisional dependency descriptions in 001.009 are
+Inspect both child specifications and the project overview, and verify
+their actual responsibilities, approval status, relevance and outputs.
+
+Do not assume the provisional dependency descriptions in 001.010 are
 authoritative. Use the actual approved specifications and repository
 implementation as the source of truth.
 
 Before implementation, confirm:
 1. Whether each dependency is mandatory or informational.
 2. Whether each mandatory prerequisite has been approved.
-3. Whether required shared components, product information,
-   promotional-package information, presentation conventions or other
-   outputs are available.
-4. Whether any dependency conflict or missing prerequisite blocks
-   implementation.
+3. Whether the relevant UI foundation, shared components, cart
+   presentation and order information are available.
+4. Which payment methods are actually confirmed by authoritative
+   project documentation.
+5. Whether each confirmed method is also supported by the approved
+   visual references.
+6. Whether any dependency conflict or missing prerequisite blocks all
+   or part of implementation.
 If a mandatory dependency is unapproved, unavailable or materially
 unclear, stop the affected implementation and report the blocker. Do not
 invent a substitute contract or silently bypass the dependency.
@@ -150,9 +154,10 @@ Before making changes, read:
 8. docs/specs/README.md
 9. docs/specs/INDEX.md
 10. The applicable parent-unit plan.
-11. The complete approved child specification: 001.009 --- Cart
-    Screen UI.
-12. The dependency specifications 001.002, 001.007 and 001.008.
+11. The complete approved child specification: 001.010 ---
+    Checkout and Payment Screens UI.
+12. The dependency specification 001.002.
+13. The dependency specification 001.009.
 Confirm that the parent plan and child specification are approved and
 that this prompt authorizes the current assignment.
 
@@ -167,10 +172,11 @@ proceeding with affected work.
 
 The approved specification contains open questions. Check whether each
 question has been resolved by approved visual references, existing
-approved specifications or an explicit project-owner decision. If an
-unresolved question materially affects the screen design, displayed
-content or implementation scope, do not guess; report it and pause the
-affected work for clarification.
+approved specifications, authoritative project documentation or an
+explicit project-owner decision. If an unresolved question materially
+affects the screen design, displayed content, provider availability or
+implementation scope, do not guess; report it and pause the affected
+work for clarification.
 4. REPOSITORY AND GIT INSPECTION
 Before modifying anything:
 1. Inspect the current Git branch.
@@ -180,8 +186,8 @@ Before modifying anything:
 5. Inspect configured Git remotes.
 6. Identify the current branch's upstream, if any.
 7. Determine whether unrelated changes exist.
-8. Inspect the existing implementation and relevant cart, product,
-   promotional-package and shared UI components.
+8. Inspect the existing implementation and relevant checkout, cart,
+   address, delivery, payment-method and shared UI components.
 9. Inspect existing tests and test conventions.
 Preserve all existing user changes.
 
@@ -214,7 +220,7 @@ verification and project-owner acceptance.
 Do not force-push or rewrite shared history.
 5. ASSIGNMENT REVIEW
 After reviewing the documentation and repository:
-1. Read every functional requirement in 001.009.
+1. Read every functional requirement in 001.010.
 2. Read every acceptance criterion.
 3. Read the complete UI and visual deconstruction requirements.
 4. Identify what has already been implemented.
@@ -224,16 +230,18 @@ After reviewing the documentation and repository:
 8. Identify conflicts between the specification, visual references,
    design system and current code.
 9. Confirm which mock data is permitted and how it must be identified.
-10. Prepare a concise implementation and verification plan.
+10. Confirm which payment methods are supported by authoritative
+    project documentation and approved references.
+11. Prepare a concise implementation and verification plan.
 Do not rebuild working components simply because you would implement
 them differently.
 
 Preserve existing code when it satisfies the approved requirements.
 
 If a requirement is ambiguous or requires an unapproved architectural,
-design-system, dependency, product-data, package-data, pricing or
-notice-policy decision, stop and request clarification for the affected
-work.
+design-system, dependency, provider, address-field, delivery-policy,
+order-summary or payment-status decision, stop and request clarification
+for the affected work.
 
 Do not expand the assignment to resolve unrelated defects.
 6. VISUAL REFERENCE INSPECTION
@@ -252,8 +260,8 @@ project contains a differently spelled name. Do not rename or modify
 reference directories without authorization.
 
 These are the reference-directory locations specified for this
-assignment. Do not assume that a new CART directory or other
-cart-specific reference directory exists, and do not create a new
+assignment. Do not assume that a new CHECKOUT, PAYMENT or other
+sub-unit-specific reference directory exists, and do not create a new
 reference-directory requirement.
 
 Inspect all supplied materials in the directories, including relevant
@@ -286,8 +294,10 @@ project design-system requirements.
    applicable.
 3. Do not introduce new visual styles, branding decisions or design
    patterns without approval.
-4. Do not invent missing visual details, product information, package
-   information, prices, quantities, notices or transaction policies.
+4. Do not invent missing visual details, address fields, delivery
+   policies, provider availability, payment instructions, order
+   information, prices, fees, transaction data or payment-status
+   semantics.
 5. Where references and design-system rules appear inconsistent,
    document the conflict and request clarification before making an
    implementation decision.
@@ -304,7 +314,7 @@ If the supplied visual materials are missing or inaccessible, report
 that limitation. Do not claim visual-reference compliance without
 inspecting the references.
 7. IMPLEMENTATION RULES
-Implement only the approved scope of specification 001.009.
+Implement only the approved scope of specification 001.010.
 
 Follow:
 - The established Flutter architecture.
@@ -315,106 +325,119 @@ Follow:
 - The testing requirements.
 7.1 Required presentation
 
-The Cart Screen UI must implement the applicable requirements in the
-approved specification, including:
+The Checkout and Payment Screens UI must implement the applicable
+requirements in the approved specification, including:
 
-Populated cart:
-- Present individual product cart lines.
-- Present promotional package cart lines.
-- Support a populated presentation containing products and packages
-  together where represented by the approved references and permitted
-  mock data.
-- Support product-only and package-only cart presentations where
-  required by the specification.
-- Display applicable product/package imagery or approved placeholders.
-- Display names and relevant descriptive or variant information where
-  supported by approved project information.
-- Display mock quantities.
-- Display applicable mock unit or package prices.
-- Display line amounts only where required by the approved references.
-- Present quantity adjustment and item removal controls as visual
-  affordances only.
-Cart summary:
-- Present the subtotal and total information required by the approved
-  visual references.
-- Use clearly identified mock values.
-- Do not calculate or recalculate line amounts, subtotal, fees,
-  discounts or totals.
-- Do not present mock totals as authoritative or final transaction
-  amounts.
-- Do not introduce delivery fees, taxes, discounts, vouchers or other
-  charges unless established by approved references or an approved
-  specification.
-Additional cart states:
-- Present a clear empty-cart state.
-- Present informational or warning notices where required by the
-  approved references and resolved requirements.
-- Support scrolling when cart contents exceed the available screen
-  space.
-- If a checkout or continuation control appears in the approved
-  references, display it only as a non-operational visual affordance,
-  in the presentation agreed by the approved specification or explicit
-  project-owner clarification.
+Checkout address:
+- Present an address summary using only fields supported by approved
+  visual references or confirmed project documentation.
+- Use clearly identified mock data where visual content is required.
+- Do not imply that an address has been validated or saved.
+
+Delivery information:
+- Present delivery-zone information where required by the approved
+  references and supported by confirmed project inputs.
+- Present delivery-window information where required by the approved
+  references and supported by confirmed project inputs.
+- Do not imply live availability checks, validation or reservation.
+
+Order summary:
+- Present approved product/package information available from the
+  approved cart presentation and project references.
+- Display quantities, prices, line amounts or summary rows only where
+  required by approved references and supported by confirmed inputs.
+- Clearly identify sample values as mock/sample data.
+- Do not calculate or confirm final payable totals.
+- Do not invent delivery fees, taxes, discounts, surcharges or other
+  summary rows.
+
+Payment methods:
+- Present bank transfer only if confirmed by authoritative project
+  documentation and supported by approved references.
+- Present Paystack only if confirmed by authoritative project
+  documentation and supported by approved references.
+- Present Flutterwave only if confirmed by authoritative project
+  documentation and supported by approved references.
+- Do not present an unconfirmed provider as an available payment
+  option.
+- If the references show selection, reproduce the visual selection
+  state without initiating a transaction or persisting a real choice.
+- Do not invent bank account details, provider instructions, logos,
+  credentials or payment-specific information.
+
+Payment status:
+- Present illustrative payment-status examples only where supported
+  by approved references.
+- Any sample status must be visibly illustrative/mock.
+- Never imply that a real transaction occurred or that a payment was
+  verified, successful, failed or pending in a live system.
+
+Responsive presentation:
+- Support relevant screen sizes, content lengths and scrolling in
+  accordance with the existing project conventions and approved
+  references.
+
 Use the approved visual references to determine the actual composition
 and component arrangement. Do not assume a layout that is not supported
 by the references or approved design system.
 
 7.2 Presentation-only boundaries
 
-This specification implements the visual cart presentation. It does
-not implement cart operations or transaction behaviour.
+This specification implements checkout and payment presentation. It
+does not implement checkout operations, order placement or transaction
+behaviour.
 
 The following boundaries apply:
 
-Area: Product cart lines
-Permitted: Display approved or clearly identified mock product
-information, image/placeholder, name, applicable description/variant,
-quantity, price and reference-supported line amount.
-Excluded: Product retrieval from a backend, stock validation, live
-pricing or product mutation.
+Area: Address summary
+Permitted: Display supported address fields using clearly identified
+mock data.
+Excluded: Address validation, saving, editing, persistence, live
+customer data retrieval or delivery eligibility decisions.
 
-Area: Promotional package cart lines
-Permitted: Display approved or clearly identified mock package
-information, image/placeholder, name, applicable description, quantity,
-price and reference-supported line amount.
-Excluded: Package retrieval from a backend, package mutation,
-eligibility validation or live package pricing.
+Area: Delivery zone/window
+Permitted: Display approved delivery-zone and delivery-window
+information using clearly identified mock data where needed.
+Excluded: Live availability checks, scheduling, reservation,
+validation, delivery booking or policy enforcement.
 
-Area: Quantity controls
-Permitted: Display quantity adjustment controls as visual affordances.
-Excluded: Changing quantities, mutating cart lines or recalculating
-amounts.
+Area: Order summary
+Permitted: Display approved cart/product/package information and
+reference-supported sample amounts.
+Excluded: Cart mutation, pricing calculations, recalculations,
+authoritative final totals, fees, taxes, discounts or unapproved
+charges.
 
-Area: Removal controls
-Permitted: Display item removal controls as visual affordances.
-Excluded: Removing items or mutating cart contents.
+Area: Payment methods
+Permitted: Display only confirmed and visually approved payment
+options. Show selection affordances or selected visual states only
+where supported by approved references.
+Excluded: Payment initiation, provider SDKs, provider checkout flows,
+payment authorization, capture, settlement, persistence or provider
+communication.
 
-Area: Cart summary
-Permitted: Display reference-supported subtotal and total rows using
-clearly identified mock values.
-Excluded: Calculations, recalculations, authoritative transaction
-amounts, fees, taxes, discounts or other unapproved charges.
+Area: Bank transfer
+Permitted: Show only the approved visual representation and
+non-sensitive illustrative content supported by the references.
+Excluded: Real bank details, transfer instructions not explicitly
+approved, transfer verification, reconciliation or payment-reference
+generation.
 
-Area: Empty cart
-Permitted: Display the approved empty-cart visual state and message.
-Excluded: Cart persistence, cart recovery or business operations.
+Area: Payment status
+Permitted: Display approved illustrative/mock status examples.
+Excluded: Real transaction status, verification, polling, callbacks,
+webhooks, receipts or transaction-state changes.
 
-Area: Issues and notices
-Permitted: Display approved informational or warning notices.
-Excluded: Server validation, live stock or price warnings, or invented
-notice policies and scenarios.
+Area: Continuation/payment action
+Permitted: Display an action control only if present in approved
+references, using the specified non-operational visual state.
+Excluded: Order submission, navigation into a provider flow, payment
+initiation or any transaction action.
 
-Area: Scrolling
-Permitted: Allow the cart content to scroll when it exceeds available
-screen space.
-Excluded: Unrelated workflow or business behaviour.
-
-Area: Checkout/continuation affordance
-Permitted: Display the control only if present in approved references
-and required by the approved specification or project-owner
-clarification.
-Excluded: Checkout navigation, payment, order creation or purchase
-processing.
+Area: Data and integration
+Permitted: Clearly identified mock presentation data.
+Excluded: API calls, backend communication, real customer/payment
+data, production business operations or persistence.
 
 7.3 General implementation rules
 - Use reusable components where appropriate.
@@ -422,6 +445,7 @@ processing.
 - Keep application logic outside presentation widgets where required
   by the architecture.
 - Avoid unnecessary dependencies.
+- Do not add payment-provider packages or SDKs.
 - Avoid duplicated code.
 - Maintain null safety.
 - Handle asynchronous operations correctly where applicable.
@@ -433,14 +457,15 @@ processing.
 
 During Unit 001:
 - Use mock data only where required for visual presentation.
-- Clearly identify mock data.
+- Clearly identify mock data and illustrative payment states.
 - Do not implement real API integration.
 - Do not introduce backend communication.
 - Do not introduce production business operations.
-- Do not implement cart calculations or cart mutation.
-- Do not implement live pricing, discounts, stock validation, checkout,
-  payment or purchase functionality.
-- Do not implement cart persistence or synchronization.
+- Do not implement order placement, payment initiation, payment
+  processing, transfer verification or transaction-status handling.
+- Do not integrate payment-provider SDKs.
+- Do not calculate or confirm final payable totals.
+- Do not persist checkout information or payment-method selections.
 - Do not prematurely implement future specifications.
 If additional work is necessary but outside the approved scope, report
 it instead of implementing it.
@@ -448,35 +473,35 @@ it instead of implementing it.
 Mock data may be used only for visual presentation and must be clearly
 identified.
 
-Permitted sample presentation data may include:
-- Product names and images/placeholders.
-- Product descriptions or variants, where supported by approved
+Permitted sample presentation data may include only information
+supported by approved references or authoritative project documentation,
+such as:
+- Address fields.
+- Delivery-zone and delivery-window labels.
+- Product/package names and images/placeholders available from approved
   project information.
-- Promotional package names and images/placeholders.
-- Package descriptions, where supported by approved project
-  information.
-- Displayed quantities.
-- Unit or package prices.
-- Line amounts, where required by the approved references.
-- Subtotal and total values.
-- Approved informational or warning notice content.
+- Displayed quantities and prices where supported.
+- Reference-supported line amounts and order-summary rows.
+- Confirmed payment-method labels and approved visual assets.
+- Approved illustrative payment-status labels.
 Requirements:
-1. Do not present sample prices as authoritative transaction values.
-2. Do not invent product or package attributes, quantities or
-   composition.
-3. Do not invent fees, taxes, discounts, pricing policies or transaction
-   rules.
-4. Do not invent issue/notice scenarios or wording where approval is
-   required.
-5. Use approved placeholders or omission rules for missing optional
-   information.
-6. Inspect existing project data and documentation before introducing
+1. Do not use real customer addresses, payment credentials, bank
+   account details or transaction records as mock content.
+2. Do not present sample monetary values as authoritative or final
+   payable amounts.
+3. Do not invent address fields, delivery policies, delivery fees,
+   taxes, discounts, surcharges or pricing rules.
+4. Do not invent payment-provider availability, bank-transfer
+   instructions, provider capabilities or payment-status semantics.
+5. Do not generate fake transaction IDs, payment references, receipts
+   or bank details.
+6. Use approved placeholders or omit unsupported optional information.
+7. Inspect existing project data and documentation before introducing
    mock presentation data.
-7. Do not introduce real API integration or backend communication.
-8. Do not implement cart calculations, quantity mutation, item removal,
-   stock validation, cart persistence, checkout, payment or purchase
-   operations.
-Any missing data contract, field, pricing policy, notice policy or
+8. Do not introduce real API integration or backend communication.
+9. Do not implement order placement, payment processing, verification,
+   transaction-state handling or persistence.
+Any missing data contract, field, policy, provider confirmation or
 configuration must be recorded as an open question or blocker.
 9. TESTING AND VERIFICATION
 Testing is mandatory.
@@ -521,34 +546,31 @@ If a test fails, investigate and report the failure.
 
 9.2 Visual and interaction verification
 
-For the Cart Screen UI:
-1. Verify individual product cart lines against the supplied visual
-   references.
-2. Verify promotional package cart lines against the supplied visual
-   references.
-3. Verify a populated cart containing products and packages together
-   where required by the approved references.
-4. Verify product-only and package-only presentations where required.
-5. Verify applicable images/placeholders, names and descriptive
-   information.
-6. Verify displayed quantities, prices and reference-supported line
-   amounts.
-7. Verify quantity and removal controls are visual affordances only and
-   do not mutate cart contents.
-8. Verify the subtotal and total presentation uses mock values and does
-   not implement transaction calculations.
-9. Verify the empty-cart state.
-10. Verify the informational or warning issue/notice presentation.
-11. Verify scrolling for long cart contents.
-12. If a checkout/continuation control is present, verify that it does
-    not initiate navigation or transaction behaviour outside this
-    specification.
-13. Verify that no excluded business behaviour or API/backend
-    integration has been introduced.
-14. Compare the rendered UI with the supplied visual deconstruction
+For the Checkout and Payment Screens UI:
+1. Verify the address summary against the approved visual references
+   and confirm that only supported fields are displayed.
+2. Verify delivery-zone and delivery-window presentation where
+   required, and confirm that no live validation or reservation is
+   implied.
+3. Verify the order summary uses approved product/package information
+   and clearly identified sample values.
+4. Verify that no final payable amount is calculated or represented as
+   authoritative.
+5. Verify each displayed payment method against authoritative project
+   documentation and approved visual references.
+6. Verify that no unconfirmed payment provider is presented as
+   available.
+7. If payment selection is shown, verify that it is visual-only and
+   does not initiate a transaction or persist a real selection.
+8. Verify illustrative payment statuses are supported by references,
+   clearly marked as mock and not connected to real transaction state.
+9. Verify any continuation/payment action is non-operational.
+10. Verify that no payment-provider SDK, API call, backend communication
+    or payment processing has been introduced.
+11. Verify responsive layouts, scrolling and content overflow on
+    relevant screen sizes.
+12. Compare the rendered UI with the supplied visual deconstruction
     materials.
-15. Check relevant responsive layouts and screen sizes supported by the
-    project.
 Record any visual or interaction differences that cannot be resolved
 without an unapproved decision.
 10. PROGRESS TRACKER UPDATES
@@ -562,7 +584,7 @@ prompt.
 Update rules
 
 At the beginning of implementation:
-- Record specification 001.009 as In Progress.
+- Record specification 001.010 as In Progress.
 - Update the current assignment information if necessary.
 - Preserve existing tracker structure and historical information.
 During implementation:
@@ -605,7 +627,7 @@ Git operations must be deliberate and traceable.
 Before committing
 1. Review all changed files.
 2. Review the complete diff.
-3. Confirm that changes belong to specification 001.009.
+3. Confirm that changes belong to specification 001.010.
 4. Check for secrets, credentials and sensitive files.
 5. Run the required tests.
 6. Run static analysis.
@@ -623,7 +645,7 @@ type(specification): concise description
 
 Example:
 
-feat(001.009): implement cart screen presentation
+feat(001.010): implement checkout and payment screen presentation
 
 Push rules
 
@@ -656,8 +678,8 @@ uncommitted and unpushed.
 At the end of the assignment, provide a structured report.
 
 A. Assignment information
-- Specification ID: 001.009
-- Specification title: Cart Screen UI
+- Specification ID: 001.010
+- Specification title: Checkout and Payment Screens UI
 - Parent unit: 001 --- Overall Application UI
 - Implementation status:
 B. Implementation summary
@@ -670,8 +692,8 @@ Report:
 - Reference directories inspected.
 - Actual directory names found in the repository.
 - Files or visual materials reviewed.
-- How the references relate to the implemented cart presentation and
-  states.
+- How the references relate to the implemented checkout and payment
+  presentation and states.
 - Any missing, ambiguous or conflicting visual information.
 - Whether visual comparison was performed.
 D. Files changed
@@ -685,11 +707,15 @@ Explain the purpose of significant changes.
 E. Dependencies
 
 Report:
-- Whether dependencies 001.002, 001.007 and 001.008 were inspected.
+- Whether dependency 001.002 and 001.009 were inspected.
 - Their verified responsibilities.
 - Their approval status.
 - Whether each dependency was mandatory or informational for this
   assignment.
+- Whether `docs/PROJECT_OVERVIEW.md` confirms bank transfer, Paystack
+  and/or Flutterwave as supported payment options.
+- Which confirmed payment options were also supported by the approved
+  visual references and displayed.
 - Any dependency conflict or missing prerequisite.
 - Any dependencies added, removed or changed.
 - Dependency versions changed, if applicable.
@@ -703,28 +729,36 @@ Report:
 - Other tests performed.
 - Manual emulator/device verification performed.
 - Visual-reference comparison performed.
-- Product-line and package-line presentation verification.
-- Quantity/removal affordance verification.
-- Summary, empty-cart, issue/notice and scrolling verification.
+- Address-summary verification.
+- Delivery-zone and delivery-window verification.
+- Order-summary and mock-value verification.
+- Payment-method availability and presentation verification.
+- Payment-selection non-operational verification, if applicable.
+- Illustrative payment-status verification, if applicable.
+- Continuation/payment action non-operational verification, if
+  applicable.
+- Responsive layout and overflow verification.
 - Known failures or limitations.
 G. Acceptance criteria
 
 Include every applicable acceptance criterion from the approved
 specification.
-
 Use the actual acceptance criteria in the approved specification if its
 contents differ from this summary. Do not omit criteria.
-Acceptance criterion	Result	Verification evidence
-AC-001	PASS/FAIL/etc.	Evidence
-AC-002	PASS/FAIL/etc.	Evidence
-AC-003	PASS/FAIL/etc.	Evidence
-AC-004	PASS/FAIL/etc.	Evidence
-AC-005	PASS/FAIL/etc.	Evidence
-AC-006	PASS/FAIL/etc.	Evidence
-AC-007	PASS/FAIL/etc.	Evidence
-AC-008	PASS/FAIL/etc.	Evidence
-AC-009	PASS/FAIL/etc.	Evidence
-AC-010	PASS/FAIL/etc.	Evidence
+
+| Acceptance Criterion | Result | Verification Evidence |
+|---|---|---|
+| AC-001 | PASS/FAIL/etc. | Evidence |
+| AC-002 | PASS/FAIL/etc. | Evidence |
+| AC-003 | PASS/FAIL/etc. | Evidence |
+| AC-004 | PASS/FAIL/etc. | Evidence |
+| AC-005 | PASS/FAIL/etc. | Evidence |
+| AC-006 | PASS/FAIL/etc. | Evidence |
+| AC-007 | PASS/FAIL/etc. | Evidence |
+| AC-008 | PASS/FAIL/etc. | Evidence |
+| AC-009 | PASS/FAIL/etc. | Evidence |
+| AC-010 | PASS/FAIL/etc. | Evidence |
+
 H. Progress tracker
 
 Report:
@@ -763,14 +797,16 @@ Never:
 - Introduce backend communication or production business operations.
 - Change approved architecture without authorization.
 - Change the approved design system without permission.
-- Invent missing visual details, product information, package
-  information, prices, quantities, fees, taxes, discounts, notice
-  policies or transaction rules.
+- Invent missing visual details, address fields, delivery policies,
+  provider availability, payment instructions, order-summary fields,
+  prices, fees, taxes, discounts, surcharges, bank details, transaction
+  identifiers, payment-status semantics or transaction rules.
 - Treat visual references as authorization for additional
   functionality.
-- Implement cart calculations, quantity mutation, item removal,
-  authoritative pricing, stock validation, cart persistence, checkout,
-  payment or purchase operations.
+- Implement order placement, payment initiation, payment processing,
+  provider SDK integration, bank-transfer verification, transaction
+  handling, final-total calculation or payment persistence.
+- Use real customer or payment information as mock data.
 - Overwrite unrelated user work.
 - Hide test failures.
 - Claim verification without evidence.
@@ -780,8 +816,8 @@ Never:
 - Falsify progress tracker information.
 - Continue through a blocking ambiguity by guessing.
 14. FINAL EXECUTION INSTRUCTION
-Execute the current assignment for specification 001.009 ---
-Cart Screen UI only.
+Execute the current assignment for specification 001.010 ---
+Checkout and Payment Screens UI only.
 
 Start by reading the project documentation, approved parent plan,
 approved child specification and dependency specifications.
@@ -802,21 +838,26 @@ scope.
 Follow the visual deconstruction materials and centralized design-system
 rules.
 
-Implement the cart screen presentation, including individual product
-lines, promotional package lines, displayed quantities and prices,
-visual-only quantity and removal controls, the required subtotal/total
-summary, empty-cart state, issue/notice presentation and scrolling for
-long cart contents.
+Implement the approved checkout address summary, delivery-zone and
+delivery-window presentation, order summary, confirmed payment-method
+presentation, supported visual selection states, illustrative payment
+statuses and responsive layout only to the extent required by the
+approved references and verified project inputs.
 
-If the approved references require a checkout or continuation control,
-display it only as a non-operational visual affordance, subject to the
-approved specification and any resolved open question.
+Display bank transfer, Paystack or Flutterwave only when each option is
+confirmed by authoritative project documentation and supported by the
+approved visual references. Do not assume that all three are available.
 
-Keep all cart content and pricing presentation-only. Use clearly
-identified mock data only where permitted. Do not implement cart
-calculations, quantity mutation, item removal, cart persistence, live
-pricing, discounts, stock validation, checkout, payment, purchase
-operations, API integration or backend communication.
+Use clearly identified mock data only where permitted. Do not invent
+address fields, delivery policies, order-summary rows, fees, taxes,
+discounts, provider instructions, bank details, payment references or
+transaction data.
+
+Keep all checkout and payment content presentation-only. Do not
+implement order placement, payment initiation or processing, provider
+SDKs, bank-transfer verification, transaction-status handling, final
+total calculations, API integration, backend communication or
+persistence.
 
 Resolve or report any specification open question that materially
 affects implementation. Do not guess or expand the approved scope.
@@ -832,7 +873,7 @@ unless separately authorized by the project owner.
 
 When finished, provide the complete completion report.
 
-Stop after specification 001.009.
+Stop after specification 001.010.
 
 Wait for the project owner's review and next instruction before starting
 another specification.

@@ -8,8 +8,8 @@
 | Project Type | Flutter Mobile Application |
 | Current Phase | Documentation, SDD Review and Planning |
 | Current Parent Unit | 001 — Overall Application UI |
-| Current Sub-Unit | 001.012 — Orders and Status-Based Tracking UI |
-| Current Activity | Implemented 001.012; static analysis passes; existing tests pass (15 pass) |
+| Current Sub-Unit | 001.013 — Notifications UI |
+| Current Activity | Implemented 001.013; static analysis passes; existing tests pass (15 pass) |
 | Overall Project Status | Preparation and SDD Setup |
 | Last Updated | 2026-12-28 |
 

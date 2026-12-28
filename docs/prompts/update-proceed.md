@@ -28,15 +28,15 @@ The project owner retains final authority over requirements, scope, specificatio
 
 Use the assignment information below.
 
-**Specification ID:** `001.005`
+**Specification ID:** `001.006`
 
-**Specification title:** Home Screen UI
+**Specification title:** Product Catalogue UI
 
 **Parent unit:** `001 — Overall Application UI`
 
 **Approved specification path:**
 
-`docs/specs/units/001.005-home-screen-ui.md`
+`docs/specs/units/001.006-product-catalogue-ui.md`
 
 **Parent specification path:**
 
@@ -48,7 +48,7 @@ Use the assignment information below.
 
 **Authorization:** You are authorized to complete the approved scope of this specification only.
 
-Do not proceed to `001.006` or any other specification.
+Do not proceed to `001.007` or any other specification.
 
 For future assignments, the project owner will update this section with the applicable specification ID, title, paths, current status and authorization.
 
@@ -78,9 +78,9 @@ Parent plan: docs/specs/units/001-overall-application-ui.md
 
 Parent-unit approval: Approved by the project owner.
 
-Child specification: 001.005 — Home Screen UI
+Child specification: 001.006 — Product Catalogue UI
 
-Child specification path: docs/specs/units/001.005-home-screen-ui.md
+Child specification path: docs/specs/units/001.006-product-catalogue-ui.md
 
 Child-specification approval: Approved by the project owner.
 

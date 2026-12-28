@@ -28,15 +28,15 @@ The project owner retains final authority over requirements, scope, specificatio
 
 Use the assignment information below.
 
-**Specification ID:** `001.003`
+**Specification ID:** `001.005`
 
-**Specification title:** Application Shell and Navigation Presentation
+**Specification title:** Home Screen UI
 
 **Parent unit:** `001 — Overall Application UI`
 
 **Approved specification path:**
 
-`docs/specs/units/001.003-application-shell-and-navigation-presentation.md`
+`docs/specs/units/001.005-home-screen-ui.md`
 
 **Parent specification path:**
 
@@ -44,11 +44,11 @@ Use the assignment information below.
 
 **Assignment type:** Inspect, implement and verify the approved specification.
 
-**Current implementation status:** Partially implemented; awaiting final verification.
+**Current implementation status:** In Progress — implementation complete, awaiting verification and acceptance.
 
 **Authorization:** You are authorized to complete the approved scope of this specification only.
 
-Do not proceed to `001.004` or any other specification.
+Do not proceed to `001.006` or any other specification.
 
 For future assignments, the project owner will update this section with the applicable specification ID, title, paths, current status and authorization.
 
@@ -78,9 +78,9 @@ Parent plan: docs/specs/units/001-overall-application-ui.md
 
 Parent-unit approval: Approved by the project owner.
 
-Child specification: 001.003 — Application Shell and Navigation Presentation
+Child specification: 001.005 — Home Screen UI
 
-Child specification path: docs/specs/units/001.003-application-shell-and-navigation-presentation.md
+Child specification path: docs/specs/units/001.005-home-screen-ui.md
 
 Child-specification approval: Approved by the project owner.
 

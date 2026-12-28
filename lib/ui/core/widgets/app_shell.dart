@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../features/home/home_screen.dart';
 
 /// Placeholder destination shown until the corresponding feature screen
 /// is implemented in a later sub-unit.
@@ -92,7 +93,7 @@ class _AppShellState extends State<AppShell> {
       body: IndexedStack(
         index: _selectedIndex,
         children: const [
-          _PlaceholderDestination(title: 'Home'),
+          HomeScreen(),
           _PlaceholderDestination(title: 'Shop'),
           _PlaceholderDestination(title: 'Cart'),
           _PlaceholderDestination(title: 'Orders'),

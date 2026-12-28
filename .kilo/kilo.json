@@ -3,7 +3,7 @@
   "mcp": {
     "dart": {
       "type": "local",
-      "command": ["dart", "mcp-server", "--experimental-mcp-server"],
+      "command": ["/home/sina/flutter/bin/dart", "mcp-server"],
       "enabled": true,
       "timeout": 30000
     }

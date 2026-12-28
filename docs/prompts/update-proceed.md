@@ -6,12 +6,16 @@ Freeze.
 Your responsibility is to inspect, implement and verify the specific
 approved assignment identified in this prompt.
 
-Follow: - AGENTS.md - docs/AI_WORKFLOW_RULES.md -
-docs/PROJECT_OVERVIEW.md - docs/ARCHITECTURE.md -
-docs/UI_CONTEXT.md - docs/CODING_STANDARDS.md -
-docs/PROGRESS_TRACKER.md - The applicable SDD parent-unit plan. - The
-applicable approved child specification.
-
+Follow:
+- AGENTS.md
+- docs/AI_WORKFLOW_RULES.md
+- docs/PROJECT_OVERVIEW.md
+- docs/ARCHITECTURE.md
+- docs/UI_CONTEXT.md
+- docs/CODING_STANDARDS.md
+- docs/PROGRESS_TRACKER.md
+- The applicable SDD parent-unit plan.
+- The applicable approved child specification.
 Do not rely on previous conversation history as your source of truth.
 Re-read the project files and inspect the actual repository before
 acting.
@@ -26,15 +30,15 @@ not authorize work on any other specification.
 2. CURRENT ASSIGNMENT
 Use the assignment information below.
 
-Specification ID: 001.008
+Specification ID: 001.009
 
-Specification title: Promotional Packages UI
+Specification title: Cart Screen UI
 
 Parent unit: 001 --- Overall Application UI
 
 Approved specification path:
 
-docs/specs/units/001.008-promotional-packages-ui.md
+docs/specs/units/001.009-cart-screen-ui.md
 
 Parent specification path:
 
@@ -48,18 +52,21 @@ Required specification status: Approved.
 Current implementation status: Not Started --- awaiting
 implementation.
 
-Implementation authorization: This continuation prompt, when issued
-by the project owner, constitutes explicit authorization to implement
-the approved scope of specification 001.008, subject to all
-prerequisite, dependency and blocker checks below.
+Implementation authorization: The project owner has explicitly
+approved specification 001.009 and authorized implementation of its
+approved scope. This continuation prompt records that authorization,
+subject to all prerequisite, dependency and blocker checks below.
 
-Scope restriction: Implement specification 001.008 only. Do not
+Scope restriction: Implement specification 001.009 only. Do not
 proceed to another child specification or implement functionality
 assigned to subsequent units.
 
 For future assignments, the project owner will update this section with
-the applicable specification ID, title, paths, status and authorization.
+the applicable specification ID, title, paths, status and
+authorization.
+
 2.1 PARENT-UNIT AND CHILD-SPECIFICATION APPROVAL
+
 Before implementing any child specification:
 1. Read the applicable parent-unit plan completely.
 2. Confirm that the parent-unit plan has been explicitly approved by
@@ -75,9 +82,18 @@ Approval of a child specification does not replace parent-unit approval.
 Approval of a specification also does not, by itself, constitute
 implementation authorization.
 
-If any required approval or authorization is missing, do not implement.
-Report the issue and wait for the project owner's decision.
+The project owner has approved and authorized this assignment as
+recorded in Section 2.2. Verify that the repository copy of the child
+specification reflects this approval. If the repository copy is stale
+or inconsistent with the approved specification supplied by the project
+owner, do not silently overwrite it; report the discrepancy and request
+direction.
+
+If any other required approval or authorization is missing, do not
+implement. Report the issue and wait for the project owner's decision.
+
 2.2 CURRENT ASSIGNMENT APPROVAL RECORD
+
 Parent unit: 001 --- Overall Application UI
 
 Parent plan: docs/specs/units/001-overall-application-ui.md
@@ -85,34 +101,38 @@ Parent plan: docs/specs/units/001-overall-application-ui.md
 Parent-unit approval: Recorded as Approved in the assignment
 context; verify against the actual project documentation.
 
-Child specification: 001.008 --- Promotional Packages UI
+Child specification: 001.009 --- Cart Screen UI
 
 Child specification path:
-docs/specs/units/001.008-promotional-packages-ui.md
+docs/specs/units/001.009-cart-screen-ui.md
 
-Child-specification approval: Must be verified as Approved in the
-actual specification. Do not treat this prompt or the existence of a
-revised draft as evidence of approval.
+Child-specification approval: Explicitly approved by the project owner.
+Verify that the actual specification in the repository records the
+approved status.
 
-Implementation authorization: Granted by the project owner when this
-prompt is issued, provided all required approval and dependency gates
-are satisfied.
+Implementation authorization: Explicitly granted by the project owner
+for specification 001.009, subject to the required approval, dependency
+and blocker gates.
+
 2.3 DEPENDENCY GATE
-Specification 001.008 identifies the following dependencies:
-- 001.002
-- 001.006
-Inspect both specifications and verify their actual responsibilities,
-approval status and relevance to this assignment.
 
-Do not assume the provisional dependency descriptions in 001.008 are
+Specification 001.009 identifies the following dependencies:
+- 001.002
+- 001.007
+- 001.008
+Inspect all three specifications and verify their actual
+responsibilities, approval status and relevance to this assignment.
+
+Do not assume the provisional dependency descriptions in 001.009 are
 authoritative. Use the actual approved specifications and repository
 implementation as the source of truth.
 
 Before implementation, confirm:
 1. Whether each dependency is mandatory or informational.
 2. Whether each mandatory prerequisite has been approved.
-3. Whether required shared components, conventions, package/product
-   presentation inputs or other outputs are available.
+3. Whether required shared components, product information,
+   promotional-package information, presentation conventions or other
+   outputs are available.
 4. Whether any dependency conflict or missing prerequisite blocks
    implementation.
 If a mandatory dependency is unapproved, unavailable or materially
@@ -130,9 +150,9 @@ Before making changes, read:
 8. docs/specs/README.md
 9. docs/specs/INDEX.md
 10. The applicable parent-unit plan.
-11. The complete approved child specification: 001.008 --- Promotional
-    Packages UI.
-12. The dependency specifications 001.002 and 001.006.
+11. The complete approved child specification: 001.009 --- Cart
+    Screen UI.
+12. The dependency specifications 001.002, 001.007 and 001.008.
 Confirm that the parent plan and child specification are approved and
 that this prompt authorizes the current assignment.
 
@@ -144,6 +164,13 @@ Do not modify the approved specification or silently change its
 requirements. If a specification defect, contradiction or missing
 requirement is discovered, document it and request clarification before
 proceeding with affected work.
+
+The approved specification contains open questions. Check whether each
+question has been resolved by approved visual references, existing
+approved specifications or an explicit project-owner decision. If an
+unresolved question materially affects the screen design, displayed
+content or implementation scope, do not guess; report it and pause the
+affected work for clarification.
 4. REPOSITORY AND GIT INSPECTION
 Before modifying anything:
 1. Inspect the current Git branch.
@@ -153,16 +180,17 @@ Before modifying anything:
 5. Inspect configured Git remotes.
 6. Identify the current branch's upstream, if any.
 7. Determine whether unrelated changes exist.
-8. Inspect the existing implementation and relevant
-   promotional-package, product-card, product-details and shared UI
-   components.
+8. Inspect the existing implementation and relevant cart, product,
+   promotional-package and shared UI components.
 9. Inspect existing tests and test conventions.
 Preserve all existing user changes.
 
 Do not reset, discard, overwrite or revert unrelated changes.
 
 Do not assume the repository is clean.
+
 Branch management
+
 Use the existing approved Git workflow.
 
 The project uses two long-lived branches:
@@ -186,7 +214,7 @@ verification and project-owner acceptance.
 Do not force-push or rewrite shared history.
 5. ASSIGNMENT REVIEW
 After reviewing the documentation and repository:
-1. Read every functional requirement in 001.008.
+1. Read every functional requirement in 001.009.
 2. Read every acceptance criterion.
 3. Read the complete UI and visual deconstruction requirements.
 4. Identify what has already been implemented.
@@ -203,8 +231,9 @@ them differently.
 Preserve existing code when it satisfies the approved requirements.
 
 If a requirement is ambiguous or requires an unapproved architectural,
-design-system, dependency, package-data or product-data decision, stop
-and request clarification for the affected work.
+design-system, dependency, product-data, package-data, pricing or
+notice-policy decision, stop and request clarification for the affected
+work.
 
 Do not expand the assignment to resolve unrelated defects.
 6. VISUAL REFERENCE INSPECTION
@@ -223,15 +252,18 @@ project contains a differently spelled name. Do not rename or modify
 reference directories without authorization.
 
 These are the reference-directory locations specified for this
-assignment. Do not assume that a new PROMOTIONAL_PACKAGES directory
-exists or create a new reference-directory requirement.
+assignment. Do not assume that a new CART directory or other
+cart-specific reference directory exists, and do not create a new
+reference-directory requirement.
 
 Inspect all supplied materials in the directories, including relevant
 images, annotations, diagrams and written deconstruction notes.
 
 Establish how the references relate to one another. Do not assume that
 each directory represents an independent application screen.
+
 6.1 Visual interpretation and authority
+
 Apply the following authority:
 - Visual deconstruction materials define the intended visual
   composition, layout, positioning, hierarchy, proportions and
@@ -246,6 +278,7 @@ Apply the following authority:
   permitted to implement.
 The implementation must satisfy both the visual references and the
 project design-system requirements.
+
 6.2 Visual implementation rules
 1. Reproduce the intended visual experience as closely as reasonably
    possible while respecting the design system.
@@ -253,8 +286,8 @@ project design-system requirements.
    applicable.
 3. Do not introduce new visual styles, branding decisions or design
    patterns without approval.
-4. Do not invent missing visual details, package information, product
-   information, prices, quantities or interaction behaviour.
+4. Do not invent missing visual details, product information, package
+   information, prices, quantities, notices or transaction policies.
 5. Where references and design-system rules appear inconsistent,
    document the conflict and request clarification before making an
    implementation decision.
@@ -271,7 +304,7 @@ If the supplied visual materials are missing or inaccessible, report
 that limitation. Do not claim visual-reference compliance without
 inspecting the references.
 7. IMPLEMENTATION RULES
-Implement only the approved scope of specification 001.008.
+Implement only the approved scope of specification 001.009.
 
 Follow:
 - The established Flutter architecture.
@@ -281,92 +314,108 @@ Follow:
 - The dependency restrictions.
 - The testing requirements.
 7.1 Required presentation
-The Promotional Packages UI must implement the applicable requirements
-in the approved specification, including:
 
-Promotional Packages listing: - Promotional package cards in the
-approved listing layout. - Package imagery or approved representative
-placeholders, where supplied. - Package names and descriptions, where
-available. - A summary of products included in each package. - Original
-price, promotional price and discount presentation, where applicable. -
-Appropriate empty or unavailable visual states.
+The Cart Screen UI must implement the applicable requirements in the
+approved specification, including:
 
-Promotional Package Details: - The details presentation for the
-package selected from the listing. - Package imagery or approved
-representative placeholder, where supplied. - Package name and
-description, where available. - The full list of products included in
-the selected package. - The quantity of each included product, where
-supplied by approved project information or clearly identified mock
-data. - Original and promotional price presentation and discount labels,
-where applicable. - Appropriate unavailable or missing-information
-presentation. - Scrolling for long lists of included products.
-
+Populated cart:
+- Present individual product cart lines.
+- Present promotional package cart lines.
+- Support a populated presentation containing products and packages
+  together where represented by the approved references and permitted
+  mock data.
+- Support product-only and package-only cart presentations where
+  required by the specification.
+- Display applicable product/package imagery or approved placeholders.
+- Display names and relevant descriptive or variant information where
+  supported by approved project information.
+- Display mock quantities.
+- Display applicable mock unit or package prices.
+- Display line amounts only where required by the approved references.
+- Present quantity adjustment and item removal controls as visual
+  affordances only.
+Cart summary:
+- Present the subtotal and total information required by the approved
+  visual references.
+- Use clearly identified mock values.
+- Do not calculate or recalculate line amounts, subtotal, fees,
+  discounts or totals.
+- Do not present mock totals as authoritative or final transaction
+  amounts.
+- Do not introduce delivery fees, taxes, discounts, vouchers or other
+  charges unless established by approved references or an approved
+  specification.
+Additional cart states:
+- Present a clear empty-cart state.
+- Present informational or warning notices where required by the
+  approved references and resolved requirements.
+- Support scrolling when cart contents exceed the available screen
+  space.
+- If a checkout or continuation control appears in the approved
+  references, display it only as a non-operational visual affordance,
+  in the presentation agreed by the approved specification or explicit
+  project-owner clarification.
 Use the approved visual references to determine the actual composition
 and component arrangement. Do not assume a layout that is not supported
 by the references or approved design system.
-7.2 Navigation and presentation-only boundaries
-Basic UI navigation is within this specification:
-- Selecting a promotional package card opens the corresponding package
-  details screen.
-- The details screen presents the package selected by the customer.
-- Returning from package details takes the customer back to the
-  promotional packages listing.
-This navigation is presentation-level behaviour. It does not authorize
-package purchasing, cart operations or business logic.
 
-The following table defines the permitted presentation and excluded
-behaviour:
-  Area                    Permitted               Excluded behaviour
-  Package listing         Display package cards   Backend retrieval, live
-and supplied or         catalogue integration
-approved sample package or package management.
-information.            
+7.2 Presentation-only boundaries
 
-  Package imagery         Display supplied        Unapproved external
-package imagery or an   image integration or
-approved placeholder.   image-management
-functionality.
+This specification implements the visual cart presentation. It does
+not implement cart operations or transaction behaviour.
 
-  Package information     Display package name    Inventing unsupported
-and description.        package attributes or
-business rules.
+The following boundaries apply:
 
-  Included products       Display the products    Editing package
-included in a package   contents, validating
-and their approved or   package composition or
-clearly identified mock modifying product
-quantities.             quantities.
+Area: Product cart lines
+Permitted: Display approved or clearly identified mock product
+information, image/placeholder, name, applicable description/variant,
+quantity, price and reference-supported line amount.
+Excluded: Product retrieval from a backend, stock validation, live
+pricing or product mutation.
 
-  Pricing                 Display clearly         Live pricing, price
-identified mock         calculations or
-original and            authoritative
-promotional prices      transaction pricing.
-where required.         
+Area: Promotional package cart lines
+Permitted: Display approved or clearly identified mock package
+information, image/placeholder, name, applicable description, quantity,
+price and reference-supported line amount.
+Excluded: Package retrieval from a backend, package mutation,
+eligibility validation or live package pricing.
 
-  Discounts               Display illustrative    Live discount
-discount labels where   calculation,
-applicable.             eligibility validation
-or promotion-engine
-behaviour.
+Area: Quantity controls
+Permitted: Display quantity adjustment controls as visual affordances.
+Excluded: Changing quantities, mutating cart lines or recalculating
+amounts.
 
-  Availability            Display an approved or  Stock validation or
-clearly identified      real-time availability
-illustrative            checks.
-availability state.     
+Area: Removal controls
+Permitted: Display item removal controls as visual affordances.
+Excluded: Removing items or mutating cart contents.
 
-  Listing-to-details      Open the corresponding  Cart, checkout,
-navigation              package details         purchase or unrelated
-presentation.           navigation flows.
+Area: Cart summary
+Permitted: Display reference-supported subtotal and total rows using
+clearly identified mock values.
+Excluded: Calculations, recalculations, authoritative transaction
+amounts, fees, taxes, discounts or other unapproved charges.
 
-  Return navigation       Return from package     Unapproved workflow or
-details to the listing. state-management
-behaviour beyond what
-is needed for this UI
-navigation.
-Long package contents   Display the             Package mutation or
-included-product list   other business
-with appropriate        operations.
-scrolling.
+Area: Empty cart
+Permitted: Display the approved empty-cart visual state and message.
+Excluded: Cart persistence, cart recovery or business operations.
+
+Area: Issues and notices
+Permitted: Display approved informational or warning notices.
+Excluded: Server validation, live stock or price warnings, or invented
+notice policies and scenarios.
+
+Area: Scrolling
+Permitted: Allow the cart content to scroll when it exceeds available
+screen space.
+Excluded: Unrelated workflow or business behaviour.
+
+Area: Checkout/continuation affordance
+Permitted: Display the control only if present in approved references
+and required by the approved specification or project-owner
+clarification.
+Excluded: Checkout navigation, payment, order creation or purchase
+processing.
+
 7.3 General implementation rules
 - Use reusable components where appropriate.
 - Keep widgets focused on presentation.
@@ -381,15 +430,17 @@ scrolling.
 - Preserve existing application conventions.
 - Do not introduce unapproved architectural changes.
 7.4 Unit 001 restrictions
+
 During Unit 001:
 - Use mock data only where required for visual presentation.
 - Clearly identify mock data.
 - Do not implement real API integration.
 - Do not introduce backend communication.
 - Do not introduce production business operations.
-- Do not implement live pricing, discount calculations, stock
-  validation, cart or checkout functionality.
-- Do not implement package creation, mutation or modification.
+- Do not implement cart calculations or cart mutation.
+- Do not implement live pricing, discounts, stock validation, checkout,
+  payment or purchase functionality.
+- Do not implement cart persistence or synchronization.
 - Do not prematurely implement future specifications.
 If additional work is necessary but outside the approved scope, report
 it instead of implementing it.
@@ -398,31 +449,35 @@ Mock data may be used only for visual presentation and must be clearly
 identified.
 
 Permitted sample presentation data may include:
-- Package name.
-- Package description.
-- Package imagery or approved placeholder.
-- Products included in a package.
-- Quantities of included products.
-- Original price.
-- Promotional price.
-- Illustrative discount label.
-- Illustrative availability or unavailable state.
+- Product names and images/placeholders.
+- Product descriptions or variants, where supported by approved
+  project information.
+- Promotional package names and images/placeholders.
+- Package descriptions, where supported by approved project
+  information.
+- Displayed quantities.
+- Unit or package prices.
+- Line amounts, where required by the approved references.
+- Subtotal and total values.
+- Approved informational or warning notice content.
 Requirements:
 1. Do not present sample prices as authoritative transaction values.
-2. Do not invent package attributes, included products or quantities.
-3. Do not invent availability or stock claims.
-4. Do not invent package or product information to fill gaps in the
-   visual references.
+2. Do not invent product or package attributes, quantities or
+   composition.
+3. Do not invent fees, taxes, discounts, pricing policies or transaction
+   rules.
+4. Do not invent issue/notice scenarios or wording where approval is
+   required.
 5. Use approved placeholders or omission rules for missing optional
    information.
 6. Inspect existing project data and documentation before introducing
    mock presentation data.
 7. Do not introduce real API integration or backend communication.
-8. Do not implement pricing calculations, discount calculations,
-   package eligibility, inventory validation, cart or checkout
+8. Do not implement cart calculations, quantity mutation, item removal,
+   stock validation, cart persistence, checkout, payment or purchase
    operations.
-Any missing data contract, field, policy or configuration must be
-recorded as an open question or blocker.
+Any missing data contract, field, pricing policy, notice policy or
+configuration must be recorded as an open question or blocker.
 9. TESTING AND VERIFICATION
 Testing is mandatory.
 
@@ -442,7 +497,9 @@ possible.
 
 Do not rely exclusively on compilation or static analysis to claim UI
 correctness.
+
 9.1 Verification requirements
+
 For every acceptance criterion:
 - Identify the criterion.
 - Identify the implementation satisfying it.
@@ -461,29 +518,36 @@ Never mark a requirement as PASS without evidence.
 Do not weaken or delete tests merely to obtain passing results.
 
 If a test fails, investigate and report the failure.
+
 9.2 Visual and interaction verification
-For the Promotional Packages UI:
-1. Verify the promotional packages listing against the supplied visual
+
+For the Cart Screen UI:
+1. Verify individual product cart lines against the supplied visual
    references.
-2. Verify package card imagery, proportions and presentation where
-   applicable.
-3. Verify package name, description and included-product summary
-   hierarchy.
-4. Verify the package details presentation for the selected package.
-5. Verify that the included products and their quantities are presented
-   correctly using approved or clearly identified mock data.
-6. Verify original price, promotional price and discount presentation
-   against docs/UI_CONTEXT.md.
-7. Verify empty and unavailable states.
-8. Verify listing-to-details navigation opens the corresponding
-   package.
-9. Verify return navigation takes the customer back to the listing.
-10. Verify scrolling for long included-product lists.
-11. Verify that no excluded business behaviour or API/backend
+2. Verify promotional package cart lines against the supplied visual
+   references.
+3. Verify a populated cart containing products and packages together
+   where required by the approved references.
+4. Verify product-only and package-only presentations where required.
+5. Verify applicable images/placeholders, names and descriptive
+   information.
+6. Verify displayed quantities, prices and reference-supported line
+   amounts.
+7. Verify quantity and removal controls are visual affordances only and
+   do not mutate cart contents.
+8. Verify the subtotal and total presentation uses mock values and does
+   not implement transaction calculations.
+9. Verify the empty-cart state.
+10. Verify the informational or warning issue/notice presentation.
+11. Verify scrolling for long cart contents.
+12. If a checkout/continuation control is present, verify that it does
+    not initiate navigation or transaction behaviour outside this
+    specification.
+13. Verify that no excluded business behaviour or API/backend
     integration has been introduced.
-12. Compare the rendered UI with the supplied visual deconstruction
+14. Compare the rendered UI with the supplied visual deconstruction
     materials.
-13. Check relevant responsive layouts and screen sizes supported by the
+15. Check relevant responsive layouts and screen sizes supported by the
     project.
 Record any visual or interaction differences that cannot be resolved
 without an unapproved decision.
@@ -494,9 +558,11 @@ docs/PROGRESS_TRACKER.md
 
 Update the tracker as part of the assignment when authorized by this
 prompt.
+
 Update rules
+
 At the beginning of implementation:
-- Record specification 001.008 as In Progress.
+- Record specification 001.009 as In Progress.
 - Update the current assignment information if necessary.
 - Preserve existing tracker structure and historical information.
 During implementation:
@@ -535,16 +601,18 @@ If the tracker conflicts with the actual repository or approved
 specification, report the discrepancy before changing it.
 11. GIT COMMIT AND GITHUB PUSH PROCESS
 Git operations must be deliberate and traceable.
+
 Before committing
 1. Review all changed files.
 2. Review the complete diff.
-3. Confirm that changes belong to specification 001.008.
+3. Confirm that changes belong to specification 001.009.
 4. Check for secrets, credentials and sensitive files.
 5. Run the required tests.
 6. Run static analysis.
 7. Confirm that the progress tracker accurately reflects the current
    status.
 Commit rules
+
 Only commit when the project owner has authorized committing.
 
 Use descriptive commit messages.
@@ -555,8 +623,10 @@ type(specification): concise description
 
 Example:
 
-feat(001.008): implement promotional packages presentation
+feat(001.009): implement cart screen presentation
+
 Push rules
+
 Only push when the project owner has authorized pushing.
 
 Before pushing:
@@ -571,6 +641,7 @@ After pushing:
 3. Record the commit hash.
 4. Report the result.
 Important
+
 A commit does not mean the specification is complete.
 
 A successful push does not mean the specification is complete.
@@ -583,30 +654,38 @@ If commit or push authorization has not been provided, leave changes
 uncommitted and unpushed.
 12. COMPLETION REPORT
 At the end of the assignment, provide a structured report.
+
 A. Assignment information
-- Specification ID: 001.008
-- Specification title: Promotional Packages UI
+- Specification ID: 001.009
+- Specification title: Cart Screen UI
 - Parent unit: 001 --- Overall Application UI
 - Implementation status:
 B. Implementation summary
+
 Explain what was implemented, corrected or verified.
+
 C. Visual reference review
+
 Report:
 - Reference directories inspected.
 - Actual directory names found in the repository.
 - Files or visual materials reviewed.
-- How the references relate to the implemented listing and details UI.
+- How the references relate to the implemented cart presentation and
+  states.
 - Any missing, ambiguous or conflicting visual information.
 - Whether visual comparison was performed.
 D. Files changed
+
 List:
 - Files created.
 - Files modified.
 - Files deleted, if explicitly authorized.
 Explain the purpose of significant changes.
+
 E. Dependencies
+
 Report:
-- Whether dependencies 001.002 and 001.006 were inspected.
+- Whether dependencies 001.002, 001.007 and 001.008 were inspected.
 - Their verified responsibilities.
 - Their approval status.
 - Whether each dependency was mandatory or informational for this
@@ -615,38 +694,45 @@ Report:
 - Any dependencies added, removed or changed.
 - Dependency versions changed, if applicable.
 If none, explicitly state that no dependencies changed.
+
 F. Testing results
+
 Report:
 - flutter analyze result.
 - flutter test result.
 - Other tests performed.
 - Manual emulator/device verification performed.
 - Visual-reference comparison performed.
-- Listing-to-details and return-navigation verification.
+- Product-line and package-line presentation verification.
+- Quantity/removal affordance verification.
+- Summary, empty-cart, issue/notice and scrolling verification.
 - Known failures or limitations.
 G. Acceptance criteria
+
 Include every applicable acceptance criterion from the approved
 specification.
 
 Use the actual acceptance criteria in the approved specification if its
-contents differ from this table. Do not omit criteria.
-
-  Acceptance criterion   Result           Verification evidence
-  AC-001                 PASS/FAIL/etc.   Evidence
-AC-002                 PASS/FAIL/etc.   Evidence
-AC-003                 PASS/FAIL/etc.   Evidence
-AC-004                 PASS/FAIL/etc.   Evidence
-AC-005                 PASS/FAIL/etc.   Evidence
-AC-006                 PASS/FAIL/etc.   Evidence
-AC-007                 PASS/FAIL/etc.   Evidence
-AC-008                 PASS/FAIL/etc.   Evidence
-AC-009                 PASS/FAIL/etc.   Evidence
+contents differ from this summary. Do not omit criteria.
+Acceptance criterion	Result	Verification evidence
+AC-001	PASS/FAIL/etc.	Evidence
+AC-002	PASS/FAIL/etc.	Evidence
+AC-003	PASS/FAIL/etc.	Evidence
+AC-004	PASS/FAIL/etc.	Evidence
+AC-005	PASS/FAIL/etc.	Evidence
+AC-006	PASS/FAIL/etc.	Evidence
+AC-007	PASS/FAIL/etc.	Evidence
+AC-008	PASS/FAIL/etc.	Evidence
+AC-009	PASS/FAIL/etc.	Evidence
+AC-010	PASS/FAIL/etc.	Evidence
 H. Progress tracker
+
 Report:
 - Whether the tracker was updated.
 - Which entries changed.
 - The final specification status.
 I. Git and GitHub
+
 Report:
 - Current branch.
 - Changed files.
@@ -655,8 +741,11 @@ Report:
 - Push result, if authorized.
 - Remote branch, if applicable.
 J. Outstanding issues
+
 List unresolved issues, blockers and unverified requirements.
+
 K. Project-owner action
+
 Clearly state whether the work is:
 - Awaiting verification.
 - Awaiting project-owner review.
@@ -674,13 +763,14 @@ Never:
 - Introduce backend communication or production business operations.
 - Change approved architecture without authorization.
 - Change the approved design system without permission.
-- Invent missing visual details, package information, product
-  information, prices, quantities or availability claims.
+- Invent missing visual details, product information, package
+  information, prices, quantities, fees, taxes, discounts, notice
+  policies or transaction rules.
 - Treat visual references as authorization for additional
   functionality.
-- Implement live pricing, discount calculations, package eligibility,
-  stock validation, cart, checkout or purchase operations.
-- Modify package contents or implement package mutation.
+- Implement cart calculations, quantity mutation, item removal,
+  authoritative pricing, stock validation, cart persistence, checkout,
+  payment or purchase operations.
 - Overwrite unrelated user work.
 - Hide test failures.
 - Claim verification without evidence.
@@ -690,8 +780,8 @@ Never:
 - Falsify progress tracker information.
 - Continue through a blocking ambiguity by guessing.
 14. FINAL EXECUTION INSTRUCTION
-Execute the current assignment for specification 001.008 ---
-Promotional Packages UI only.
+Execute the current assignment for specification 001.009 ---
+Cart Screen UI only.
 
 Start by reading the project documentation, approved parent plan,
 approved child specification and dependency specifications.
@@ -699,7 +789,10 @@ approved child specification and dependency specifications.
 Inspect the actual repository, Git state, existing implementation and
 supplied visual references before making changes.
 
-Verify all required approvals and dependency gates.
+Verify all required approvals and dependency gates. The project owner
+has approved and authorized this specification; confirm that the
+repository documentation reflects that approval and report any
+discrepancy.
 
 Identify existing work and prepare a focused implementation plan.
 
@@ -709,17 +802,24 @@ scope.
 Follow the visual deconstruction materials and centralized design-system
 rules.
 
-Implement the promotional packages listing and package details
-presentation, including the approved package information,
-included-product summary and quantities, price/discount presentation,
-empty/unavailable states, long-list scrolling and basic navigation
-between listing and details.
+Implement the cart screen presentation, including individual product
+lines, promotional package lines, displayed quantities and prices,
+visual-only quantity and removal controls, the required subtotal/total
+summary, empty-cart state, issue/notice presentation and scrolling for
+long cart contents.
 
-Keep all package content and pricing presentation-only. Use clearly
-identified mock data only where permitted. Do not implement live
-pricing, discount calculations, package eligibility, stock validation,
-package modification, cart operations, checkout, purchase operations,
-API integration or backend communication.
+If the approved references require a checkout or continuation control,
+display it only as a non-operational visual affordance, subject to the
+approved specification and any resolved open question.
+
+Keep all cart content and pricing presentation-only. Use clearly
+identified mock data only where permitted. Do not implement cart
+calculations, quantity mutation, item removal, cart persistence, live
+pricing, discounts, stock validation, checkout, payment, purchase
+operations, API integration or backend communication.
+
+Resolve or report any specification open question that materially
+affects implementation. Do not guess or expand the approved scope.
 
 Verify every acceptance criterion using actual evidence.
 
@@ -727,11 +827,12 @@ Run the required tests and static analysis.
 
 Update the progress tracker accurately.
 
-Follow all Git and GitHub authorization rules.
+Follow all Git and GitHub authorization rules. Do not commit or push
+unless separately authorized by the project owner.
 
 When finished, provide the complete completion report.
 
-Stop after specification 001.008.
+Stop after specification 001.009.
 
 Wait for the project owner's review and next instruction before starting
 another specification.

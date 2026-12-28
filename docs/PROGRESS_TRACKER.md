@@ -8,10 +8,10 @@
 | Project Type | Flutter Mobile Application |
 | Current Phase | Documentation, SDD Review and Planning |
 | Current Parent Unit | 001 — Overall Application UI |
-| Current Sub-Unit | 001.005 — Home Screen UI |
-| Current Activity | Implemented 001.005; awaiting verification and acceptance |
+| Current Sub-Unit | 001.006 — Product Catalogue UI |
+| Current Activity | Implemented 001.006; static analysis passes; widget tests written but not runnable in this environment (flutter_test resolution failure) |
 | Overall Project Status | Preparation and SDD Setup |
-| Last Updated | 2026-12-27 |
+| Last Updated | 2026-12-28 |
 
 ### Status Definitions
 
@@ -210,6 +210,7 @@ The current sub-unit is:
 | 001.003 | Application Shell and Navigation Presentation | Completed |
 | 001.004 | Authentication Screens UI | Completed |
 | 001.005 | Home Screen UI | Implemented |
+| 001.006 | Product Catalogue UI | Implemented |
 
 Only the current sub-unit should be prepared for implementation. Later sub-units remain in the roadmap until their turn.
 
@@ -381,7 +382,7 @@ This section tracks the major customer-facing application features. It does not 
 |---|---|---|---|---|
 | Authentication | Not Started | Not Started | Not Started | Not Started |
 | Home | Completed | Not Started | Not Started | Implemented |
-| Product Catalogue | Not Started | Not Started | Not Started | Not Started |
+| Product Catalogue | Completed | Not Started | Not Started | Implemented |
 | Product Details | Not Started | Not Started | Not Started | Not Started |
 | Promotional Packages | Not Started | Not Started | Not Started | Not Started |
 | Cart | Not Started | Not Started | Not Started | Not Started |

@@ -1,17 +1,21 @@
-import 'dart:async';
-
 import 'package:freshfreeze/core/theme/app_colors.dart';
 import 'package:freshfreeze/core/theme/app_typography.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/app_badge.dart';
 import '../../core/widgets/app_button.dart';
+import 'view_models/otp_verification_view_model.dart';
 
 /// OTP verification screen for customer authentication.
 ///
 /// This is a visual, UI-only screen. No real OTP verification, delivery,
 /// or session management is implemented. All data and interactions are mock.
+///
+/// Form state, validation, and the temporary local resend countdown live in
+/// [OtpVerificationViewModel], exposed through Provider. The view remains
+/// responsible for presentation only.
 class OtpVerificationScreen extends StatefulWidget {
   const OtpVerificationScreen({super.key});
 
@@ -21,68 +25,30 @@ class OtpVerificationScreen extends StatefulWidget {
 
 class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   static const int _otpLength = 6;
-  static const int _countdownSeconds = 120;
 
   final List<TextEditingController> _controllers =
       List.generate(_otpLength, (_) => TextEditingController());
   final List<FocusNode> _focusNodes =
       List.generate(_otpLength, (_) => FocusNode());
 
-  int _remainingSeconds = _countdownSeconds;
-  Timer? _timer;
-  bool _showResend = false;
-  bool _showInvalidFeedback = false;
-  bool _showSuccess = false;
-
   @override
   void initState() {
     super.initState();
-    _startCountdown();
-    for (int i = 0; i < _otpLength; i++) {
-      _controllers[i].addListener(_onOtpChanged);
+  }
+
+  void _onOtpChanged(int index, String value) {
+    context.read<OtpVerificationViewModel>().onOtpChanged(index, value);
+    if (value.isNotEmpty && index < _otpLength - 1) {
+      _focusNodes[index + 1].requestFocus();
+    }
+    if (value.isEmpty && index > 0) {
+      _focusNodes[index - 1].requestFocus();
     }
   }
 
-  void _startCountdown() {
-    _timer?.cancel();
-    setState(() {
-      _remainingSeconds = _countdownSeconds;
-      _showResend = false;
-    });
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (_remainingSeconds <= 0) {
-        timer.cancel();
-        setState(() => _showResend = true);
-      } else {
-        setState(() => _remainingSeconds--);
-      }
-    });
-  }
-
-  void _onOtpChanged() {
-    setState(() {});
-  }
-
-  bool get _isOtpComplete {
-    return _controllers.every((c) => c.text.trim().isNotEmpty);
-  }
-
-  String get _otpValue {
-    return _controllers.map((c) => c.text.trim()).join();
-  }
-
   void _onVerify() {
-    // Mock verification: "000000" simulates an invalid OTP.
-    if (_otpValue == '000000') {
-      setState(() {
-        _showInvalidFeedback = true;
-        _showSuccess = false;
-      });
-    } else {
-      setState(() {
-        _showInvalidFeedback = false;
-        _showSuccess = true;
-      });
+    // Mock verification: no real OTP verification or authentication occurs.
+    if (context.read<OtpVerificationViewModel>().onVerify()) {
       Future.delayed(const Duration(milliseconds: 800), () {
         if (mounted) {
           context.go('/shell');
@@ -91,25 +57,22 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
     }
   }
 
+  void _onResend() {
+    context.read<OtpVerificationViewModel>().onResend();
+  }
+
   @override
   void dispose() {
-    _timer?.cancel();
     for (int i = 0; i < _otpLength; i++) {
-      _controllers[i].removeListener(_onOtpChanged);
       _controllers[i].dispose();
       _focusNodes[i].dispose();
     }
     super.dispose();
   }
 
-  String _formatTime(int seconds) {
-    final minutes = seconds ~/ 60;
-    final secs = seconds % 60;
-    return '${minutes.toString().padLeft(2, '0')}:${secs.toString().padLeft(2, '0')}';
-  }
-
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<OtpVerificationViewModel>();
     return Scaffold(
       appBar: AppBar(
         title: const Text('Verify Code'),
@@ -146,20 +109,24 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                         counterText: '',
                         contentPadding: const EdgeInsets.symmetric(vertical: 12),
                       ),
-                      onChanged: (value) {
-                        if (value.isNotEmpty && index < _otpLength - 1) {
-                          _focusNodes[index + 1].requestFocus();
-                        }
-                        if (value.isEmpty && index > 0) {
-                          _focusNodes[index - 1].requestFocus();
-                        }
-                      },
+                      onChanged: (value) => _onOtpChanged(index, value),
                     ),
                   );
                 }),
               ),
               const SizedBox(height: 16),
-              if (_showInvalidFeedback)
+              if (vm.otpError != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    vm.otpError!,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.errorRed,
+                    ),
+                  ),
+                ),
+              if (vm.showInvalidFeedback && vm.otpError == null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
@@ -170,7 +137,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     ),
                   ),
                 ),
-              if (_showSuccess)
+              if (vm.showSuccess)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Row(
@@ -190,20 +157,20 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
               const SizedBox(height: 8),
               AppButton(
                 label: 'Verify',
-                onPressed: _isOtpComplete ? _onVerify : null,
+                onPressed: vm.isOtpComplete ? _onVerify : null,
               ),
               const SizedBox(height: 24),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (!_showResend) ...[
+                  if (!vm.showResend) ...[
                     Text(
-                      'Resend code in ${_formatTime(_remainingSeconds)}',
+                      'Resend code in ${vm.formattedTime}',
                       style: AppTypography.supporting,
                     ),
                   ] else ...[
                     TextButton(
-                      onPressed: _startCountdown,
+                      onPressed: _onResend,
                       child: Text(
                         'Resend Code',
                         style: TextStyle(

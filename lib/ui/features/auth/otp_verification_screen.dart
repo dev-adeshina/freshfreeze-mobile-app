@@ -1,12 +1,12 @@
 import 'dart:async';
 
+import 'package:freshfreeze/core/theme/app_colors.dart';
+import 'package:freshfreeze/core/theme/app_typography.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
 import '../../core/widgets/app_badge.dart';
 import '../../core/widgets/app_button.dart';
-import '../../core/widgets/app_shell.dart';
 
 /// OTP verification screen for customer authentication.
 ///
@@ -83,15 +83,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         _showInvalidFeedback = false;
         _showSuccess = true;
       });
-      // TEMPORARY DEVELOPMENT PREVIEW: navigates to dashboard on success.
-      // Remove when proper navigation is implemented in Unit 002/003.
       Future.delayed(const Duration(milliseconds: 800), () {
         if (mounted) {
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute<void>(
-              builder: (_) => const AppShell(),
-            ),
-          );
+          context.go('/shell');
         }
       });
     }

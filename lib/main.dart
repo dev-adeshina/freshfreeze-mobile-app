@@ -1,7 +1,6 @@
+import 'package:freshfreeze/core/config/app_router.dart';
+import 'package:freshfreeze/core/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'core/theme/app_theme.dart';
-import 'ui/features/auth/phone_number_entry_screen.dart';
 
 void main() {
   runApp(const FreshFreezeApp());
@@ -13,13 +12,11 @@ class FreshFreezeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Fresh Freeze',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      // TEMPORARY DEVELOPMENT PREVIEW: launches into auth flow.
-      // Remove when proper navigation is implemented in Unit 002/003.
-      home: const PhoneNumberEntryScreen(),
+      routerConfig: appRouter,
     );
   }
 }

@@ -1,53 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
+import '../../features/cart/cart_screen.dart';
 import '../../features/catalogue/catalogue_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/orders/orders_screen.dart';
-
-/// Placeholder destination shown until the corresponding feature screen
-/// is implemented in a later sub-unit.
-class _PlaceholderDestination extends StatelessWidget {
-  const _PlaceholderDestination({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.construction_rounded,
-              size: 48,
-              color: AppColors.secondaryText,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              title,
-              style: AppTypography.sectionTitle,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'This screen will be implemented in a later sub-unit.',
-              textAlign: TextAlign.center,
-              style: AppTypography.supporting,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+import '../../features/profile/profile_screen.dart';
 
 /// Visual application shell with a bottom navigation bar.
 ///
-/// This is a presentation-only shell. Real navigation logic, routing,
-/// and authentication guards are introduced in later units.
+/// This is a presentation-only shell wired to the application's GoRouter
+/// routes. Real navigation logic and authentication guards are introduced
+/// in later units.
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
 
@@ -94,12 +57,12 @@ class _AppShellState extends State<AppShell> {
       ),
       body: IndexedStack(
         index: _selectedIndex,
-        children: const [
+        children:         const [
           HomeScreen(),
           CatalogueScreen(),
-          _PlaceholderDestination(title: 'Cart'),
+          CartScreen(),
           OrdersScreen(),
-          _PlaceholderDestination(title: 'Account'),
+          ProfileScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(

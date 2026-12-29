@@ -1,10 +1,10 @@
+import 'package:freshfreeze/core/theme/app_colors.dart';
+import 'package:freshfreeze/core/theme/app_typography.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
 import '../../core/widgets/app_badge.dart';
 import '../../core/widgets/app_card.dart';
-import 'order_detail_screen.dart';
 
 /// Orders history screen for Fresh Freeze (UI-only, mock data).
 class OrdersScreen extends StatelessWidget {
@@ -104,11 +104,7 @@ class _OrderCard extends StatelessWidget {
     return AppCard(
       child: InkWell(
         onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => OrderDetailScreen(order: order),
-            ),
-          );
+          context.push('/order/${order.id}');
         },
         child: Padding(
           padding: const EdgeInsets.all(12),

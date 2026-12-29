@@ -6,12 +6,12 @@
 |---|---|
 | Project Name | Fresh Freeze |
 | Project Type | Flutter Mobile Application |
-| Current Phase | Documentation, SDD Review and Planning |
-| Current Parent Unit | 001 — Overall Application UI |
-| Current Sub-Unit | 001.015 — Global Visual States, Responsiveness and Accessibility |
-| Current Activity | 001.015 review prepared; static analysis passes; existing tests pass (15 pass); emulator verification pending |
+| Current Phase | Unit 002 — UI Interactions and Application State |
+| Current Parent Unit | 002 — UI Interactions and Application State |
+| Current Sub-Unit | 002.001 — Navigation and Application Shell Interactions |
+| Current Activity | Implemented 002.001; GoRouter routes defined; shell and feature navigation converted; route parameter and unknown-route handling verified; static analysis passes; all 22 tests pass; app launches on emulator; awaiting user review |
 | Overall Project Status | Preparation and SDD Setup |
-| Last Updated | 2026-12-28 |
+| Last Updated | 2026-12-29 |
 
 ### Status Definitions
 
@@ -236,7 +236,22 @@ Expected areas include:
 
 Real API integration remains outside this unit unless explicitly approved.
 
-**Sub-unit roadmap:** 11 draft specifications created. Review and approval will follow Unit 001 completion.
+**Sub-unit roadmap:**
+
+| Sub-Unit | Title | Status |
+|---|---|---|
+| 002.001 | Navigation and Application Shell Interactions | Needs Review |
+| 002.002 | Authentication Form Interactions | Draft |
+| 002.003 | Home and Catalogue Browsing State | Draft |
+| 002.004 | Product Details and Selection State | Draft |
+| 002.005 | Promotional Package Selection State | Draft |
+| 002.006 | Cart Local State and Interactions | Draft |
+| 002.007 | Profile and Address Form Interactions | Draft |
+| 002.008 | Checkout and Payment Selection State | Draft |
+| 002.009 | Orders and Tracking Presentation State | Draft |
+| 002.010 | Notifications and Quotation Form Interactions | Draft |
+| 002.011 | Global UI Feedback and State Handling | Draft |
+
 
 ### Unit 003 — API Integration
 

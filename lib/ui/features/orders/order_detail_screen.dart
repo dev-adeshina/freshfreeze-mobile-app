@@ -1,20 +1,35 @@
+import 'package:freshfreeze/core/theme/app_colors.dart';
+import 'package:freshfreeze/core/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
 import '../../core/widgets/app_badge.dart';
 import '../../core/widgets/app_card.dart';
+import '../../core/widgets/route_not_found_screen.dart';
 import '../../core/widgets/section_header.dart';
 import 'orders_screen.dart';
 
 /// Order detail screen (UI-only, mock data).
+///
+/// Resolves the order from local mock data using the route parameter.
 class OrderDetailScreen extends StatelessWidget {
-  const OrderDetailScreen({required this.order, super.key});
+  const OrderDetailScreen({required this.orderId, super.key});
 
-  final OrderMock order;
+  final String orderId;
 
   @override
   Widget build(BuildContext context) {
+    OrderMock? order;
+    for (final candidate in kMockOrders) {
+      if (candidate.id == orderId) {
+        order = candidate;
+        break;
+      }
+    }
+
+    if (order == null) {
+      return const RouteNotFoundScreen();
+    }
+
     return Scaffold(
       backgroundColor: AppColors.paleBlue,
       appBar: AppBar(title: Text(order.id)),

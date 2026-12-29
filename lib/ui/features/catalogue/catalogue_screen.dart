@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
@@ -7,6 +8,7 @@ import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_image_container.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../../core/widgets/section_header.dart';
+import 'view_models/catalogue_browsing_view_model.dart';
 
 /// Product catalogue screen for the Fresh Freeze customer application.
 ///
@@ -19,6 +21,7 @@ class CatalogueScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<CatalogueBrowsingViewModel>();
     return Scaffold(
       backgroundColor: AppColors.paleBlue,
       body: SafeArea(
@@ -28,13 +31,24 @@ class CatalogueScreen extends StatelessWidget {
             const SizedBox(height: 8),
             const _CatalogueHeader(),
             const SizedBox(height: 16),
-            const _SearchField(),
+            _SearchField(vm: vm),
             const SizedBox(height: 16),
-            const _CategorySelection(),
+            _CategorySelection(
+              selectedCategory: vm.selectedCategory,
+              onCategorySelected: vm.selectCategory,
+            ),
             const SizedBox(height: 16),
-            const _FilterAndSortControls(),
+            _FilterAndSortControls(vm: vm),
             const SizedBox(height: 16),
-            const _ProductGrid(),
+            if (!vm.hasProducts)
+              const _EmptyCatalogueStateExample()
+            else if (vm.hasNoResults)
+              const _NoResultsStateExample()
+            else
+              _ProductGrid(
+                products: vm.filteredProducts,
+                itemCount: vm.filteredProducts.length,
+              ),
             const SizedBox(height: 16),
             const _LoadingStateExample(),
             const SizedBox(height: 16),
@@ -56,19 +70,6 @@ class _CatalogueCategoryMock {
   final bool selected;
 }
 
-class _CatalogueProductMock {
-  const _CatalogueProductMock({
-    required this.name,
-    required this.detail,
-    required this.price,
-    required this.available,
-  });
-  final String name;
-  final String detail;
-  final String price;
-  final bool available;
-}
-
 const _categories = <_CatalogueCategoryMock>[
   _CatalogueCategoryMock(name: 'Beef', selected: true),
   _CatalogueCategoryMock(name: 'Chicken', selected: false),
@@ -77,45 +78,6 @@ const _categories = <_CatalogueCategoryMock>[
   _CatalogueCategoryMock(name: 'Packs', selected: false),
   _CatalogueCategoryMock(name: 'Seafood', selected: false),
   _CatalogueCategoryMock(name: 'Dairy', selected: false),
-];
-
-const _products = <_CatalogueProductMock>[
-  _CatalogueProductMock(
-    name: 'Frozen Beef',
-    detail: 'Premium Cut • 1kg Pack',
-    price: '₦8,500/kg',
-    available: true,
-  ),
-  _CatalogueProductMock(
-    name: 'Chicken Laps',
-    detail: 'Whole • Frozen • 1kg',
-    price: '₦4,800/kg',
-    available: true,
-  ),
-  _CatalogueProductMock(
-    name: 'Turkey Wings',
-    detail: 'Frozen • 1kg Pack',
-    price: '₦5,200/kg',
-    available: true,
-  ),
-  _CatalogueProductMock(
-    name: 'Frozen Fish',
-    detail: 'Mackerel • Whole • 1kg',
-    price: '₦6,500/kg',
-    available: true,
-  ),
-  _CatalogueProductMock(
-    name: 'Frozen Shrimp',
-    detail: 'Peeled • 500g',
-    price: '₦9,800',
-    available: false,
-  ),
-  _CatalogueProductMock(
-    name: 'Mixed Vegetables',
-    detail: '500g Pack',
-    price: '₦2,500',
-    available: true,
-  ),
 ];
 
 // ---------------------------------------------------------------------------
@@ -139,14 +101,18 @@ class _CatalogueHeader extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _SearchField extends StatelessWidget {
-  const _SearchField();
+  const _SearchField({required this.vm});
+
+  final CatalogueBrowsingViewModel vm;
 
   @override
   Widget build(BuildContext context) {
     return AppTextField(
+      controller: vm.searchController,
       hint: 'Search beef, chicken, fish...',
       prefixIcon: Icons.search,
       suffixIcon: Icons.filter_list_outlined,
+      onChanged: vm.onSearchChanged,
     );
   }
 }
@@ -156,7 +122,13 @@ class _SearchField extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _CategorySelection extends StatelessWidget {
-  const _CategorySelection();
+  const _CategorySelection({
+    required this.selectedCategory,
+    required this.onCategorySelected,
+  });
+
+  final String selectedCategory;
+  final void Function(String name) onCategorySelected;
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +155,11 @@ class _CategorySelection extends StatelessWidget {
               final category = _categories[index];
               return Padding(
                 padding: const EdgeInsets.only(right: 8),
-                child: _CategoryChip(category: category),
+                child: _CategoryChip(
+                  category: category,
+                  selected: selectedCategory == category.name,
+                  onTap: () => onCategorySelected(category.name),
+                ),
               );
             },
           ),
@@ -194,45 +170,48 @@ class _CategorySelection extends StatelessWidget {
 }
 
 class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({required this.category});
+  const _CategoryChip({
+    required this.category,
+    required this.selected,
+    required this.onTap,
+  });
 
   final _CatalogueCategoryMock category;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 72,
-      decoration: BoxDecoration(
-        color: category.selected
-            ? AppColors.primaryBlue
-            : AppColors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: category.selected
-            ? null
-            : Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            _categoryIcon(category.name),
-            color: category.selected ? AppColors.white : AppColors.primaryBlue,
-            size: 20,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            category.name,
-            style: TextStyle(
-              fontFamily: AppTypography.fontFamily,
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: category.selected
-                  ? AppColors.white
-                  : AppColors.primaryText,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 72,
+        decoration: BoxDecoration(
+          color: selected ? AppColors.primaryBlue : AppColors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: selected ? null : Border.all(color: AppColors.border),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              _categoryIcon(category.name),
+              color: selected ? AppColors.white : AppColors.primaryBlue,
+              size: 20,
             ),
-            textAlign: TextAlign.center,
-          ),
-        ],
+            const SizedBox(height: 4),
+            Text(
+              category.name,
+              style: TextStyle(
+                fontFamily: AppTypography.fontFamily,
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: selected ? AppColors.white : AppColors.primaryText,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -264,7 +243,9 @@ class _CategoryChip extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _FilterAndSortControls extends StatelessWidget {
-  const _FilterAndSortControls();
+  const _FilterAndSortControls({required this.vm});
+
+  final CatalogueBrowsingViewModel vm;
 
   @override
   Widget build(BuildContext context) {
@@ -296,7 +277,7 @@ class _FilterAndSortControls extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: OutlinedButton.icon(
-            onPressed: null,
+            onPressed: () => _showSortBottomSheet(context),
             icon: const Icon(Icons.sort, size: 18),
             label: const Text(
               'Sort',
@@ -320,6 +301,53 @@ class _FilterAndSortControls extends StatelessWidget {
       ],
     );
   }
+
+  void _showSortBottomSheet(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (context) {
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: CatalogueSortOption.values.map((option) {
+            return ListTile(
+              title: Text(
+                _sortOptionLabel(option),
+                style: TextStyle(
+                  fontFamily: AppTypography.fontFamily,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.primaryText,
+                ),
+              ),
+              trailing: vm.sortOption == option
+                  ? const Icon(
+                      Icons.check,
+                      color: AppColors.primaryBlue,
+                    )
+                  : null,
+              onTap: () {
+                vm.setSortOption(option);
+                Navigator.of(context).pop();
+              },
+            );
+          }).toList(),
+        );
+      },
+    );
+  }
+
+  String _sortOptionLabel(CatalogueSortOption option) {
+    switch (option) {
+      case CatalogueSortOption.original:
+        return 'Original order';
+      case CatalogueSortOption.nameAscending:
+        return 'Name: A–Z';
+      case CatalogueSortOption.priceAscending:
+        return 'Price: Low to high';
+      case CatalogueSortOption.priceDescending:
+        return 'Price: High to low';
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -327,7 +355,13 @@ class _FilterAndSortControls extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _ProductGrid extends StatelessWidget {
-  const _ProductGrid();
+  const _ProductGrid({
+    required this.products,
+    required this.itemCount,
+  });
+
+  final List<CatalogueProductMock> products;
+  final int itemCount;
 
   @override
   Widget build(BuildContext context) {
@@ -337,7 +371,7 @@ class _ProductGrid extends StatelessWidget {
         SectionHeader(
           title: 'All Products',
           trailing: Text(
-            '${_products.length} items',
+            '$itemCount items',
             style: AppTypography.supporting.copyWith(
               color: AppColors.primaryBlue,
               fontWeight: FontWeight.w600,
@@ -354,9 +388,9 @@ class _ProductGrid extends StatelessWidget {
             mainAxisSpacing: 8,
             childAspectRatio: 0.78,
           ),
-          itemCount: _products.length,
+          itemCount: itemCount,
           itemBuilder: (context, index) {
-            return _ProductCard(product: _products[index]);
+            return _ProductCard(product: products[index]);
           },
         ),
       ],
@@ -367,7 +401,7 @@ class _ProductGrid extends StatelessWidget {
 class _ProductCard extends StatelessWidget {
   const _ProductCard({required this.product});
 
-  final _CatalogueProductMock product;
+  final CatalogueProductMock product;
 
   @override
   Widget build(BuildContext context) {
@@ -599,6 +633,112 @@ class _EmptyStateExample extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 10,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.secondaryText,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Runtime empty catalogue state (no products in data)
+// ---------------------------------------------------------------------------
+
+class _EmptyCatalogueStateExample extends StatelessWidget {
+  const _EmptyCatalogueStateExample();
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Empty catalogue',
+            style: TextStyle(
+              fontFamily: AppTypography.fontFamily,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: AppColors.primaryText,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              const Icon(
+                Icons.inventory_outlined,
+                color: AppColors.secondaryText,
+                size: 20,
+              ),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'No products available.',
+                    style: TextStyle(
+                      fontFamily: AppTypography.fontFamily,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.secondaryText,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Runtime no-results state (search/filter produced zero matches)
+// ---------------------------------------------------------------------------
+
+class _NoResultsStateExample extends StatelessWidget {
+  const _NoResultsStateExample();
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'No results found',
+            style: TextStyle(
+              fontFamily: AppTypography.fontFamily,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: AppColors.primaryText,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              const Icon(
+                Icons.search_off,
+                color: AppColors.secondaryText,
+                size: 20,
+              ),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Try adjusting your filters or search term.',
+                    style: TextStyle(
+                      fontFamily: AppTypography.fontFamily,
+                      fontSize: 12,
                       fontWeight: FontWeight.w400,
                       color: AppColors.secondaryText,
                     ),

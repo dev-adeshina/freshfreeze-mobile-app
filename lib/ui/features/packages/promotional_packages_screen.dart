@@ -1,10 +1,12 @@
+import 'package:freshfreeze/core/theme/app_colors.dart';
+import 'package:freshfreeze/core/theme/app_typography.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
 import '../../core/widgets/app_badge.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_image_container.dart';
+import '../../core/widgets/route_not_found_screen.dart';
 import '../../core/widgets/section_header.dart';
 
 /// Promotional packages listing screen for the Fresh Freeze customer
@@ -54,6 +56,7 @@ class IncludedProductMock {
 
 class PackageMock {
   const PackageMock({
+    required this.id,
     required this.name,
     required this.description,
     required this.originalPrice,
@@ -62,6 +65,7 @@ class PackageMock {
     required this.available,
     required this.includedProducts,
   });
+  final String id;
   final String name;
   final String description;
   final String originalPrice;
@@ -73,6 +77,7 @@ class PackageMock {
 
 const _packages = <PackageMock>[
   PackageMock(
+    id: 'pkg-owambe-pack',
     name: 'Owambe Pack',
     description: 'Beef + Chicken + Turkey + Fish + More',
     originalPrice: '₦170,000',
@@ -88,6 +93,7 @@ const _packages = <PackageMock>[
     ],
   ),
   PackageMock(
+    id: 'pkg-family-feast',
     name: 'Family Feast Bundle',
     description: 'Promotional bundle (mock)',
     originalPrice: '₦100,000',
@@ -102,6 +108,7 @@ const _packages = <PackageMock>[
     ],
   ),
   PackageMock(
+    id: 'pkg-weekend-snack-pack',
     name: 'Weekend Snack Pack',
     description: 'Promotional bundle (mock)',
     originalPrice: '₦55,000',
@@ -181,13 +188,7 @@ class _PackageCard extends StatelessWidget {
     return AppCard(
       padding: EdgeInsets.zero,
       onTap: () {
-        Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (context) => PromotionalPackageDetailsScreen(
-              package: package,
-            ),
-          ),
-        );
+        context.push('/package/${package.id}');
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -383,13 +384,25 @@ class _EmptyStateExample extends StatelessWidget {
 class PromotionalPackageDetailsScreen extends StatelessWidget {
   const PromotionalPackageDetailsScreen({
     super.key,
-    required this.package,
+    required this.packageId,
   });
 
-  final PackageMock package;
+  final String packageId;
 
   @override
   Widget build(BuildContext context) {
+    PackageMock? package;
+    for (final candidate in _packages) {
+      if (candidate.id == packageId) {
+        package = candidate;
+        break;
+      }
+    }
+
+    if (package == null) {
+      return const RouteNotFoundScreen();
+    }
+
     return Scaffold(
       backgroundColor: AppColors.paleBlue,
       body: SafeArea(

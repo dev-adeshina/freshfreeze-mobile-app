@@ -1,292 +1,750 @@
 # FRESH FREEZE — IMPLEMENTATION CONTINUATION PROMPT
-## Assignment: 001.012 — Orders and Status-Based Tracking UI
+
+## Assignment: Unit 002 — UI Interactions and Application State
+
+### Initial Implementation Target: 002.001 — Navigation and Application Shell Interactions
 
 You are continuing implementation work in the existing Fresh Freeze Flutter repository.
 
-This prompt is an execution instruction for **only Specification 001.012**. Follow the approved specification and all repository-level instructions. Do not treat this prompt as permission to expand scope, bypass verification gates, overwrite unrelated work, commit, or push.
+This prompt governs the implementation workflow for **Unit 002 — UI Interactions and Application State**, beginning with its first approved child specification:
+
+**002.001 — Navigation and Application Shell Interactions.**
+
+Unit 002 is the approved parent implementation plan. Its 11 child specifications must be completed in numerical order, with each child reviewed and explicitly approved before its implementation begins.
+
+The initial assignment under this prompt is limited to 002.001.
+
+Do not automatically implement the remaining ten child specifications.
+
+Follow the approved specifications and all repository-level instructions. Do not expand scope, bypass verification gates, overwrite unrelated work, commit, push or begin another sub-unit without the required authorization.
 
 ---
 
-## 1. ROLE AND OPERATING RULES
+# 1. ROLE AND OPERATING RULES
 
 Act as a careful implementation agent working within the existing Fresh Freeze codebase.
 
 Mandatory rules:
 
 1. Inspect the repository before making changes.
-2. Read and obey `AGENTS.md` and applicable project instructions.
-3. Treat the approved specification as the source of truth for this assignment.
-4. Preserve existing architecture, design-system conventions, coding standards and working configuration.
+2. Read and obey `AGENTS.md` and all applicable nested agent instructions.
+3. Treat the approved Unit 002 parent specification and the approved child specification as the sources of truth.
+4. Preserve the existing application architecture, design-system conventions, coding standards and working configuration.
 5. Preserve all existing user changes and unrelated work.
-6. Do not invent requirements, design decisions, order fields, status labels, cancellation policies or product behaviour.
-7. Do not implement functionality outside 001.012.
-8. Do not claim that tests, analysis or manual verification passed unless actually performed.
-9. Do not commit or push unless the user separately and explicitly authorizes that action.
-10. Stop after completing or reaching a blocker for 001.012. Do not proceed to another sub-unit.
+6. Do not invent application requirements, screen behaviour, navigation destinations, business rules or persistence requirements.
+7. Do not implement functionality outside the currently authorized child specification.
+8. Do not integrate the real API or introduce backend operations.
+9. Do not claim that tests, analysis or manual verification passed unless actually performed.
+10. Do not commit or push unless the user separately and explicitly authorizes that action.
+11. Do not switch branches without explicit user authorization.
+12. Do not unnecessarily modify completed earlier sub-units.
+13. Do not automatically proceed to another child specification after completing the current assignment.
+14. Stop after completing or reaching a blocker for the currently authorized child.
 
-## 2. ASSIGNMENT AND APPROVAL
+The objective is to make the existing Fresh Freeze application functional through approved client-side interactions and application state while preserving the established architecture and product requirements.
 
-### 2.1 Assigned specification
+---
 
-- Specification ID: `001.012`
-- Title: `Orders and Status-Based Tracking UI`
-- Parent unit: `001 — Overall Application UI`
-- Approved specification path in the working repository:
-  `docs/specs/units/001.012-orders-and-status-based-tracking-ui.md`
-- Parent specification:
-  `docs/specs/units/001-overall-application-ui.md`
+# 2. UNIT 002 — PARENT APPROVAL AND IMPLEMENTATION SCOPE
 
-The approved specification is authorized by explicit user approval, subject to all verification gates in this prompt and the specification.
+## 2.1 Parent unit information
 
-### 2.2 Scope summary
+- Unit ID: `002`
+- Title: `UI Interactions and Application State`
+- Parent: Project SDD roadmap
+- Approval status: Approved
+- Implementation approach: Numerical child-specification sequence
+- Sub-unit count: 11
 
-Implement only the presentation layer for:
-- Order history/list cards using clearly identified mock data.
-- Order detail summary, using only supported fields.
-- Status-based progress timeline using static mock statuses.
-- Tracking summary using static mock information.
-- Cancellation-availability information as a visual-only state, only where supported.
-- Supported empty and loading states; error states only where supported.
-- Visual navigation affordances between history and details only where supported by existing patterns and references.
-- Responsive presentation consistent with the existing design system.
+The parent specification governs the implementation boundaries and common requirements for all children.
 
-### 2.3 Dependencies and project inputs
+Its approved improvements establish the following cross-unit requirements.
 
-Independently inspect and verify:
-- `001.002`
-- `001.003`
-- `docs/PROJECT_OVERVIEW.md`
-- `docs/ARCHITECTURE.md`
-- `docs/UI_CONTEXT.md`
-- `docs/CODING_STANDARDS.md`
-- `docs/AI_WORKFLOW_RULES.md`
-- `001.009` and `001.010` for potentially relevant conventions only; do not assume either is a prerequisite unless repository documentation confirms it.
+### A. Observable interaction behaviour
 
-Do not infer that a dependency is complete, approved or applicable. Record its actual status and relevance. If a blocking dependency is missing or unresolved, stop the affected work and report the blocker rather than guessing.
+Interactive UI elements must have defined and observable outcomes.
 
-### 2.4 Approval boundary
+Examples:
 
-Approval applies only to 001.012 as documented. It does not authorize:
-- API or backend integration.
-- Real order retrieval or persistence.
-- Order creation, placement, modification or cancellation.
-- Cancellation eligibility calculations or enforcement.
-- GPS, maps, geolocation, rider location or live tracking.
-- Payment, refund, inventory, fulfilment or notification operations.
-- Work on another specification.
+- Buttons perform their intended actions.
+- Selection controls visibly reflect selected options.
+- Forms provide appropriate validation and feedback.
+- Navigation controls lead to their intended destinations.
+- Relevant user actions update application state.
+- Failed or unavailable actions provide suitable feedback.
 
-## 3. REQUIRED INITIAL INSPECTION
+The specific expected behaviour must come from the relevant approved child specification.
 
-Before editing:
+### B. State handling and persistence
 
-1. Inspect repository root, current branch, working tree and project structure.
-2. Read `AGENTS.md` and all applicable nested agent instructions.
-3. Read the approved 001.012 specification from the repository.
-4. Read the parent unit specification and relevant dependency specifications.
-5. Read the relevant project documentation listed in Section 2.3.
-6. Inspect existing order-related screens, navigation, shared components, theme/design tokens, mock-data conventions and tests.
-7. Identify the existing progress-tracker format and current status of 001.012.
-8. Identify any uncommitted user changes. Do not overwrite, discard, reset, stash, reformat or otherwise disturb them.
-9. Confirm the current branch and repository workflow. Do not switch branches without explicit authorization.
+Each child specification must identify its required state and how that state behaves.
 
-Create a concise implementation plan based on repository evidence. If the approved specification is absent, differs materially from this assignment, or is not approved in the repository, stop and report the discrepancy.
+Distinguish between:
 
-## 4. REPOSITORY AND GIT SAFEGUARDS
+- Temporary screen state.
+- Session or local application state shared across relevant screens.
+- Persisted local state that must survive application restarts, where explicitly required.
 
-- Do not assume a clean working tree.
-- Do not discard or overwrite user changes.
-- Do not run destructive Git commands.
-- Do not switch branches without explicit user authorization.
-- Do not create commits or push changes unless separately and explicitly authorized.
-- Avoid unrelated refactoring, dependency changes and formatting churn.
-- Inspect diffs before reporting completion.
-- Keep all changes focused on 001.012.
+Do not introduce persistence requirements unsupported by the approved specifications.
 
-If the repository's required workflow conflicts with these safeguards, stop and report the conflict.
+### C. Business-rule boundaries
 
-## 5. SPECIFICATION REVIEW AND TRACEABILITY
+- Implement client-side interactions and local state only.
+- Do not duplicate server-authoritative business rules.
+- Do not independently determine authoritative product prices, discounts, taxes, delivery charges or final transaction amounts.
+- Do not independently confirm payment or order completion.
+- Provisional presentation calculations may only be used where appropriate and must not be presented as authoritative transaction amounts.
+- Real backend integration remains outside Unit 002 unless the user explicitly approves a scope change.
 
-Review all eight functional requirements and eight acceptance criteria in the approved specification.
+### D. Cross-screen state consistency
 
-Create an internal or documented traceability mapping from each requirement to:
-- The screen/component or presentation element that satisfies it.
-- The relevant approved visual reference or authoritative project documentation.
-- The tests or manual checks that verify it.
+Where information is shared across multiple screens, its presentation must remain consistent.
 
-Resolve the six open questions only from approved references, existing project documentation or established implementation patterns. Do not invent answers.
+Examples include:
 
-The open questions are:
-- Q-001: Order fields for history cards and detail summaries.
-- Q-002: Supported order statuses and timeline stages.
-- Q-003: Tracking-summary fields.
-- Q-004: Visual treatment and placement of cancellation-availability information.
-- Q-005: Supported empty, loading and error states.
-- Q-006: Existing navigation pattern between order history and details.
+- Cart contents and cart indicators.
+- Product selections.
+- Profile information and saved addresses.
+- Checkout selections.
+- Notification read/unread status.
 
-If an answer cannot be established without an unsupported assumption, record it as unresolved and request clarification before implementing the affected element.
+Only implement shared-state behaviour supported by the approved child specifications.
 
-## 6. VISUAL REFERENCE INSPECTION
+### E. Testing and verification
 
-Inspect all supplied visual deconstruction materials before implementing UI.
+Each child specification must define appropriate verification criteria.
 
-Supplied reference directory paths:
-- `visual_representation/FIRST_SCREEN/`
-- `visual_representation/SECOND_SCREEN/`
-- `visual_representation/THIRD_SCREEN/`
-- `visual_representation/FOUTH_SCREEN/`
+Testing should cover, where relevant:
 
-Important:
-- Verify the exact directory names and contents in the actual repository.
-- `FOUTH_SCREEN` is reproduced as supplied. Do not silently correct its spelling or assume the directory exists.
-- Do not invent or create replacement reference folders.
-- Inspect all relevant images and deconstruction notes.
-- Record which reference informs each screen, component, layout and state.
-- If a reference is missing, ambiguous or conflicts with `docs/UI_CONTEXT.md`, document the issue and request clarification rather than inventing a design.
+- Interaction behaviour.
+- Form validation.
+- Navigation.
+- State updates and preservation.
+- Cross-screen consistency.
+- Loading, empty, error and success feedback.
+- Relevant ViewModel and state-management behaviour.
+- Regression checks.
 
-The visual references communicate appearance and composition. `docs/UI_CONTEXT.md` governs design-system implementation.
+A child must not be marked complete merely because its code has been written.
 
-## 7. IMPLEMENTATION REQUIREMENTS
+---
 
-Implement only the presentation scope defined in the approved specification.
+# 3. UNIT 002 — APPROVED SUB-UNIT SEQUENCE
 
-### 7.1 Allowed presentation work
+Complete the following children in numerical order.
 
-Where supported by approved references and project documentation:
-- Order history cards/list.
-- Order detail summary.
-- Static status-progress timeline.
-- Static tracking summary.
-- Informational cancellation-availability presentation.
-- Empty and loading states.
-- Error state only if supported by references or project documentation.
-- Existing-pattern navigation affordances between history and details.
-- Responsive layout and visual adaptation.
+| Sub-Unit | Title | Implementation Status |
+|---|---|---|
+| 002.001 | Navigation and Application Shell Interactions | Initial authorized assignment |
+| 002.002 | Authentication Form Interactions | Awaiting individual implementation authorization |
+| 002.003 | Home and Catalogue Browsing State | Awaiting individual implementation authorization |
+| 002.004 | Product Details and Selection State | Awaiting individual implementation authorization |
+| 002.005 | Promotional Package Selection State | Awaiting individual implementation authorization |
+| 002.006 | Cart Local State and Interactions | Awaiting individual implementation authorization |
+| 002.007 | Profile and Address Form Interactions | Awaiting individual implementation authorization |
+| 002.008 | Checkout and Payment Selection State | Awaiting individual implementation authorization |
+| 002.009 | Orders and Tracking Presentation State | Awaiting individual implementation authorization |
+| 002.010 | Notifications and Quotation Form Interactions | Awaiting individual implementation authorization |
+| 002.011 | Global UI Feedback and State Handling | Awaiting individual implementation authorization |
 
-Use existing shared components, theme values and design tokens wherever possible.
+The parent approval does not automatically authorize implementation of all children.
 
-### 7.2 Strict behaviour boundaries
+Only 002.001 is authorized for implementation by this initial assignment.
 
-All content and states must remain presentation-only.
+Each subsequent child must have its own reviewed and explicitly approved specification before implementation begins.
 
-Do not implement:
-- Live order retrieval, live status updates, polling, streaming or synchronization.
-- Order placement, creation, editing, modification, cancellation or other production order operations.
-- Cancellation eligibility calculations, policy decisions, validation, enforcement or execution.
-- GPS, maps, geolocation, location permissions or live rider/delivery-agent location.
-- Live tracking services, routing, navigation, distance calculations or live delivery-time estimates.
-- API calls, backend communication, authentication, production data access or persistence.
-- Payment, refunds, inventory, fulfilment or notification operations.
+---
 
-A button, label, chip, timeline stage or other control may communicate an intended capability visually, but it must not perform an excluded operation. Do not create misleading interactions that imply a real order operation has occurred.
+# 4. INITIAL ASSIGNMENT — 002.001
 
-### 7.3 Cancellation-availability presentation
+## 4.1 Assignment information
 
-Only display cancellation-availability information if the approved references or authoritative project documentation support its presence and visual treatment.
+- Specification ID: `002.001`
+- Title: `Navigation and Application Shell Interactions`
+- Parent unit: `002 — UI Interactions and Application State`
+- Approval status: Approved
+- Initial implementation status: Not Started
 
-It must remain informational:
-- Do not calculate whether an order is cancellable.
-- Do not infer cancellation policy or eligibility.
-- Do not expose a functional cancellation flow.
-- Do not change order state.
+The approved child specification in the working repository is the implementation source of truth.
 
-If the necessary presentation details cannot be verified, omit the unsupported element and report the unresolved question.
+Locate and inspect the actual specification file. Do not assume its filename or location without checking the repository.
 
-### 7.4 Status timeline and tracking summary
+## 4.2 Assignment objective
 
-- Use static, clearly identified mock statuses.
-- Use only supported status labels and stages.
-- Do not imply that status changes are live.
-- Do not use GPS, maps, rider location or location services.
-- Do not invent delivery estimates or tracking fields.
+Implement in-app navigation behaviour for the approved screen structure.
 
-### 7.5 Navigation
+The work covers:
 
-Use existing project navigation patterns. Add only the visual/navigation affordances supported by the approved references and current application structure. Do not create new application flows beyond the approved history/detail presentation.
+- GoRouter route definitions.
+- Navigation between implemented screens.
+- Selected navigation state.
+- Back-navigation behaviour.
+- Route parameter handling using local/mock identifiers.
 
-## 8. DATA, ARCHITECTURE AND DEPENDENCIES
+The implementation must follow the approved application structure and preserve the existing UI.
 
-- Use clearly identified mock/sample order data only.
-- Do not use real customer, personal, payment or order information.
-- Do not add API, backend, persistence or production data dependencies.
-- Do not introduce unnecessary packages.
-- Do not modify architecture or shared components beyond what is necessary and justified for this scope.
-- Keep mock data and presentation components organized according to existing project conventions.
-- Record any missing contract, field, status definition, cancellation policy or configuration as an open question or blocker.
+## 4.3 Scope
 
-## 9. TESTING AND VERIFICATION
+### In scope
 
-Perform and record actual outcomes.
+1. GoRouter route definitions.
+2. Navigation between implemented screens.
+3. Selected navigation state.
+4. Back behaviour.
+5. Route parameter handling using local/mock identifiers.
+6. Safe handling of unknown routes.
+7. Navigation-related tests and verification.
 
-At minimum, where applicable:
-1. Run `flutter analyze`.
-2. Run relevant existing Flutter tests.
-3. Add or update tests for the changed presentation components and visual-only behaviour.
-4. Verify history and detail presentation using the available emulator/device or project-supported UI test setup.
-5. Verify static timeline and tracking-summary presentation.
-6. Verify empty/loading states where supported.
-7. Verify cancellation information does not perform cancellation or eligibility logic.
-8. Verify no API, backend, persistence, GPS, map or live-tracking integration was introduced.
-9. Inspect changed files and final diffs for unrelated modifications.
+### Out of scope
 
-If a command cannot run, record the exact command, the reason and the resulting limitation. Never report an unperformed check as passed.
+- Deep links.
+- Authentication guards dependent on real sessions.
+- API-driven redirects.
+- Real API integration.
+- Backend authentication.
+- New business functionality.
+- Unapproved screen creation.
+- Unrelated architectural restructuring.
+- Unrelated UI redesign.
+- Implementation of other Unit 002 children.
 
-## 10. PROGRESS TRACKER
+---
 
-Inspect `docs/PROGRESS_TRACKER.md` and follow its existing format and workflow.
+# 5. REQUIRED INITIAL REPOSITORY INSPECTION
 
-- Update only the 001.012 entry and only when supported by actual verified progress.
-- Do not mark the unit Completed merely because implementation work has been written.
-- Do not mark acceptance criteria passed without evidence.
-- Keep implementation status, test results and outstanding blockers accurate.
-- Do not change unrelated tracker entries.
+Before editing any files:
 
-## 11. COMMIT AND PUSH AUTHORIZATION
+1. Inspect the repository root.
+2. Confirm the current branch.
+3. Inspect the working-tree status.
+4. Identify existing uncommitted changes.
+5. Read `AGENTS.md`.
+6. Read all applicable nested agent instructions.
+7. Locate and read the approved Unit 002 parent specification.
+8. Locate and read the approved 002.001 child specification.
+9. Read `docs/PROJECT_OVERVIEW.md`.
+10. Read `docs/ARCHITECTURE.md`.
+11. Read `docs/UI_CONTEXT.md`.
+12. Read `docs/CODING_STANDARDS.md`.
+13. Read `docs/AI_WORKFLOW_RULES.md`.
+14. Inspect the existing navigation implementation.
+15. Inspect the existing GoRouter configuration, if present.
+16. Inspect the application shell and navigation widgets.
+17. Identify all implemented screens relevant to 002.001.
+18. Inspect the existing Provider and MVVM implementation.
+19. Inspect relevant ViewModels and repositories.
+20. Inspect existing route parameter conventions.
+21. Inspect relevant tests.
+22. Inspect `docs/PROGRESS_TRACKER.md` and its established format.
 
-No commit or push is authorized by this prompt.
+Only inspect additional project files where they are relevant to the assignment.
+
+## 5.1 Specification verification
+
+Confirm that:
+
+- The parent Unit 002 specification is available.
+- The 002.001 specification is available.
+- Both documents contain the approved requirements.
+- The child specification is consistent with the parent.
+- The implementation scope is not contradicted by repository instructions.
+
+If an approved specification is missing, materially different or not approved in the repository, stop and report the discrepancy.
+
+Do not silently substitute a draft or create your own requirements.
+
+## 5.2 Existing implementation inspection
+
+Determine whether navigation is:
+
+- Not implemented.
+- Partially implemented.
+- Already implemented.
+- Implemented but inconsistent with approved requirements.
+
+Do not rewrite working navigation simply because a different implementation would be preferable.
+
+Preserve existing working functionality unless a change is required by the approved specification.
+
+## 5.3 Route and screen inventory
+
+Create an inventory of the relevant implemented screens.
+
+For each screen, record:
+
+- Screen name.
+- Source file.
+- Corresponding specification or sub-unit, where identifiable.
+- Existing route, if any.
+- Intended navigation destination, where established by approved evidence.
+- Whether the screen is implemented, partially implemented or unavailable.
+- Relevant navigation controls.
+- Relevant selected-navigation behaviour.
+- Route parameters required by the screen.
+- Any identified dependency or blocker.
+
+Do not invent missing screens or destinations.
+
+---
+
+# 6. ROUTE MAP AND NAVIGATION REQUIREMENTS
+
+## 6.1 Approved route map
+
+Before implementing or changing route definitions, establish the route map using:
+
+- Approved screen specifications.
+- Existing application structure.
+- Approved UI references.
+- Existing navigation relationships.
+- Relevant project documentation.
+
+The route map should identify, where supported:
+
+- Route names.
+- Route paths.
+- Associated screens.
+- Navigation destinations.
+- Nested route relationships.
+- Required route parameters.
+- Relevant parent or root navigation destinations.
+
+Do not invent route paths, route names or screen relationships when they cannot be established from approved project evidence.
+
+If the route map cannot be established reliably, record the unresolved question and request clarification before implementing affected navigation.
+
+## 6.2 GoRouter configuration
+
+- Use GoRouter in accordance with the approved architecture.
+- Preserve the existing router configuration where practical.
+- Avoid creating duplicate or conflicting route definitions.
+- Use established route naming and configuration conventions.
+- Keep route definitions focused on the approved screen structure.
+- Do not introduce deep-link functionality.
+- Do not introduce real-session authentication guards.
+- Do not add API-driven redirects.
+
+## 6.3 Navigation between screens
+
+Implement only the navigation actions supported by the approved screen structure.
+
+Verify that:
+
+- Navigation actions lead to their intended destinations.
+- Existing application-shell navigation works correctly.
+- Nested navigation follows the established route hierarchy.
+- Navigation does not unexpectedly create duplicate or incorrect screen states.
+- Existing UI design and navigation controls are preserved.
+
+Do not add navigation controls or destinations that are not part of the approved UI.
+
+## 6.4 Selected navigation state
+
+Where the application has a main navigation structure:
+
+- The active navigation item must reflect the current screen or relevant navigation section.
+- The selected state must update when users navigate.
+- Selected state must remain correct when navigating between relevant nested screens.
+- Screens outside the main navigation structure must not incorrectly highlight an unrelated navigation item.
+- Selected-state appearance must follow the approved design system.
+
+Use the existing navigation components and visual conventions.
+
+Do not redesign the navigation bar or introduce a new navigation style.
+
+## 6.5 Back-navigation behaviour
+
+Implement back navigation according to the approved navigation hierarchy and platform behaviour.
+
+Verify relevant situations, including:
+
+- Returning from a child screen to its previous screen.
+- Returning from a nested route.
+- Back navigation from a root navigation destination.
+- Device or system back actions.
+- Back navigation when an applicable dialog or overlay is active.
+
+Do not invent a new root-screen exit policy or navigation flow.
+
+If root back behaviour is not established by the approved requirements or existing application behaviour, document the question and request clarification.
+
+## 6.6 Route parameter handling
+
+Use local/mock identifiers only.
+
+Verify that:
+
+- Valid route parameters resolve to their intended screens.
+- Required parameters are passed and read correctly.
+- Missing required parameters are handled safely.
+- Invalid identifiers do not cause an application crash.
+- Unavailable local/mock records are handled appropriately.
+- Route parameter handling does not require real API calls.
+
+Do not invent backend contracts or server-side validation.
+
+If the expected behaviour for an unavailable item cannot be established from approved requirements or existing patterns, record it as an open question.
+
+## 6.7 Unknown routes and navigation failures
+
+Unknown routes must display an appropriate safe fallback.
+
+Verify that:
+
+- Unknown routes do not crash the application.
+- The fallback follows existing design-system conventions.
+- Invalid route inputs are handled safely.
+- Navigation failures do not silently produce misleading screen content.
+
+Do not introduce an unrelated error-handling architecture.
+
+---
+
+# 7. ARCHITECTURE AND IMPLEMENTATION REQUIREMENTS
+
+Follow the approved architecture in `docs/ARCHITECTURE.md`.
+
+Mandatory requirements:
+
+- Use GoRouter for navigation.
+- Use Provider and the approved MVVM approach.
+- Preserve the existing separation of UI, ViewModels and data responsibilities.
+- Keep navigation-related state in the appropriate existing architectural layer.
+- Reuse existing components and conventions.
+- Avoid unnecessary dependencies.
+- Avoid unrelated refactoring.
+- Avoid duplicating state or route definitions.
+- Manage asynchronous lifecycles safely where applicable.
+- Preserve existing application configuration.
 
 Do not:
-- Create commits.
-- Push branches or tags.
-- Open or merge pull requests.
-- Rewrite Git history.
-- Change branches.
 
-These actions require separate, explicit user authorization.
+- Replace the approved architecture.
+- Introduce another state-management framework.
+- Create a new global state-management architecture.
+- Introduce real API calls.
+- Add authentication or authorization logic dependent on real sessions.
+- Introduce backend communication.
+- Introduce persistence mechanisms without approved requirements.
+- Change business rules.
+- Modify unrelated modules.
 
-## 12. COMPLETION REPORT
+If the existing architecture does not clearly support a required behaviour, document the issue before introducing a structural change.
 
-When implementation is complete, provide a concise report containing:
+---
 
-1. Assignment: `001.012 — Orders and Status-Based Tracking UI`.
-2. Files created or modified and the purpose of each.
-3. Summary of implemented screens/components.
-4. Confirmation that implementation remained presentation-only.
-5. Dependency and open-question resolution summary.
-6. Visual-reference inspection summary.
-7. Test and verification commands with actual outcomes.
-8. Acceptance-criteria table for AC-001 through AC-008, with Passed/Failed/Blocked and evidence.
-9. Progress-tracker changes.
-10. Remaining issues, blockers or deferred items.
-11. Confirmation that no commit or push was made.
+# 8. DATA AND API BOUNDARIES
 
-Do not claim full completion if any mandatory acceptance criterion is failed, blocked or unverified.
+Use local or mock data only where necessary for navigation demonstrations.
 
-## 13. IMPORTANT RESTRICTIONS
+- Do not call the real API.
+- Do not introduce production data operations.
+- Do not introduce backend authentication.
+- Do not introduce API-driven route redirects.
+- Do not invent API contracts.
+- Do not introduce server-authoritative business rules.
+- Do not independently calculate final transaction amounts.
 
-- This assignment is limited to 001.012.
-- Do not implement live order retrieval or status updates.
-- Do not implement order creation, placement, modification or cancellation.
-- Do not implement cancellation eligibility or policy logic.
-- Do not implement GPS, maps, geolocation, rider location or live tracking.
-- Do not add API/backend integration or persistence.
-- Do not use real customer or order data.
-- Do not invent fields, statuses, policies, states or visual decisions.
-- Do not modify unrelated files or user work.
-- Do not commit or push without separate explicit authorization.
-- Follow repository instructions and all verification gates.
+Route parameters may use local/mock identifiers.
 
-## 14. FINAL INSTRUCTION
+Mock data must not be presented as real backend confirmation.
 
-Complete only the approved 001.012 presentation work, or stop and report any blocker that prevents safe implementation. Update the progress tracker accurately, provide the completion report required by Section 12, and then stop.
+Any missing data contract, field, policy or configuration must be recorded as an open question or blocker.
 
-Do not begin 001.013 or any other unit. Wait for the user's next explicit instruction.
+---
+
+# 9. FUNCTIONAL REQUIREMENTS AND TRACEABILITY
+
+Review the approved functional requirements individually.
+
+Maintain traceability for:
+
+- **FR-001:** The application must define the approved local routes using GoRouter.
+- **FR-002:** Users must be able to navigate between approved screens through their defined navigation actions.
+- **FR-003:** The application must display the correct selected navigation state for the current screen.
+- **FR-004:** The application must handle back navigation according to the approved navigation hierarchy and platform behaviour.
+- **FR-005:** The application must resolve valid route parameters and safely handle missing or invalid required parameters.
+- **FR-006:** Unknown routes must display an appropriate fallback without crashing the application.
+
+For each requirement, identify:
+
+- Relevant screen or component.
+- Existing implementation.
+- Approved expected behaviour.
+- Implementation change, if required.
+- Test or manual verification method.
+- Evidence supporting the final status.
+
+If the approved specification contains a different requirement wording or numbering, preserve the approved specification's exact identifiers and report any discrepancy.
+
+Do not silently alter approved requirement identifiers.
+
+---
+
+# 10. ACCEPTANCE CRITERIA
+
+Verify each mandatory acceptance criterion individually.
+
+| Criteria ID | Acceptance Criterion | Verification Method |
+|---|---|---|
+| AC-001 | All approved routes resolve to their intended screens. | Code review and relevant automated/manual tests |
+| AC-002 | Navigation actions lead to their approved destinations. | Automated and/or manual navigation verification |
+| AC-003 | Selected navigation state correctly reflects the current screen. | Widget tests and/or manual verification |
+| AC-004 | Back navigation behaves correctly across root and nested routes. | Automated and/or manual platform verification |
+| AC-005 | Valid route parameters resolve correctly, while missing or invalid parameters are handled safely. | Route and widget tests |
+| AC-006 | Unknown routes display a safe fallback without crashing the application. | Route tests and manual verification |
+| AC-007 | No out-of-scope API integration or business behaviour is introduced. | Code review and relevant tests |
+| AC-008 | The implementation follows approved project architecture and coding standards. | Code review and static analysis |
+
+All mandatory criteria must pass before the sub-unit can be marked Completed.
+
+If the approved specification in the repository contains different acceptance criteria, use the approved version and report the discrepancy rather than silently replacing it.
+
+A criterion must not be marked Passed merely because code was written.
+
+---
+
+# 11. TESTING AND VERIFICATION
+
+Perform and record verification appropriate to the repository and changed code.
+
+At minimum, where applicable:
+
+1. Run `flutter analyze`.
+2. Run relevant existing Flutter tests.
+3. Add or update tests for changed navigation behaviour.
+4. Verify approved route resolution.
+5. Verify navigation between relevant screens.
+6. Verify selected navigation state.
+7. Verify nested navigation.
+8. Verify back-navigation behaviour.
+9. Verify route parameter handling.
+10. Verify missing and invalid route parameters.
+11. Verify unknown-route fallback behaviour.
+12. Verify that navigation does not introduce application crashes.
+13. Verify that no real API calls or backend operations were introduced.
+14. Verify that existing application architecture has been preserved.
+15. Inspect the final Git diff for unrelated or accidental changes.
+
+Where manual emulator/device verification is required:
+
+- Use the available project-supported emulator or device.
+- Record the actual environment.
+- Record the navigation paths tested.
+- Record the actual outcomes.
+- Capture screenshots or other evidence where useful and available.
+
+Do not claim that manual verification occurred if it did not.
+
+## 11.1 Evidence requirements
+
+Evidence may include:
+
+- Relevant source-code locations.
+- Route configuration.
+- Test names and actual test outcomes.
+- Flutter analysis output.
+- Emulator or device screenshots.
+- Navigation paths tested.
+- Git diff inspection results.
+- Relevant project-document references.
+
+Evidence must correspond to the actual implementation and checks performed.
+
+Do not invent screenshots, measurements, test results or verification outcomes.
+
+## 11.2 Verification limitations
+
+If an emulator, device or required verification tool is unavailable:
+
+- Record the limitation.
+- Identify the affected acceptance criterion.
+- Mark the affected verification as Blocked or otherwise accurately describe its status.
+- Do not claim that the criterion passed.
+
+---
+
+# 12. DEPENDENCIES AND OPEN QUESTIONS
+
+The original 002.001 specification identifies the following dependency:
+
+**Unit 001 shell and relevant screens — Needs Verification.**
+
+Verify:
+
+- The application shell exists.
+- Relevant screens are implemented.
+- Their approved navigation relationships can be established.
+- Existing navigation components and route configuration can be inspected.
+- Any required earlier implementation is available.
+
+The original child specification also identifies:
+
+**Q-001: Confirm route map and any authentication flow assumptions before implementation.**
+
+Resolve this question using repository evidence and approved project documents.
+
+The route map must be established before implementing navigation.
+
+Authentication assumptions should only be resolved to the extent necessary for local navigation.
+
+Real-session authentication guards remain outside this assignment.
+
+If the route map or a required navigation decision cannot be established reliably, stop the affected implementation and request clarification.
+
+Do not invent missing destinations, authentication behaviour or navigation policies.
+
+---
+
+# 13. PROGRESS TRACKER
+
+Inspect the existing `docs/PROGRESS_TRACKER.md` format before modifying it.
+
+Update only the entries and status fields directly relevant to the authorized assignment.
+
+Requirements:
+
+- Preserve the existing tracker structure.
+- Do not modify unrelated entries.
+- Do not mark 002.001 Completed merely because code has been written.
+- Record actual implementation progress.
+- Record acceptance criteria results accurately.
+- Record tests and verification outcomes.
+- Record blockers and unresolved questions.
+- Do not claim user acceptance.
+- Do not mark subsequent children as implemented or completed.
+
+The parent Unit 002 may be recorded as approved according to the repository's established status conventions.
+
+Only update the 002.001 implementation status as work progresses.
+
+Do not begin or mark 002.002 as in progress.
+
+---
+
+# 14. COMPLETION REPORT
+
+Provide a concise but complete completion report containing:
+
+1. Summary of the 002.001 implementation.
+2. Files created or modified.
+3. Repository and project-document inspection results.
+4. Unit 002 parent and 002.001 specification verification results.
+5. Relevant Unit 001 shell and screen dependency verification.
+6. Route map established and its supporting evidence.
+7. Routes implemented or updated.
+8. Navigation actions implemented.
+9. Selected navigation state behaviour.
+10. Back-navigation behaviour.
+11. Route parameter handling.
+12. Unknown-route fallback behaviour.
+13. Traceability status for all functional requirements.
+14. Individual results for all acceptance criteria.
+15. Tests and commands run, including actual outcomes.
+16. Manual emulator/device verification performed or not performed.
+17. Architecture and coding-standard compliance results.
+18. Confirmation that no real API or backend integration was introduced.
+19. Outstanding blockers, unresolved questions or limitations.
+20. Progress-tracker changes.
+21. Git status, current branch and confirmation that no commit or push was performed unless separately authorized.
+
+Do not overstate completion.
+
+If a blocker prevents safe implementation, report the completed safe portion and the blocker. Leave affected requirements and criteria incomplete.
+
+A successful build or clean static analysis result does not, by itself, prove that all navigation acceptance criteria have passed.
+
+---
+
+# 15. STOP CONDITIONS
+
+Stop the affected work and request clarification if:
+
+- The approved Unit 002 parent specification is missing or materially different.
+- The approved 002.001 specification is missing or materially different.
+- The relevant specification is not approved in the repository.
+- A required project input or dependency is missing and blocks implementation.
+- The relevant application shell or screen structure cannot be established.
+- The route map cannot be established from approved project evidence.
+- Required navigation destinations are ambiguous.
+- Root back-navigation behaviour requires an unsupported product decision.
+- Route parameter behaviour cannot be determined.
+- A change would require real API integration or backend operations.
+- A change would require new business functionality.
+- A change would require unapproved persistence or authentication behaviour.
+- Existing user changes or repository integrity could be put at risk.
+- A change would require unrelated architectural restructuring or dependency upgrades.
+- Repository instructions conflict with the approved scope.
+
+Do not guess or silently broaden scope to work around a blocker.
+
+Where only part of the assignment is blocked, continue with independent work that can be completed safely without relying on the unresolved decision.
+
+Clearly identify the blocked portion in the final report.
+
+---
+
+# 16. GIT AND DELIVERY AUTHORIZATION
+
+- No commit is authorized by this prompt.
+- No push is authorized by this prompt.
+- Do not commit or push unless the user separately and explicitly authorizes the specific action.
+- Do not switch branches without explicit authorization.
+- Do not discard, reset, overwrite or otherwise disturb user changes.
+- Do not create unnecessary branches or alter repository history.
+- Inspect the final working-tree diff.
+- Report the final branch and working-tree status.
+
+The completion report must distinguish between:
+
+- Implementation completion.
+- Verification completion.
+- User acceptance.
+
+---
+
+# 17. UNIT 002 PROGRESSION RULES
+
+After completing 002.001:
+
+1. Complete its implementation report.
+2. Update the progress tracker accurately.
+3. Identify outstanding issues and dependencies.
+4. Present the verification results.
+5. Stop and wait for the user's review and acceptance.
+
+Do not automatically begin 002.002.
+
+The next child specification must be reviewed and explicitly approved before implementation.
+
+Continue the numerical sequence only when the user authorizes the next child.
+
+The parent Unit 002 approval establishes the overall implementation plan; it does not remove the individual child approval requirement.
+
+---
+
+# 18. FINAL INSTRUCTION
+
+Begin implementation work for **Unit 002 — UI Interactions and Application State**, starting with:
+
+**002.001 — Navigation and Application Shell Interactions.**
+
+Inspect the repository and approved specifications first.
+
+Implement only the approved 002.001 scope.
+
+Preserve the existing Fresh Freeze architecture, design system, application behaviour and working configuration.
+
+Implement and verify the approved navigation requirements.
+
+Update the progress tracker accurately and provide the complete implementation report.
+
+Do not begin 002.002 or any other child specification.
+
+Do not commit or push.
+
+Do not claim unverified requirements as passed.
+
+Do not claim user acceptance.
+
+**Complete or reach a documented blocker for 002.001, then stop and wait for the user's next instruction.**

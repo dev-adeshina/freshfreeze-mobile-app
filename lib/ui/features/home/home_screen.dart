@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_image_container.dart';
 import '../../core/widgets/section_header.dart';
+import 'view_models/home_browsing_view_model.dart';
 
 /// Home screen for the Fresh Freeze customer application.
 ///
@@ -17,6 +19,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<HomeBrowsingViewModel>();
     return Scaffold(
       backgroundColor: AppColors.paleBlue,
       body: SafeArea(
@@ -41,7 +44,10 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            const _CategoryRow(),
+            _CategoryRow(
+              selectedCategory: vm.selectedCategory,
+              onCategorySelected: vm.selectCategory,
+            ),
             const SizedBox(height: 16),
             SectionHeader(
               title: 'Popular Near You',
@@ -557,7 +563,13 @@ class _HeroBanner extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _CategoryRow extends StatelessWidget {
-  const _CategoryRow();
+  const _CategoryRow({
+    required this.selectedCategory,
+    required this.onCategorySelected,
+  });
+
+  final String selectedCategory;
+  final void Function(String name) onCategorySelected;
 
   @override
   Widget build(BuildContext context) {
@@ -570,7 +582,11 @@ class _CategoryRow extends StatelessWidget {
           final category = _categories[index];
           return Padding(
             padding: const EdgeInsets.only(right: 8),
-            child: _CategoryCard(category: category),
+            child: _CategoryCard(
+              category: category,
+              selected: selectedCategory == category.name,
+              onTap: () => onCategorySelected(category.name),
+            ),
           );
         },
       ),
@@ -579,45 +595,48 @@ class _CategoryRow extends StatelessWidget {
 }
 
 class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({required this.category});
+  const _CategoryCard({
+    required this.category,
+    required this.selected,
+    required this.onTap,
+  });
 
   final _CategoryMock category;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 72,
-      decoration: BoxDecoration(
-        color: category.selected
-            ? AppColors.primaryBlue
-            : AppColors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: category.selected
-            ? null
-            : Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            _categoryIcon(category.name),
-            color: category.selected ? AppColors.white : AppColors.primaryBlue,
-            size: 20,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            category.name,
-            style: TextStyle(
-              fontFamily: AppTypography.fontFamily,
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: category.selected
-                  ? AppColors.white
-                  : AppColors.primaryText,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 72,
+        decoration: BoxDecoration(
+          color: selected ? AppColors.primaryBlue : AppColors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: selected ? null : Border.all(color: AppColors.border),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              _categoryIcon(category.name),
+              color: selected ? AppColors.white : AppColors.primaryBlue,
+              size: 20,
             ),
-            textAlign: TextAlign.center,
-          ),
-        ],
+            const SizedBox(height: 4),
+            Text(
+              category.name,
+              style: TextStyle(
+                fontFamily: AppTypography.fontFamily,
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: selected ? AppColors.white : AppColors.primaryText,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
       ),
     );
   }

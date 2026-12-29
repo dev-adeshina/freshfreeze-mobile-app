@@ -8,8 +8,8 @@
 | Project Type | Flutter Mobile Application |
 | Current Phase | Unit 002 — UI Interactions and Application State |
 | Current Parent Unit | 002 — UI Interactions and Application State |
-| Current Sub-Unit | 002.002 — Authentication Form Interactions |
-| Current Activity | Implemented 002.002; added Provider/MVVM ViewModels for phone-number and OTP forms; required-field validation feedback; OTP paste not added (not confirmed by 001.004); countdown preserved per 001.004 (120s, resend at zero); static analysis passes; 39 tests pass; emulator launch verified; awaiting user review |
+| Current Sub-Unit | 002.003 — Home and Catalogue Browsing State |
+| Current Activity | Implemented 002.003; added CatalogueBrowsingViewModel (Provider/MVVM) with local search matching (names/details, case-insensitive contains, trimmed query), sort selection (original/name A-Z/price low-high/price high-desc), category selection persistence, no-results and available-content states; sort button interactive via bottom sheet; filter button left disabled (no filter options defined in UI per Q-002); clear/reset not implemented (Q-004 unresolved); loading state not applicable for synchronous local data (Q-005); static analysis passes; 66 tests pass; emulator launch verified; AC-003/AC-005 blocked awaiting clarification; awaiting user review |
 | Overall Project Status | Preparation and SDD Setup |
 | Last Updated | 2026-12-29 |
 
@@ -242,7 +242,7 @@ Real API integration remains outside this unit unless explicitly approved.
 |---|---|---|
 | 002.001 | Navigation and Application Shell Interactions | Needs Review |
 | 002.002 | Authentication Form Interactions | Needs Review |
-| 002.003 | Home and Catalogue Browsing State | Draft |
+| 002.003 | Home and Catalogue Browsing State | Needs Review |
 | 002.004 | Product Details and Selection State | Draft |
 | 002.005 | Promotional Package Selection State | Draft |
 | 002.006 | Cart Local State and Interactions | Draft |

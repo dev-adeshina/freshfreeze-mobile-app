@@ -2,17 +2,17 @@
 
 ## Assignment: Unit 002 — UI Interactions and Application State
 
-### Current Authorized Implementation Target: 002.002 — Authentication Form Interactions
+### Current Authorized Implementation Target: 002.003 — Home and Catalogue Browsing State
 
 You are continuing implementation work in the existing Fresh Freeze Flutter repository.
 
 This prompt governs implementation work for **Unit 002 — UI Interactions and Application State**, specifically its individually approved child:
 
-**002.002 — Authentication Form Interactions.**
+**002.003 — Home and Catalogue Browsing State.**
 
 Unit 002 is the approved parent implementation plan. Its children must be completed in numerical order, with each child specification reviewed and explicitly approved before implementation begins.
 
-The current authorized assignment is limited to **002.002**.
+The current authorized assignment is limited to **002.003**.
 
 Do not automatically implement any other child specification.
 
@@ -28,21 +28,21 @@ Mandatory rules:
 
 1. Inspect the repository before making changes.
 2. Read and obey `AGENTS.md` and all applicable nested agent instructions.
-3. Treat the approved Unit 002 parent specification and approved 002.002 child specification as sources of truth.
-4. Inspect and follow the approved authentication requirements in 001.004.
-5. Preserve the existing application architecture, design-system conventions, coding standards, and working configuration.
+3. Treat the approved Unit 002 parent specification and approved 002.003 child specification as sources of truth.
+4. Inspect and follow approved home and catalogue requirements in 001.005 and 001.006.
+5. Preserve the existing application architecture, design-system conventions, coding standards and working configuration.
 6. Preserve all existing user changes and unrelated work.
-7. Do not invent application requirements, phone-number rules, OTP policies, authentication behaviour, or persistence requirements.
+7. Do not invent application requirements, category options, searchable fields, filter options, sorting options, reset behaviour or persistence requirements.
 8. Do not implement functionality outside the currently authorized child specification.
 9. Do not integrate the real API or introduce backend operations.
-10. Do not claim that tests, analysis, or manual verification passed unless actually performed.
+10. Do not claim that tests, analysis or manual verification passed unless actually performed.
 11. Do not commit or push unless the user separately and explicitly authorizes that action.
 12. Do not switch branches without explicit user authorization.
 13. Do not unnecessarily modify completed earlier sub-units.
 14. Do not automatically proceed to another child specification after completing the current assignment.
 15. Stop after completing or reaching a blocker for the currently authorized child.
 
-The objective is to implement the approved client-side authentication form interactions while preserving the existing Fresh Freeze architecture and approved authentication UI.
+The objective is to implement the approved client-side home and catalogue browsing interactions while preserving the existing Fresh Freeze architecture and approved UI.
 
 ---
 
@@ -83,27 +83,36 @@ Distinguish between:
 - Session or local application state shared across relevant screens.
 - Persisted local state that must survive application restarts, where explicitly required.
 
+For this assignment, inspect the state required for:
+
+- Search input.
+- Selected category.
+- Selected filters.
+- Selected sort option.
+- Loading presentation.
+- Empty and available-content presentation.
+
 Do not introduce persistence requirements unsupported by approved specifications.
 
-For this assignment, phone-number and OTP form state must follow the approved authentication flow and existing application architecture.
-
-Do not introduce persistent storage of authentication information or OTP values unless explicitly required and approved.
+Do not automatically make browsing state global or persistent.
 
 ### C. Business-rule boundaries
 
 - Implement client-side interactions and local state only.
 - Do not duplicate server-authoritative business rules.
-- Do not independently determine authoritative authentication outcomes.
-- Do not treat local validation as successful authentication.
+- Do not independently determine authoritative product prices, discounts, taxes, delivery charges or final transaction amounts.
+- Do not implement server-side search, filtering, sorting or pagination.
 - Real backend integration remains outside Unit 002 unless the user explicitly approves a scope change.
 
 ### D. Cross-screen state consistency
 
 Where information is shared across multiple screens, its presentation must remain consistent.
 
-For this assignment, inspect relevant authentication navigation and form state behaviour.
+For this assignment, inspect whether approved requirements establish shared browsing state between home and catalogue screens.
 
-Do not introduce additional cross-screen persistence or session behaviour without approved requirements.
+Only implement shared-state behaviour supported by approved child specifications.
+
+Do not automatically make all browsing state global.
 
 ### E. Testing and verification
 
@@ -111,15 +120,17 @@ Each child must be verified against its approved acceptance criteria.
 
 Testing should cover, where relevant:
 
-- Form interactions.
-- Input formatting.
-- Required-field validation.
-- OTP entry and correction.
-- Focus behaviour.
-- Error feedback.
-- Local timer behaviour, if approved.
+- Category selection.
+- Search input.
+- Local search matching.
+- Filter selection.
+- Local filtering.
+- Sort selection.
+- Local sorting.
+- Clear/reset behaviour.
+- Loading, empty and available-content presentation.
+- Cross-screen state consistency.
 - ViewModel and state-management behaviour.
-- Lifecycle and disposal.
 - Regression checks.
 
 A child must not be marked complete merely because its code has been written.
@@ -133,8 +144,8 @@ Complete the following children in numerical order.
 | Sub-Unit | Title | Implementation Status |
 |---|---|---|
 | 002.001 | Navigation and Application Shell Interactions | Previous assignment — verify tracker |
-| 002.002 | Authentication Form Interactions | Current authorized assignment |
-| 002.003 | Home and Catalogue Browsing State | Awaiting individual implementation authorization |
+| 002.002 | Authentication Form Interactions | Previous assignment — verify tracker |
+| 002.003 | Home and Catalogue Browsing State | Current authorized assignment |
 | 002.004 | Product Details and Selection State | Awaiting individual implementation authorization |
 | 002.005 | Promotional Package Selection State | Awaiting individual implementation authorization |
 | 002.006 | Cart Local State and Interactions | Awaiting individual implementation authorization |
@@ -146,73 +157,72 @@ Complete the following children in numerical order.
 
 The parent approval does not automatically authorize implementation of all children.
 
-Only 002.002 is authorized for implementation by this prompt.
+Only 002.003 is authorized for implementation by this prompt.
 
 Each subsequent child must have its own reviewed and explicitly approved specification before implementation begins.
 
 ---
 
-# 4. CURRENT ASSIGNMENT — 002.002
+# 4. CURRENT ASSIGNMENT — 002.003
 
 ## 4.1 Assignment information
 
-- Specification ID: `002.002`
-- Title: `Authentication Form Interactions`
+- Specification ID: `002.003`
+- Title: `Home and Catalogue Browsing State`
 - Parent unit: `002 — UI Interactions and Application State`
 - Approval status: Approved
 - Initial implementation status: Not Started
 
-The approved 002.002 child specification in the working repository is the implementation source of truth.
+The approved 002.003 child specification in the working repository is the implementation source of truth.
 
 Locate and inspect the actual specification file. Do not assume its filename or location without checking the repository.
 
 ## 4.2 Assignment objective
 
-Implement client-side phone-number and OTP form interactions using the existing approved authentication UI and confirmed authentication requirements.
+Implement client-side browsing interactions for the approved home and catalogue screens.
 
 The work covers:
 
-- Phone-number input interactions.
-- Phone-number formatting according to approved requirements.
-- Required-field validation.
-- Client-side validation feedback.
-- OTP input interactions.
-- OTP correction and focus behaviour according to the approved UI.
-- Resend-button presentation where the policy is confirmed.
-- Temporary local resend countdown only when its duration and behaviour are confirmed.
-- Appropriate local form state management.
+- Local category selection.
+- Search input state.
+- Local search matching using approved searchable fields and mock data, where specified.
+- Filter selection state.
+- Sort selection state.
+- Clear/reset behaviour.
+- Loading, empty and available-content presentation states.
+- Relevant local state management.
+- Relevant cross-screen consistency where explicitly required.
 
 ## 4.3 Scope
 
 ### In scope
 
-1. Phone-number input interactions.
-2. Confirmed phone-number input formatting.
-3. Phone-number required-field validation.
-4. Phone-number validation feedback.
-5. OTP input interactions according to the approved UI.
-6. OTP required-field validation.
-7. OTP validation feedback.
-8. OTP correction, paste, and focus behaviour where supported by approved requirements.
-9. Resend-button presentation according to confirmed policy.
-10. Temporary local resend countdown only where explicitly defined.
+1. Local category selection.
+2. Search input state.
+3. Approved local search behaviour using mock data.
+4. Filter selection state.
+5. Sort selection state.
+6. Approved local filtering and sorting behaviour.
+7. Clear/reset behaviour for applicable browsing selections.
+8. Loading-state presentation.
+9. Empty-state presentation.
+10. Available-content presentation.
 11. Relevant ViewModel and Provider state management.
-12. Authentication-form tests and verification.
+12. Relevant browsing-state tests and verification.
 
 ### Out of scope
 
-- Real OTP delivery or sending.
-- Real OTP verification.
-- Authentication API integration.
-- Authentication-token generation, storage, or refresh.
-- Real authentication-session management.
-- Server-authoritative phone-number validation.
-- Server-authoritative OTP validation.
-- Invented OTP length or expiration rules.
-- Invented resend duration, rate limits, or resend restrictions.
-- New authentication screens or flows.
-- Unapproved authentication UI redesign.
-- Backend authentication or authorization logic.
+- Remote search.
+- Server-side search.
+- Server-side filtering or sorting.
+- API calls or backend integration.
+- Server-side pagination contracts.
+- Real-time catalogue synchronization.
+- New catalogue business rules.
+- Unapproved search fields, filters or sort options.
+- Unapproved screen creation or redesign.
+- Unapproved persistence mechanisms.
+- Authoritative product pricing, discount, tax or transaction calculations.
 - Implementation of other Unit 002 children.
 
 ---
@@ -228,24 +238,28 @@ Before editing any files:
 5. Read `AGENTS.md`.
 6. Read all applicable nested agent instructions.
 7. Locate and read the approved Unit 002 parent specification.
-8. Locate and read the approved 002.002 child specification.
-9. Locate and read approved specification 001.004.
-10. Read `docs/PROJECT_OVERVIEW.md`.
-11. Read `docs/ARCHITECTURE.md`.
-12. Read `docs/UI_CONTEXT.md`.
-13. Read `docs/CODING_STANDARDS.md`.
-14. Read `docs/AI_WORKFLOW_RULES.md`.
-15. Inspect the existing authentication screens.
-16. Inspect phone-number input widgets and components.
-17. Inspect OTP input widgets and components.
-18. Inspect existing authentication-related ViewModels.
-19. Inspect Provider registrations and dependency injection conventions.
-20. Inspect relevant controllers, focus nodes, and form-state management.
-21. Inspect existing validation patterns.
-22. Inspect existing timer or countdown patterns, if any.
-23. Inspect relevant repositories and mock-data implementations.
-24. Inspect relevant tests.
-25. Inspect `docs/PROGRESS_TRACKER.md` and its established format.
+8. Locate and read the approved 002.003 child specification.
+9. Locate and read approved specification 001.005.
+10. Locate and read approved specification 001.006.
+11. Read `docs/PROJECT_OVERVIEW.md`.
+12. Read `docs/ARCHITECTURE.md`.
+13. Read `docs/UI_CONTEXT.md`.
+14. Read `docs/CODING_STANDARDS.md`.
+15. Read `docs/AI_WORKFLOW_RULES.md`.
+16. Inspect the existing home screen.
+17. Inspect the existing catalogue screen.
+18. Inspect category-selection controls.
+19. Inspect search input components.
+20. Inspect filter and sort controls.
+21. Inspect existing catalogue data models.
+22. Inspect repositories and mock-data implementations.
+23. Inspect existing ViewModels.
+24. Inspect Provider registrations and dependency injection conventions.
+25. Inspect existing state-management patterns.
+26. Inspect loading, empty and available-content presentation.
+27. Inspect relevant navigation and cross-screen state relationships.
+28. Inspect relevant tests.
+29. Inspect `docs/PROGRESS_TRACKER.md` and its established format.
 
 Only inspect additional project files where they are relevant to the assignment.
 
@@ -254,130 +268,111 @@ Only inspect additional project files where they are relevant to the assignment.
 Confirm that:
 
 - The approved Unit 002 parent specification is available.
-- The 002.002 child specification is available.
+- The 002.003 child specification is available.
 - The child specification is approved.
 - The child specification is consistent with the parent.
-- Dependency 001.004 is available and approved.
-- The authentication requirements do not conflict with repository instructions.
+- Dependency 001.005 is available and approved.
+- Dependency 001.006 is available and approved.
+- The relevant home and catalogue requirements do not conflict with repository instructions.
 
-If an approved specification is missing, materially different, or not approved in the repository, stop and report the discrepancy.
+If an approved specification is missing, materially different or not approved in the repository, stop and report the discrepancy.
 
 Do not silently substitute a draft or create your own requirements.
 
 ## 5.2 Existing implementation inspection
 
-Determine whether authentication form interactions are:
+Determine whether the relevant browsing interactions are:
 
 - Not implemented.
 - Partially implemented.
 - Already implemented.
 - Implemented but inconsistent with approved requirements.
 
-Do not rewrite working authentication forms simply because a different implementation would be preferable.
+Do not rewrite working home or catalogue functionality simply because a different implementation would be preferable.
 
 Preserve existing working functionality unless a change is required by the approved specifications.
 
-## 5.3 Authentication screen inventory
+## 5.3 Home and catalogue screen inventory
 
-Identify the relevant authentication screens and components.
+Identify the relevant home and catalogue screens and components.
 
 For each relevant screen or component, record:
 
 - Screen or component name.
 - Source file.
 - Related approved specification.
-- Existing input fields.
-- Existing buttons and controls.
+- Existing category controls.
+- Existing search controls.
+- Existing filter controls.
+- Existing sort controls.
 - Existing ViewModel.
-- Existing validation behaviour.
-- Existing focus behaviour.
-- Existing navigation relationship.
+- Existing repository or mock-data source.
+- Existing loading and empty states.
+- Existing navigation relationships.
 - Existing state-management approach.
 - Identified gaps or blockers.
 
-Do not invent missing screens or authentication flows.
+Do not invent missing screens, controls or browsing flows.
 
 ---
 
-# 6. DEPENDENCY 001.004 — APPROVED AUTHENTICATION REQUIREMENTS
+# 6. DEPENDENCIES — 001.005 AND 001.006
 
-This is a critical dependency for 002.002.
+These are critical dependencies for 002.003.
 
-Inspect the actual approved specification:
+Inspect the actual approved specifications:
 
-**001.004 — Approved Authentication Requirements.**
+- **001.005 — Approved Home Screen Requirements.**
+- **001.006 — Approved Catalogue Screen Requirements.**
 
-Do not rely on assumptions, memory, or generic authentication conventions.
+Use the actual titles and identifiers found in the repository if they differ from these descriptions.
+
+Do not rely on assumptions, memory or generic catalogue conventions.
 
 Extract and document the requirements relevant to this implementation.
 
-## 6.1 Phone-number requirements
+## 6.1 Home-screen requirements
 
 Establish from approved documentation:
 
-- Accepted input characters.
-- Phone-number formatting rules.
-- Whether formatting occurs during typing or after entry.
-- Maximum input length, if specified.
-- Country-code selector or prefix behaviour, if present.
-- Required phone-number validation rules.
-- Any approved input preservation behaviour.
+- Approved home-screen layout.
+- Category controls and available categories.
+- Category-selection behaviour.
+- Relevant catalogue entry points.
+- Search controls, if present.
+- Relevant loading and empty-state presentation.
+- Any explicitly shared state with the catalogue screen.
 
-Do not invent:
+Do not invent categories, destinations or additional controls.
 
-- Country codes.
-- Country-specific numbering rules.
-- Phone-number length.
-- Prefix behaviour.
-- Validation rules.
-- Formatting conventions.
-
-If a requirement is absent, record it as unresolved.
-
-## 6.2 OTP requirements
+## 6.2 Catalogue requirements
 
 Establish from approved documentation:
 
-- OTP length.
-- Whether the OTP uses one input field or multiple individual digit fields.
-- Accepted input characters.
-- Paste support.
-- Focus movement behaviour.
-- Deletion and correction behaviour.
-- OTP character visibility or obscuring.
-- Required-field feedback.
-- Any approved OTP expiration or resend-related presentation.
+- Approved catalogue layout.
+- Available category controls.
+- Search input and expected behaviour.
+- Approved searchable catalogue fields.
+- Filter options.
+- Filter defaults.
+- Filter matching behaviour.
+- Sort options.
+- Default sort selection.
+- Sort behaviour.
+- Clear/reset behaviour.
+- Loading and empty-state presentation.
+- Available-content presentation.
 
-Do not invent OTP length or other authentication policies.
+Do not invent product fields, search algorithms, filter rules or sorting algorithms.
 
-## 6.3 Resend policy
-
-Establish whether approved documentation defines:
-
-- Whether a resend button is present.
-- When it is enabled or disabled.
-- Whether a countdown is required.
-- Countdown duration.
-- Any approved resend restriction or rate limit.
-- What happens when the countdown ends.
-
-Only implement the behaviour that is explicitly supported by approved requirements.
-
-If no resend policy is defined:
-
-- Do not invent a countdown.
-- Do not invent a resend duration.
-- Do not invent rate limits.
-- Do not simulate successful OTP delivery.
-- Record the missing policy as an open question or blocker.
-
-## 6.4 Dependency findings
+## 6.3 Dependency findings
 
 Create a concise dependency findings record.
 
 It should identify:
 
-- Requirements confirmed by 001.004.
+- Requirements confirmed by 001.005.
+- Requirements confirmed by 001.006.
 - Requirements confirmed by other approved documentation.
 - Requirements not found.
 - Contradictions between documents.
@@ -388,172 +383,272 @@ Do not treat a missing requirement as permission to invent one.
 
 ---
 
-# 7. PHONE-NUMBER FORM IMPLEMENTATION
+# 7. CATEGORY-SELECTION IMPLEMENTATION
 
-## 7.1 Input behaviour
+## 7.1 Category input behaviour
 
-Implement the phone-number input according to the confirmed requirements.
-
-Verify:
-
-- Accepted characters.
-- Formatting behaviour.
-- Confirmed length restrictions.
-- Country-code presentation, where applicable.
-- Input correction.
-- Keyboard behaviour according to the existing UI.
-- Input preservation where explicitly required.
-
-Preserve the existing authentication UI.
-
-Do not introduce a new country selector, prefix, formatting style, or validation rule without approved evidence.
-
-## 7.2 Required-field validation
-
-Implement required-field feedback for the phone-number form.
+Implement category selection according to confirmed requirements.
 
 Verify:
 
-- Submitting an empty required field produces appropriate feedback.
-- The affected field visibly communicates its error state.
-- The validation message follows existing design-system conventions.
-- Validation timing follows approved requirements.
-- Correcting the input updates or clears the error as specified.
+- Available categories.
+- Default category selection.
+- Selected category presentation.
+- Category-selection interaction.
+- Behaviour when switching between categories.
+- Relevant catalogue presentation updates, where approved.
 
-Do not represent client-side validation as server-side phone-number verification.
+Do not invent category names, category identifiers or category relationships.
 
-## 7.3 Validation boundaries
+## 7.2 Selected category state
 
-Only implement validation supported by approved requirements.
+The selected category must be represented in the appropriate local state-management layer.
 
-Do not introduce unsupported:
+Verify:
 
-- Country-specific validation.
-- Phone-number ownership checks.
-- Phone-number availability checks.
-- Server-side verification.
-- Authentication eligibility decisions.
+- The selected category updates when the user makes a selection.
+- The approved UI reflects the current selection.
+- The displayed catalogue content responds to category selection where local category filtering is specified.
+- The selected category remains consistent across relevant screens where approved shared-state behaviour is required.
+
+Do not introduce global or persisted category state without approved requirements.
+
+## 7.3 Category boundaries
+
+Do not independently introduce:
+
+- Product availability rules.
+- Category-based business restrictions.
+- Server-authoritative catalogue rules.
+- Unapproved category hierarchies.
 
 ---
 
-# 8. OTP FORM IMPLEMENTATION
+# 8. SEARCH INPUT AND LOCAL SEARCH IMPLEMENTATION
 
-## 8.1 OTP input behaviour
+## 8.1 Search input state
 
-Implement the approved OTP input design.
-
-Determine whether the existing UI uses:
-
-- A single OTP input field; or
-- Multiple individual digit fields.
-
-Follow the approved design rather than changing the layout.
-
-Verify the supported behaviour:
-
-- Character acceptance.
-- OTP length.
-- Text entry.
-- Paste behaviour.
-- Focus movement.
-- Deletion and correction.
-- Character visibility or obscuring.
-- Incomplete input presentation.
-
-Where multiple digit fields are used, ensure focus and correction behaviour work consistently with the approved interaction design.
-
-Do not invent unsupported input behaviour.
-
-## 8.2 Required-field validation
-
-Implement required-field validation for the OTP form.
+Implement search input state according to the approved UI.
 
 Verify:
 
-- Submitting an empty required OTP field produces appropriate feedback.
-- Incomplete input is presented according to approved requirements.
-- The field communicates validation errors clearly.
-- Correcting input updates or clears feedback as specified.
+- Text entry.
+- Input updates.
+- Clearing entered text.
+- Relevant focus behaviour.
+- Existing input-controller lifecycle.
+- Search input presentation.
 
-Do not attempt real OTP verification.
+Do not introduce additional search controls or UI redesign.
 
-## 8.3 Authentication boundary
+## 8.2 Local search matching
 
-The OTP form is an interaction demonstration only.
+Local search matching may only be implemented where the approved requirements establish the searchable fields and expected behaviour.
+
+Establish:
+
+- Which catalogue fields are searchable.
+- Whether matching is case-sensitive.
+- Whether partial matching is required.
+- Whether whitespace is trimmed.
+- Whether matching updates as the user types or after an approved action.
+- How no-result searches are presented.
+
+Do not invent these rules.
+
+If the approved requirements establish only input-state behaviour and not matching behaviour, implement the input state without inventing search matching.
+
+## 8.3 Search and presentation state
+
+Where local search matching is approved:
+
+- Use local/mock catalogue data.
+- Update the displayed results according to the approved matching behaviour.
+- Display the approved empty state when there are no matches.
+- Restore appropriate available content when the search is cleared, according to approved requirements.
+
+## 8.4 Search boundaries
 
 Do not:
 
-- Send an OTP.
-- Verify an OTP remotely.
-- Treat an entered OTP as authenticated.
-- Generate authentication tokens.
-- Create a real authenticated session.
-- Navigate to an authenticated application state based on invented success behaviour.
-
-If the approved UI includes a continuation or submit action, preserve its approved presentation and implement only the explicitly authorized local behaviour.
-
-If its expected post-submission behaviour is not established, record the issue and request clarification rather than inventing a successful authentication flow.
+- Send search requests to the server.
+- Implement remote search.
+- Implement server pagination.
+- Present mock search results as live catalogue results.
+- Invent searchable fields or search policies.
 
 ---
 
-# 9. RESEND-BUTTON IMPLEMENTATION
+# 9. FILTER AND SORT IMPLEMENTATION
 
-Resend behaviour is conditional on confirmed authentication policy.
+## 9.1 Filter selection state
 
-## 9.1 When policy is confirmed
+Establish the approved filters and their defaults from project documentation.
 
-Where approved documentation defines resend behaviour:
+Implement only the confirmed options.
 
-- Implement the approved enabled and disabled states.
-- Implement a temporary local countdown only if its duration is explicitly specified.
-- Display countdown feedback according to the approved UI.
-- Ensure timer lifecycle and disposal are handled safely.
-- Ensure the UI does not imply that an OTP was actually sent.
-- Keep the behaviour local and non-networked.
+Verify:
 
-## 9.2 When policy is unresolved
+- Filter selection.
+- Filter deselection where supported.
+- Selected filter presentation.
+- Multiple filter selection, if approved.
+- Relevant local state updates.
+- Local catalogue presentation changes where specified.
 
-Where the policy is missing or ambiguous:
+Do not invent filter fields, values, matching rules or combinations.
 
-- Do not invent a countdown duration.
-- Do not invent resend limits.
-- Do not invent cooldown behaviour.
-- Do not simulate OTP delivery.
-- Do not claim that a resend succeeded.
-- Record the unresolved requirement.
-- Leave affected behaviour unimplemented until clarified.
+## 9.2 Local filtering
 
-## 9.3 Timer lifecycle
+Where approved filtering behaviour is documented:
 
-If an approved countdown is implemented:
+- Apply the approved filters to local/mock data.
+- Preserve the approved selection state.
+- Present results consistently with the approved UI.
+- Display the approved empty state when no items match.
 
-- Use the project's established lifecycle conventions.
-- Dispose of timers safely.
-- Prevent updates after the owning ViewModel or widget is disposed.
-- Avoid duplicate timers.
-- Avoid unnecessary asynchronous complexity.
-- Test the countdown and disposal behaviour.
+Do not implement server-side filtering.
 
-Do not introduce a timer merely because the interface contains a resend button.
+Do not duplicate authoritative business rules.
+
+## 9.3 Sort selection state
+
+Establish the approved sorting options and default selection.
+
+Implement only the confirmed options.
+
+Verify:
+
+- Selecting a sort option.
+- Updating selected sort state.
+- Displaying the selected sort option.
+- Applying approved local sorting where specified.
+- Preserving the existing catalogue UI.
+
+Do not invent sort options, ordering rules or default values.
+
+## 9.4 Local sorting
+
+Where approved sorting behaviour is documented:
+
+- Apply the approved sort operation to local/mock data.
+- Preserve the original source data where required by the architecture.
+- Avoid mutating shared data unexpectedly.
+- Ensure selection and result presentation remain consistent.
+- Test the expected order against approved requirements.
+
+Do not calculate or present authoritative transaction values.
+
+## 9.5 Filter and sort interaction
+
+Where approved requirements establish that filters and sorting operate together:
+
+- Preserve the selected filter state.
+- Preserve the selected sort state.
+- Apply the approved operations consistently.
+- Verify the resulting catalogue presentation.
+- Avoid unintended state resets.
+
+Do not assume interaction combinations or precedence rules that are not documented.
 
 ---
 
-# 10. ARCHITECTURE AND IMPLEMENTATION REQUIREMENTS
+# 10. CLEAR AND RESET IMPLEMENTATION
+
+## 10.1 Reset behaviour
+
+Implement Clear Filters or equivalent reset behaviour according to approved documentation.
+
+Establish which state must be reset:
+
+- Selected filters.
+- Sort selection.
+- Category selection.
+- Search input.
+
+Do not assume that all browsing state must be cleared together.
+
+## 10.2 Reset verification
+
+Verify:
+
+- The relevant selections return to their documented defaults.
+- The UI reflects the reset state.
+- The displayed local/mock content updates appropriately.
+- Unrelated state is not unintentionally cleared.
+- The reset operation does not introduce inconsistent state.
+
+If reset behaviour is not established in approved documentation, request clarification before implementing the affected behaviour.
+
+---
+
+# 11. LOADING, EMPTY AND AVAILABLE-CONTENT STATES
+
+## 11.1 Loading state
+
+Inspect the approved loading-state requirements.
+
+Where supported:
+
+- Display the approved loading presentation.
+- Use local/mock loading behaviour only where necessary.
+- Manage any asynchronous lifecycle safely.
+- Avoid introducing fake network operations.
+
+Do not invent loading delays or loading policies merely to create an animation.
+
+## 11.2 Empty state
+
+Inspect the approved empty-state requirements.
+
+Verify the appropriate empty presentation for the documented conditions, such as:
+
+- No available local/mock catalogue content.
+- No results for an approved local search.
+- No results for approved local filtering.
+- Other explicitly documented empty conditions.
+
+Do not assume all empty conditions require identical messages or visuals.
+
+## 11.3 Available-content state
+
+Verify that available local/mock catalogue content displays correctly using the approved layout and components.
+
+Preserve existing product presentation and catalogue structure.
+
+## 11.4 State transitions
+
+Where applicable, verify transitions between:
+
+- Loading.
+- Available content.
+- Empty results.
+- Updated results after category selection.
+- Updated results after approved local search.
+- Updated results after approved filtering or sorting.
+- Restored results after approved clear/reset behaviour.
+
+Do not introduce additional states without approved requirements.
+
+---
+
+# 12. ARCHITECTURE AND IMPLEMENTATION REQUIREMENTS
 
 Follow the approved architecture in `docs/ARCHITECTURE.md`.
 
 Mandatory requirements:
 
 - Use Provider and the approved MVVM approach.
-- Keep form state and interaction logic in the appropriate ViewModel.
+- Keep browsing interaction logic in the appropriate ViewModel.
 - Keep widgets focused on presentation and user interaction.
+- Preserve separation of UI, ViewModels and data responsibilities.
 - Reuse existing components and conventions.
-- Preserve the existing separation of UI, ViewModels, and data responsibilities.
-- Manage controllers, focus nodes, listeners, and timers safely.
+- Use existing repositories and mock-data sources where appropriate.
+- Manage controllers, listeners and asynchronous lifecycles safely.
 - Dispose of resources according to their ownership and lifecycle.
-- Prevent asynchronous operations from updating disposed widgets or ViewModels.
 - Avoid unnecessary dependencies.
 - Avoid unrelated refactoring.
+- Avoid duplicated state or conflicting state ownership.
 - Preserve existing application configuration.
 
 Do not:
@@ -562,9 +657,7 @@ Do not:
 - Introduce another state-management framework.
 - Create a new global state-management architecture.
 - Introduce real API calls.
-- Introduce backend authentication.
-- Generate authentication tokens.
-- Create real authentication sessions.
+- Introduce backend catalogue operations.
 - Introduce unapproved persistence mechanisms.
 - Change unrelated business rules.
 - Modify unrelated modules.
@@ -573,84 +666,85 @@ If the existing architecture does not clearly support a required behaviour, docu
 
 ---
 
-# 11. UI AND DESIGN-SYSTEM REQUIREMENTS
+# 13. UI AND DESIGN-SYSTEM REQUIREMENTS
 
-Follow `docs/UI_CONTEXT.md` and the approved authentication UI.
+Follow `docs/UI_CONTEXT.md` and the approved home and catalogue UI.
 
 Preserve:
 
 - Existing screen layouts.
-- Field dimensions and arrangement.
+- Product presentation.
+- Category presentation.
+- Search field design.
+- Filter and sort control design.
 - Typography.
 - Spacing.
 - Colours.
 - Button styles.
 - Icons.
 - Visual hierarchy.
-- Existing OTP entry design.
 - Existing responsive behaviour.
+- Approved loading and empty-state presentation.
 
 Interaction changes must provide clear and consistent feedback.
 
 Where applicable, verify:
 
-- Default input state.
-- Focused input state.
-- Error input state.
-- Enabled button state.
-- Disabled button state.
-- Validation message presentation.
-- OTP entry and correction presentation.
-- Resend-button state presentation.
+- Default category state.
+- Selected category state.
+- Search input state.
+- Selected filter state.
+- Selected sort state.
+- Clear/reset state.
+- Loading state.
+- Empty state.
+- Available-content state.
 
 Use existing design-system conventions.
 
-Do not redesign authentication screens or introduce new visual components without approval.
+Do not redesign home or catalogue screens or introduce new visual components without approval.
 
 ---
 
-# 12. DATA AND API BOUNDARIES
+# 14. DATA AND API BOUNDARIES
 
-Use local form state and mock data only where needed.
-
-Real API integration is not permitted.
+Use local or mock data only.
 
 The implementation must not:
 
-- Send an actual OTP.
-- Verify an OTP against a remote service.
-- Generate authentication tokens.
-- Store or refresh real authentication tokens.
-- Create a real authenticated session.
-- Call authentication endpoints.
-- Introduce backend authentication or authorization.
-- Represent local form validation as successful authentication.
-- Present a simulated resend as actual OTP delivery.
+- Call the real API.
+- Implement remote search.
+- Implement server-side filtering.
+- Implement server-side sorting.
+- Introduce backend pagination.
+- Introduce real-time catalogue synchronization.
+- Invent API contracts.
+- Introduce server-authoritative business rules.
+- Calculate authoritative transaction amounts.
+- Present mock results as live backend results.
 
-Do not invent API contracts.
+Where existing repositories or mock data are available, inspect and reuse them where appropriate.
 
-Any missing authentication contract, field, validation rule, resend policy, or configuration must be recorded as an open question or blocker.
+Any missing catalogue field, search policy, filter definition, sort definition or reset policy must be recorded as an open question or blocker.
 
 ---
 
-# 13. FUNCTIONAL REQUIREMENTS AND TRACEABILITY
+# 15. FUNCTIONAL REQUIREMENTS AND TRACEABILITY
 
 Review the approved functional requirements individually.
 
 Maintain traceability for:
 
-- **FR-001:** The phone-number input must follow the formatting, character acceptance, and length requirements confirmed in the approved authentication specification.
-- **FR-002:** The phone-number form must provide required-field validation and clear client-side feedback when submitted without the required input.
-- **FR-003:** The OTP input must follow the approved OTP entry design and confirmed input requirements, including supported entry, correction, and focus behaviour.
-- **FR-004:** The OTP form must provide required-field validation and clear client-side feedback when submitted without the required input.
-- **FR-005:** Validation feedback must be presented consistently with the approved UI and design system, and must respond appropriately when the user corrects invalid or missing input.
-- **FR-006:** Resend-button presentation must follow the confirmed authentication requirements. A temporary local countdown may only be implemented when its duration and behaviour are explicitly defined.
-- **FR-007:** The implementation must not perform real OTP delivery, OTP verification, or authentication requests.
+- **FR-001:** Users must be able to select a category, and the selected category must be visibly reflected in the approved UI.
+- **FR-002:** The search input must maintain its current local input state and respond appropriately to user input. Any local search matching must use only approved searchable fields and local/mock data.
+- **FR-003:** Users must be able to select approved filter and sort options, with selected options visibly reflected in the UI. Where approved local filtering or sorting behaviour exists, the displayed mock catalogue content must respond accordingly.
+- **FR-004:** Users must be able to clear applicable filters and return the relevant selection state to its documented default values.
+- **FR-005:** Home and catalogue screens must display appropriate loading, empty and available-content states using local or mock data, where supported by the approved UI and requirements.
 
 For each requirement, identify:
 
 - Relevant screen or component.
-- Supporting requirement in 001.004.
+- Supporting requirement in 001.005 or 001.006.
 - Existing implementation.
 - Approved expected behaviour.
 - Implementation change, if required.
@@ -663,21 +757,20 @@ Do not silently alter approved requirement wording or numbering.
 
 ---
 
-# 14. ACCEPTANCE CRITERIA
+# 16. ACCEPTANCE CRITERIA
 
 Verify each mandatory acceptance criterion individually.
 
 | Criteria ID | Acceptance Criterion | Verification Method |
 |---|---|---|
-| AC-001 | Phone-number input follows all confirmed formatting, character acceptance, and length requirements. | Code review and relevant widget tests |
-| AC-002 | Submitting an empty required phone-number field produces clear and appropriate validation feedback. | Widget tests and manual UI verification |
-| AC-003 | OTP input follows the approved entry design and confirmed input, correction, paste, and focus requirements where applicable. | Widget tests and manual UI verification |
-| AC-004 | Submitting an empty required OTP field produces clear and appropriate validation feedback. | Widget tests and manual UI verification |
-| AC-005 | Validation feedback follows the approved design system and responds appropriately when the user corrects the input. | Widget tests and manual UI verification |
-| AC-006 | Resend-button presentation follows the confirmed policy. If the policy is unresolved, no unapproved countdown or resend behaviour is introduced. | Code review and relevant widget tests |
-| AC-007 | No real OTP delivery, OTP verification, or authentication request occurs. | Code review and relevant tests |
-| AC-008 | No out-of-scope API integration or authentication business behaviour is introduced. | Code review and dependency inspection |
-| AC-009 | The implementation follows approved project architecture and coding standards. | Code review and static analysis |
+| AC-001 | Category selection updates the selected category state and its approved visual representation. | Widget tests and/or manual verification |
+| AC-002 | Search input accepts and maintains user input without making remote search requests. | Widget tests, code review and relevant tests |
+| AC-003 | Approved filter selections update local filter state and the corresponding catalogue presentation where local filtering is specified. | Unit/widget tests and/or manual verification |
+| AC-004 | Approved sort selections update local sort state and catalogue presentation where local sorting is specified. | Unit/widget tests and/or manual verification |
+| AC-005 | Clear/reset behaviour returns the applicable filter and selection state to its documented default values. | Unit/widget tests and/or manual verification |
+| AC-006 | Loading, empty and available-content states display correctly using the approved local/mock data behaviour. | Widget tests and/or manual verification |
+| AC-007 | No real API integration, remote search, server filtering, server-side pagination or out-of-scope business functionality is introduced. | Code review and relevant tests |
+| AC-008 | The implementation follows the approved Provider/MVVM architecture and project coding standards. | Code review and static analysis |
 
 All mandatory criteria must pass before the sub-unit can be marked Completed.
 
@@ -689,98 +782,114 @@ A criterion must not be marked Passed merely because code was written.
 
 ---
 
-# 15. TESTING AND VERIFICATION
+# 17. TESTING AND VERIFICATION
 
 Perform and record verification appropriate to the repository and changed code.
 
-## 15.1 Phone-number form tests
+## 17.1 Category tests
 
 Verify:
 
-1. Input accepts the confirmed characters.
-2. Formatting follows approved rules.
-3. Confirmed length restrictions are respected.
-4. Country-code presentation behaves as specified, where applicable.
-5. Empty required input produces the expected validation feedback.
-6. Correcting input updates or clears validation feedback as specified.
-7. Existing phone-number form behaviour remains intact.
+1. Approved categories are presented correctly.
+2. Default category selection follows approved requirements.
+3. Category selection updates local state.
+4. Selected category presentation is correct.
+5. Local catalogue presentation responds to category selection where specified.
+6. Relevant cross-screen state consistency works where approved.
 
-## 15.2 OTP form tests
+## 17.2 Search tests
 
 Verify:
 
-1. OTP entry follows the approved input design.
-2. Input restrictions follow confirmed requirements.
-3. OTP length follows approved requirements.
-4. Paste behaviour works where supported.
-5. Focus movement works where applicable.
-6. Deletion and correction work as approved.
-7. Incomplete required input produces the expected validation feedback.
-8. Correcting input updates or clears validation feedback as specified.
+1. Search input accepts user text.
+2. Search input state updates correctly.
+3. Clearing input behaves as approved.
+4. Approved local search matching works where specified.
+5. Search uses only approved searchable fields.
+6. Empty search results display the approved empty state.
+7. No remote search request occurs.
 
-## 15.3 Resend interaction tests
+## 17.3 Filter and sort tests
 
-Where resend policy is confirmed, verify:
+Verify:
 
-- Enabled and disabled states.
-- Countdown presentation and duration, if applicable.
-- Timer lifecycle and disposal.
-- No actual OTP delivery occurs.
-- No duplicate timer is created.
+1. Approved filter options are available.
+2. Filter selection updates local state.
+3. Filter deselection works where supported.
+4. Approved local filtering produces expected results.
+5. Approved sort options are available.
+6. Sort selection updates local state.
+7. Approved local sorting produces the expected order.
+8. Filter and sort combinations behave correctly where specified.
+9. No server-side filtering or sorting is introduced.
 
-Where policy is unresolved, verify that no unapproved countdown or resend simulation has been introduced.
+## 17.4 Clear/reset tests
 
-## 15.4 General verification
+Verify:
+
+1. The clear/reset control is available where approved.
+2. Applicable state returns to documented defaults.
+3. Search, category and sort state are reset only where approved.
+4. Unrelated state is not unintentionally cleared.
+5. Catalogue presentation updates appropriately.
+
+## 17.5 Loading and content-state tests
+
+Verify:
+
+1. Loading presentation follows approved requirements.
+2. Empty catalogue presentation follows approved requirements.
+3. Empty search/filter results use the approved empty state.
+4. Available content displays correctly.
+5. Relevant state transitions work as specified.
+
+## 17.6 General verification
 
 At minimum, where applicable:
 
 1. Run `flutter analyze`.
 2. Run relevant existing Flutter tests.
-3. Add or update tests for changed form behaviour.
-4. Test phone-number input and validation.
-5. Test OTP input and validation.
-6. Test supported paste and focus behaviour.
-7. Test resend behaviour if approved.
-8. Verify timer lifecycle if applicable.
-9. Verify ViewModel state updates.
-10. Verify resource disposal.
-11. Verify no authentication request is made.
-12. Verify no real OTP delivery or verification is introduced.
-13. Verify existing architecture and design conventions are preserved.
-14. Inspect the final Git diff for unrelated or accidental changes.
+3. Add or update tests for changed browsing behaviour.
+4. Verify ViewModel state updates.
+5. Verify Provider integration.
+6. Verify controller and listener lifecycle.
+7. Verify asynchronous lifecycle safety where applicable.
+8. Verify no real API calls or backend operations were introduced.
+9. Verify existing architecture and design conventions are preserved.
+10. Inspect the final Git diff for unrelated or accidental changes.
 
 Where manual emulator/device verification is required:
 
 - Use the available project-supported emulator or device.
 - Record the actual environment.
-- Record the authentication interactions tested.
+- Record the browsing interactions tested.
 - Record actual outcomes.
 - Capture screenshots or other evidence where useful and available.
 
 Do not claim that manual verification occurred if it did not.
 
-## 15.5 Evidence requirements
+## 17.7 Evidence requirements
 
 Evidence may include:
 
 - Relevant source-code locations.
 - ViewModel and Provider implementation.
-- Widget and unit test names.
+- Repository or mock-data implementation.
+- Unit and widget test names.
 - Actual test outcomes.
 - Flutter analysis output.
 - Emulator or device screenshots.
-- Input and validation scenarios tested.
-- Timer test results, if applicable.
+- Search, category, filter and sort scenarios tested.
 - Git diff inspection results.
 - Relevant approved project-document references.
 
 Evidence must correspond to the actual implementation and checks performed.
 
-Do not invent screenshots, test results, measurements, or verification outcomes.
+Do not invent screenshots, test results, measurements or verification outcomes.
 
-## 15.6 Verification limitations
+## 17.8 Verification limitations
 
-If an emulator, device, or required verification tool is unavailable:
+If an emulator, device or required verification tool is unavailable:
 
 - Record the limitation.
 - Identify the affected acceptance criterion.
@@ -789,24 +898,24 @@ If an emulator, device, or required verification tool is unavailable:
 
 ---
 
-# 16. DEPENDENCIES AND OPEN QUESTIONS
+# 18. DEPENDENCIES AND OPEN QUESTIONS
 
-The primary dependency is:
+The primary dependencies are:
 
-**001.004 — Approved Authentication Requirements.**
+- **001.005 — Approved Home Screen Requirements.**
+- **001.006 — Approved Catalogue Screen Requirements.**
 
-Verify this dependency before implementing authentication-specific behaviour.
+Verify both dependencies before implementing dependent behaviour.
 
 The following questions must be checked against approved project documentation:
 
 | Question ID | Question | Required Action |
 |---|---|---|
-| Q-001 | What OTP length is defined by 001.004? | Verify documentation |
-| Q-002 | What phone-number formatting, character acceptance, and length requirements are defined? | Verify documentation |
-| Q-003 | Does the approved authentication flow define a resend policy? | Verify documentation |
-| Q-004 | If a resend countdown is required, what duration and behaviour are specified? | Conditional verification |
-| Q-005 | Does the approved OTP UI use a single input field or multiple individual digit fields? | Verify UI and documentation |
-| Q-006 | Are additional OTP input, paste, focus, or visibility requirements defined? | Verify documentation |
+| Q-001 | Which catalogue fields are approved for local search matching? | Verify documentation |
+| Q-002 | Which filter options and default values are approved? | Verify documentation |
+| Q-003 | Which sort options and default selection are approved? | Verify documentation |
+| Q-004 | What should Clear Filters reset: filters only, or filters together with category, sort and search selections? | Verify documentation |
+| Q-005 | What are the approved loading and empty-state conditions? | Verify documentation |
 
 Questions already answered by approved project documentation must be resolved through that documentation rather than unnecessarily raised again.
 
@@ -821,7 +930,7 @@ Where independent work is possible, continue only if doing so does not depend on
 
 ---
 
-# 17. PROGRESS TRACKER
+# 19. PROGRESS TRACKER
 
 Inspect the existing `docs/PROGRESS_TRACKER.md` format before modifying it.
 
@@ -831,49 +940,52 @@ Requirements:
 
 - Preserve the existing tracker structure.
 - Do not modify unrelated entries.
-- Record actual 002.002 implementation progress.
-- Do not mark 002.002 Completed merely because code has been written.
+- Verify the status of 002.001 and 002.002 using actual repository evidence.
+- Do not assume previous children are completed merely because they were approved.
+- Record actual 002.003 implementation progress.
+- Do not mark 002.003 Completed merely because code has been written.
 - Record acceptance criteria results accurately.
 - Record tests and verification outcomes.
 - Record blockers and unresolved questions.
 - Do not claim user acceptance.
 - Do not mark subsequent children as implemented or completed.
-- Do not alter the status of previous children without evidence.
 
 The parent Unit 002 may be recorded as approved according to the repository's established status conventions.
 
-Only update the 002.002 implementation status as work progresses.
+Only update the 002.003 implementation status as work progresses.
 
-Do not begin or mark 002.003 as in progress.
+Do not begin or mark 002.004 as in progress.
 
 ---
 
-# 18. COMPLETION REPORT
+# 20. COMPLETION REPORT
 
 Provide a concise but complete completion report containing:
 
-1. Summary of the 002.002 implementation.
+1. Summary of the 002.003 implementation.
 2. Files created or modified.
 3. Repository and project-document inspection results.
-4. Unit 002 parent and 002.002 specification verification results.
-5. Dependency 001.004 verification results.
-6. Confirmed phone-number requirements.
-7. Phone-number input and formatting behaviour implemented.
-8. Phone-number validation behaviour implemented.
-9. Confirmed OTP requirements.
-10. OTP input, correction, paste, and focus behaviour implemented where applicable.
-11. OTP validation behaviour implemented.
-12. Resend policy findings.
-13. Resend-button or countdown behaviour implemented, or explanation of why it was deferred.
-14. Traceability status for all functional requirements.
-15. Individual results for all nine acceptance criteria.
-16. Tests and commands run, including actual outcomes.
-17. Manual emulator/device verification performed or not performed.
-18. Architecture and coding-standard compliance results.
-19. Confirmation that no real OTP delivery, verification, authentication request, or API integration was introduced.
-20. Outstanding blockers, unresolved questions, or limitations.
-21. Progress-tracker changes.
-22. Git status, current branch, and confirmation that no commit or push was performed unless separately authorized.
+4. Unit 002 parent and 002.003 specification verification results.
+5. Dependency 001.005 verification results.
+6. Dependency 001.006 verification results.
+7. Confirmed home-screen requirements.
+8. Confirmed catalogue requirements.
+9. Category-selection behaviour implemented.
+10. Search input and local search behaviour implemented.
+11. Filter selection and local filtering behaviour implemented.
+12. Sort selection and local sorting behaviour implemented.
+13. Clear/reset behaviour implemented.
+14. Loading, empty and available-content behaviour implemented.
+15. Cross-screen state behaviour, where applicable.
+16. Traceability status for all functional requirements.
+17. Individual results for all eight acceptance criteria.
+18. Tests and commands run, including actual outcomes.
+19. Manual emulator/device verification performed or not performed.
+20. Architecture and coding-standard compliance results.
+21. Confirmation that no real API, server-side search, filtering, sorting or pagination was introduced.
+22. Outstanding blockers, unresolved questions or limitations.
+23. Progress-tracker changes.
+24. Git status, current branch and confirmation that no commit or push was performed unless separately authorized.
 
 Do not overstate completion.
 
@@ -881,26 +993,29 @@ If a blocker prevents safe implementation, report the completed safe portion and
 
 Leave affected requirements and criteria incomplete.
 
-A successful build or clean static analysis result does not, by itself, prove that all authentication interaction acceptance criteria have passed.
+A successful build or clean static analysis result does not, by itself, prove that all browsing interaction acceptance criteria have passed.
 
 ---
 
-# 19. STOP CONDITIONS
+# 21. STOP CONDITIONS
 
 Stop the affected work and request clarification if:
 
 - The approved Unit 002 parent specification is missing or materially different.
-- The approved 002.002 specification is missing or materially different.
-- The 002.002 specification is not approved in the repository.
-- Dependency 001.004 is missing or cannot be verified.
-- Authentication requirements conflict across approved documents.
-- Phone-number formatting or validation behaviour cannot be established.
-- OTP length or input behaviour cannot be established.
-- Resend behaviour requires an unsupported policy decision.
-- The expected post-submission behaviour would require inventing an authentication outcome.
+- The approved 002.003 specification is missing or materially different.
+- The 002.003 specification is not approved in the repository.
+- Dependency 001.005 is missing or cannot be verified.
+- Dependency 001.006 is missing or cannot be verified.
+- Home or catalogue requirements conflict across approved documents.
+- Category options or category behaviour cannot be established.
+- Searchable fields or search behaviour cannot be established where local matching is required.
+- Filter options or matching rules cannot be established.
+- Sort options or ordering rules cannot be established.
+- Clear/reset behaviour cannot be determined.
+- Required loading or empty-state behaviour cannot be established.
 - A change would require real API integration or backend operations.
-- A change would require real authentication or token management.
-- A change would require unapproved persistence.
+- A change would require new business functionality.
+- A change would require unapproved persistence or cross-screen state.
 - Existing user changes or repository integrity could be put at risk.
 - A change would require unrelated architectural restructuring or dependency upgrades.
 - Repository instructions conflict with the approved scope.
@@ -913,13 +1028,13 @@ Clearly identify the blocked portion in the final report.
 
 ---
 
-# 20. GIT AND DELIVERY AUTHORIZATION
+# 22. GIT AND DELIVERY AUTHORIZATION
 
 - No commit is authorized by this prompt.
 - No push is authorized by this prompt.
 - Do not commit or push unless the user separately and explicitly authorizes the specific action.
 - Do not switch branches without explicit authorization.
-- Do not discard, reset, overwrite, or otherwise disturb user changes.
+- Do not discard, reset, overwrite or otherwise disturb user changes.
 - Do not create unnecessary branches or alter repository history.
 - Inspect the final working-tree diff.
 - Report the final branch and working-tree status.
@@ -932,9 +1047,9 @@ The completion report must distinguish between:
 
 ---
 
-# 21. UNIT 002 PROGRESSION RULES
+# 23. UNIT 002 PROGRESSION RULES
 
-After completing 002.002:
+After completing 002.003:
 
 1. Complete its implementation report.
 2. Update the progress tracker accurately.
@@ -942,7 +1057,7 @@ After completing 002.002:
 4. Present the verification results.
 5. Stop and wait for the user's review and acceptance.
 
-Do not automatically begin 002.003.
+Do not automatically begin 002.004.
 
 The next child specification must be reviewed and explicitly approved before implementation.
 
@@ -952,27 +1067,27 @@ The parent Unit 002 approval establishes the overall implementation plan; it doe
 
 ---
 
-# 22. FINAL INSTRUCTION
+# 24. FINAL INSTRUCTION
 
 Begin implementation work for **Unit 002 — UI Interactions and Application State**, using the approved assignment:
 
-**002.002 — Authentication Form Interactions.**
+**002.003 — Home and Catalogue Browsing State.**
 
-Inspect the repository, approved specifications, and dependency 001.004 first.
+Inspect the repository, approved specifications and dependencies 001.005 and 001.006 first.
 
-Establish the confirmed phone-number, OTP, and resend requirements before implementing the affected behaviour.
+Establish the confirmed category, search, filter, sort, clear/reset and content-state requirements before implementing the affected behaviour.
 
-Implement only the approved 002.002 scope.
+Implement only the approved 002.003 scope.
 
-Preserve the existing Fresh Freeze architecture, authentication UI, design system, application behaviour, and working configuration.
+Preserve the existing Fresh Freeze architecture, home and catalogue UI, design system, application behaviour and working configuration.
 
-Do not introduce real OTP delivery, OTP verification, authentication requests, authentication tokens, real sessions, or API integration.
+Do not introduce real API calls, remote search, server filtering, server sorting, backend pagination or unapproved business functionality.
 
-Implement and verify the approved authentication form requirements.
+Implement and verify the approved home and catalogue browsing requirements.
 
 Update the progress tracker accurately and provide the complete implementation report.
 
-Do not begin 002.003 or any other child specification.
+Do not begin 002.004 or any other child specification.
 
 Do not commit or push.
 
@@ -980,4 +1095,4 @@ Do not claim unverified requirements as passed.
 
 Do not claim user acceptance.
 
-**Complete or reach a documented blocker for 002.002, then stop and wait for the user's next instruction.**
+**Complete or reach a documented blocker for 002.003, then stop and wait for the user's next instruction.**

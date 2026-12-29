@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../features/cart/cart_screen.dart';
 import '../../features/catalogue/catalogue_screen.dart';
+import '../../features/catalogue/view_models/catalogue_browsing_view_model.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/home/view_models/home_browsing_view_model.dart';
 import '../../features/orders/orders_screen.dart';
 import '../../features/profile/profile_screen.dart';
 
@@ -57,12 +60,18 @@ class _AppShellState extends State<AppShell> {
       ),
       body: IndexedStack(
         index: _selectedIndex,
-        children:         const [
-          HomeScreen(),
-          CatalogueScreen(),
-          CartScreen(),
-          OrdersScreen(),
-          ProfileScreen(),
+        children: [
+          ChangeNotifierProvider(
+            create: (_) => HomeBrowsingViewModel(),
+            child: const HomeScreen(),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => CatalogueBrowsingViewModel(),
+            child: const CatalogueScreen(),
+          ),
+          const CartScreen(),
+          const OrdersScreen(),
+          const ProfileScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(

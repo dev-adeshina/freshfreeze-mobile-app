@@ -243,7 +243,7 @@ Real API integration remains outside this unit unless explicitly approved.
 | 002.001 | Navigation and Application Shell Interactions | Needs Review |
 | 002.002 | Authentication Form Interactions | Needs Review |
 | 002.003 | Home and Catalogue Browsing State | Needs Review |
-| 002.004 | Product Details and Selection State | Draft |
+| 002.004 | Product Details and Selection State | Partial — Needs Review |
 | 002.005 | Promotional Package Selection State | Draft |
 | 002.006 | Cart Local State and Interactions | Draft |
 | 002.007 | Profile and Address Form Interactions | Draft |

@@ -296,26 +296,65 @@ class _HomeHeader extends StatelessWidget {
                 ],
               ),
             ),
-            Container(
-              width: 39,
-              height: 39,
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.border),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.secondaryText.withValues(alpha: 0.1),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 39,
+                  height: 39,
+                  decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.border),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.secondaryText.withValues(alpha: 0.1),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              child: const Icon(
-                Icons.person,
-                color: AppColors.navy,
-                size: 20,
-              ),
+                  child: const Stack(
+                    children: [
+                      Icon(
+                        Icons.person,
+                        color: AppColors.navy,
+                        size: 20,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 7),
+                Container(
+                  width: 39,
+                  height: 39,
+                  decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.secondaryText.withValues(alpha: 0.1),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: const Stack(
+                    children: [
+                      Icon(
+                        Icons.notifications_none,
+                        color: AppColors.navy,
+                        size: 20,
+                      ),
+                      Positioned(
+                        right: 6,
+                        top: 6,
+                        child: _NotificationDot(),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -668,19 +707,27 @@ class _ProductGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 8,
-        mainAxisSpacing: 8,
-        childAspectRatio: 0.78,
-      ),
-      itemCount: _featured.length,
-      itemBuilder: (context, index) {
-        return _ProductCard(product: _featured[index]);
-      },
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(width: 170, child: _ProductCard(product: _featured[0])),
+            const SizedBox(width: 8),
+            SizedBox(width: 170, child: _ProductCard(product: _featured[1])),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(width: 170, child: _ProductCard(product: _featured[2])),
+            const SizedBox(width: 8),
+            SizedBox(width: 170, child: _ProductCard(product: _featured[3])),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -695,10 +742,13 @@ class _ProductCard extends StatelessWidget {
     return AppCard(
       padding: EdgeInsets.zero,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Product photograph
-          Expanded(
+          // Product photograph
+          SizedBox(
+            height: 160,
             child: Stack(
               children: [
                 AppImageContainer(
@@ -770,11 +820,14 @@ class _ProductCard extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      product.price,
-                      style: AppTypography.productPrice.copyWith(
-                        fontSize: 13,
-                        color: AppColors.primaryBlue,
+                    Flexible(
+                      child: Text(
+                        product.price,
+                        style: AppTypography.productPrice.copyWith(
+                          fontSize: 13,
+                          color: AppColors.primaryBlue,
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     Container(
@@ -1071,11 +1124,39 @@ class _AssuranceDivider extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Segment 08 — Loading and empty visual examples
+// Notification dot (small red indicator on notification bell)
 // ---------------------------------------------------------------------------
 
-class _StateExamples extends StatelessWidget {
+class _NotificationDot extends StatelessWidget {
+  const _NotificationDot();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 8,
+      height: 8,
+      decoration: BoxDecoration(
+        color: AppColors.errorRed,
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.white, width: 1.5),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Segment 08 — Loading and empty visual examples (alternative states)
+// ---------------------------------------------------------------------------
+
+class _StateExamples extends StatefulWidget {
   const _StateExamples();
+
+  @override
+  State<_StateExamples> createState() => _StateExamplesState();
+}
+
+class _StateExamplesState extends State<_StateExamples> {
+  String _activeState = 'populated';
 
   @override
   Widget build(BuildContext context) {
@@ -1084,72 +1165,92 @@ class _StateExamples extends StatelessWidget {
       children: [
         SectionHeader(title: 'State Examples'),
         const SizedBox(height: 8),
-        AppCard(
-          child: Row(
-            children: [
-              const SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: AppColors.primaryBlue,
+        ToggleButtons(
+          isSelected: <bool>[
+            _activeState == 'loading',
+            _activeState == 'empty',
+            _activeState == 'populated',
+          ],
+          onPressed: (int index) {
+            setState(() {
+              _activeState = ['loading', 'empty', 'populated'][index];
+            });
+          },
+          children: const <Widget>[
+            SizedBox(width: 56, child: Text('Loading', textAlign: TextAlign.center)),
+            SizedBox(width: 56, child: Text('Empty', textAlign: TextAlign.center)),
+            SizedBox(width: 56, child: Text('Populated', textAlign: TextAlign.center)),
+          ],
+        ),
+        const SizedBox(height: 12),
+        if (_activeState == 'loading') ...[
+          AppCard(
+            child: Row(
+              children: [
+                const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppColors.primaryBlue,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Loading state',
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.primaryText,
+                const SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Loading state',
+                      style: TextStyle(
+                        fontFamily: AppTypography.fontFamily,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primaryText,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Sample content is loading...',
-                    style: AppTypography.supporting.copyWith(fontSize: 10),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        AppCard(
-          child: Row(
-            children: [
-              const Icon(
-                Icons.inventory_outlined,
-                color: AppColors.secondaryText,
-                size: 20,
-              ),
-              const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Empty state',
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.primaryText,
+                    const SizedBox(height: 2),
+                    Text(
+                      'Sample content is loading...',
+                      style: AppTypography.supporting.copyWith(fontSize: 10),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'No products available in this category.',
-                    style: AppTypography.supporting.copyWith(fontSize: 10),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
+        ] else if (_activeState == 'empty') ...[
+          AppCard(
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.inventory_outlined,
+                  color: AppColors.secondaryText,
+                  size: 20,
+                ),
+                const SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Empty state',
+                      style: TextStyle(
+                        fontFamily: AppTypography.fontFamily,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primaryText,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'No products available in this category.',
+                      style: AppTypography.supporting.copyWith(fontSize: 10),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }

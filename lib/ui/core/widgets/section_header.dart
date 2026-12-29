@@ -15,6 +15,7 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Widget? trailingWidget = trailing;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -25,7 +26,7 @@ class SectionHeader extends StatelessWidget {
             style: AppTypography.sectionTitle,
           ),
         ),
-        ?trailing,
+        if (trailingWidget != null) trailingWidget,
       ],
     );
   }

@@ -1,15 +1,20 @@
 import 'package:freshfreeze/core/theme/app_colors.dart';
 import 'package:freshfreeze/core/theme/app_typography.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_text_field.dart';
+import 'view_models/phone_number_entry_view_model.dart';
 
 /// Phone-number entry screen for customer authentication.
 ///
 /// This is a visual, UI-only screen. No real authentication, OTP delivery,
 /// or session management is implemented. All data and interactions are mock.
+///
+/// Form state and validation live in [PhoneNumberEntryViewModel], exposed
+/// through Provider. The view remains responsible for presentation only.
 class PhoneNumberEntryScreen extends StatefulWidget {
   const PhoneNumberEntryScreen({super.key});
 
@@ -18,31 +23,34 @@ class PhoneNumberEntryScreen extends StatefulWidget {
 }
 
 class _PhoneNumberEntryScreenState extends State<PhoneNumberEntryScreen> {
-  final _phoneController = TextEditingController();
-  bool _hasPhone = false;
+  late final TextEditingController _phoneController;
 
   @override
   void initState() {
     super.initState();
-    _phoneController.addListener(_onPhoneChanged);
+    _phoneController = TextEditingController();
   }
 
-  void _onPhoneChanged() {
-    final hasPhone = _phoneController.text.trim().isNotEmpty;
-    if (hasPhone != _hasPhone) {
-      setState(() => _hasPhone = hasPhone);
+  void _onPhoneChanged(String value) {
+    context.read<PhoneNumberEntryViewModel>().onPhoneChanged(value);
+  }
+
+  void _onContinue() {
+    // Mock continuation: no real authentication or OTP delivery occurs.
+    if (context.read<PhoneNumberEntryViewModel>().validate()) {
+      context.push('/otp');
     }
   }
 
   @override
   void dispose() {
-    _phoneController.removeListener(_onPhoneChanged);
     _phoneController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<PhoneNumberEntryViewModel>();
     return Scaffold(
       appBar: AppBar(
         title: const Text('Sign In'),
@@ -88,11 +96,27 @@ class _PhoneNumberEntryScreenState extends State<PhoneNumberEntryScreen> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: AppTextField(
-                      controller: _phoneController,
-                      label: 'Phone number',
-                      hint: '801 234 5678',
-                      keyboardType: TextInputType.phone,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppTextField(
+                          controller: _phoneController,
+                          label: 'Phone number',
+                          hint: '801 234 5678',
+                          keyboardType: TextInputType.phone,
+                          onChanged: _onPhoneChanged,
+                        ),
+                        if (vm.phoneError != null) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            vm.phoneError!,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.errorRed,
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                 ],
@@ -100,11 +124,7 @@ class _PhoneNumberEntryScreenState extends State<PhoneNumberEntryScreen> {
               const SizedBox(height: 24),
               AppButton(
                 label: 'Continue',
-                onPressed: _hasPhone
-                    ? () {
-                        context.push('/otp');
-                      }
-                    : null,
+                onPressed: vm.canContinue ? _onContinue : null,
               ),
               const SizedBox(height: 16),
               Text(

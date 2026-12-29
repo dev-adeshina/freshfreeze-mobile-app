@@ -8,8 +8,8 @@
 | Project Type | Flutter Mobile Application |
 | Current Phase | Unit 002 — UI Interactions and Application State |
 | Current Parent Unit | 002 — UI Interactions and Application State |
-| Current Sub-Unit | 002.001 — Navigation and Application Shell Interactions |
-| Current Activity | Implemented 002.001; GoRouter routes defined; shell and feature navigation converted; route parameter and unknown-route handling verified; static analysis passes; all 22 tests pass; app launches on emulator; awaiting user review |
+| Current Sub-Unit | 002.002 — Authentication Form Interactions |
+| Current Activity | Implemented 002.002; added Provider/MVVM ViewModels for phone-number and OTP forms; required-field validation feedback; OTP paste not added (not confirmed by 001.004); countdown preserved per 001.004 (120s, resend at zero); static analysis passes; 39 tests pass; emulator launch verified; awaiting user review |
 | Overall Project Status | Preparation and SDD Setup |
 | Last Updated | 2026-12-29 |
 
@@ -241,7 +241,7 @@ Real API integration remains outside this unit unless explicitly approved.
 | Sub-Unit | Title | Status |
 |---|---|---|
 | 002.001 | Navigation and Application Shell Interactions | Needs Review |
-| 002.002 | Authentication Form Interactions | Draft |
+| 002.002 | Authentication Form Interactions | Needs Review |
 | 002.003 | Home and Catalogue Browsing State | Draft |
 | 002.004 | Product Details and Selection State | Draft |
 | 002.005 | Promotional Package Selection State | Draft |

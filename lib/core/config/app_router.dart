@@ -1,5 +1,7 @@
 import 'package:freshfreeze/ui/features/auth/otp_verification_screen.dart';
 import 'package:freshfreeze/ui/features/auth/phone_number_entry_screen.dart';
+import 'package:freshfreeze/ui/features/auth/view_models/otp_verification_view_model.dart';
+import 'package:freshfreeze/ui/features/auth/view_models/phone_number_entry_view_model.dart';
 import 'package:freshfreeze/ui/features/checkout/checkout_screen.dart';
 import 'package:freshfreeze/ui/features/notifications/notifications_screen.dart';
 import 'package:freshfreeze/ui/features/orders/order_detail_screen.dart';
@@ -9,6 +11,7 @@ import 'package:freshfreeze/ui/core/widgets/app_shell.dart';
 import 'package:freshfreeze/ui/core/widgets/route_not_found_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// Central route definitions for the Fresh Freeze application.
 ///
@@ -30,13 +33,19 @@ GoRouter createAppRouter() {
     GoRoute(
       path: AppRoutes.phoneEntry,
       builder: (BuildContext context, GoRouterState state) {
-        return const PhoneNumberEntryScreen();
+        return ChangeNotifierProvider(
+          create: (_) => PhoneNumberEntryViewModel(),
+          child: const PhoneNumberEntryScreen(),
+        );
       },
     ),
     GoRoute(
       path: AppRoutes.otp,
       builder: (BuildContext context, GoRouterState state) {
-        return const OtpVerificationScreen();
+        return ChangeNotifierProvider(
+          create: (_) => OtpVerificationViewModel(),
+          child: const OtpVerificationScreen(),
+        );
       },
     ),
     // Application shell with the primary bottom-navigation sections.

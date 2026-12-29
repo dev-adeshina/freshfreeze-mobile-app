@@ -8,8 +8,8 @@
 | Project Type | Flutter Mobile Application |
 | Current Phase | Documentation, SDD Review and Planning |
 | Current Parent Unit | 001 — Overall Application UI |
-| Current Sub-Unit | 001.014 — Quotation Requests UI |
-| Current Activity | Implemented 001.014; static analysis passes; existing tests pass (15 pass) |
+| Current Sub-Unit | 001.015 — Global Visual States, Responsiveness and Accessibility |
+| Current Activity | 001.015 review prepared; static analysis passes; existing tests pass (15 pass); emulator verification pending |
 | Overall Project Status | Preparation and SDD Setup |
 | Last Updated | 2026-12-28 |
 

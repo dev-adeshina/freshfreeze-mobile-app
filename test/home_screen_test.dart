@@ -49,7 +49,7 @@ void main() {
     ) async {
       await tester.pumpWidget(_homeScreenWrapper());
 
-      expect(find.byIcon(Icons.person), findsOneWidget);
+      expect(find.byIcon(Icons.person_outline), findsOneWidget);
       expect(find.byIcon(Icons.notifications_none), findsOneWidget);
     });
 
@@ -134,6 +134,14 @@ void main() {
     ) async {
       await tester.pumpWidget(_homeScreenWrapper());
 
+      await tester.drag(
+        find.byType(SingleChildScrollView),
+        const Offset(0, -1200),
+      );
+      await tester.pump();
+      await tester.tap(find.text('Loading').first);
+      await tester.pump();
+
       expect(find.text('Loading state'), findsWidgets);
     });
 
@@ -141,6 +149,14 @@ void main() {
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(_homeScreenWrapper());
+
+      await tester.drag(
+        find.byType(SingleChildScrollView),
+        const Offset(0, -1200),
+      );
+      await tester.pump();
+      await tester.tap(find.text('Empty').first);
+      await tester.pump();
 
       expect(find.text('Empty state'), findsWidgets);
     });

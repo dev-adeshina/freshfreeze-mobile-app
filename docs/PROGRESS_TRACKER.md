@@ -9,9 +9,9 @@
 | Current Phase | Unit 002 — UI Interactions and Application State |
 | Current Parent Unit | 002 — UI Interactions and Application State |
 | Current Sub-Unit | 002.003 — Home and Catalogue Browsing State |
-| Current Activity | Implemented 002.003; added CatalogueBrowsingViewModel (Provider/MVVM) with local search matching (names/details, case-insensitive contains, trimmed query), sort selection (original/name A-Z/price low-high/price high-desc), category selection persistence, no-results and available-content states; sort button interactive via bottom sheet; filter button left disabled (no filter options defined in UI per Q-002); clear/reset not implemented (Q-004 unresolved); loading state not applicable for synchronous local data (Q-005); static analysis passes; 66 tests pass; emulator launch verified; AC-003/AC-005 blocked awaiting clarification; awaiting user review |
+| Current Activity | Implemented 002.003; added CatalogueBrowsingViewModel (Provider/MVVM) with local search matching (names/details, case-insensitive contains, trimmed query), sort selection (original/name A-Z/price low-high/price high-desc), category selection persistence, no-results and available-content states; sort button interactive via bottom sheet; filter button left disabled (no filter options defined in UI per Q-002); clear/reset not implemented (Q-004 unresolved); loading state not applicable for synchronous local data (Q-005); static analysis passes; 91 tests pass; home screen UI (001.005) corrections completed: State Examples improved with wider ToggleButtons (80px), selected-state styling (borderColor, fillColor, selectedColor), and populated state display; notification icon changed to outlined person_outline for consistency with notifications_none; both icon Stacks use Alignment.center for proper centering; notification dot positioned at right:7/top:7; product grid uses Flexible instead of fixed-width SizedBox to prevent overflow; notification and profile icon containers consistent (39x39, border, shadow); all 14 home screen widget tests pass; awaiting user review |
 | Overall Project Status | Preparation and SDD Setup |
-| Last Updated | 2026-12-29 |
+| Last Updated | 2026-12-30 |
 
 ### Status Definitions
 
@@ -389,7 +389,7 @@ Planning future units does not authorize their implementation ahead of schedule.
 | Shared error states | Not Started | |
 | App shell and navigation presentation | Completed | Implemented in 001.003; accepted by project owner |
 | Authentication screens | Completed | Implemented in 001.004; accepted by project owner |
-| Home screen UI | Implemented | Implemented in 001.005; awaiting verification and acceptance |
+| Home screen UI | Implemented | Implemented in 001.005; 14/14 widget tests pass; 91/91 full suite pass; static analysis clean; Accepted — Implementation Complete (2026-12-30) |
 | Product details UI | Implemented | Implemented in 001.007; static analysis passes; existing tests pass |
 | Promotional packages UI | Implemented | Implemented in 001.008; static analysis passes; existing tests pass |
 | Cart screen UI | Implemented | Implemented in 001.009; static analysis passes; existing tests pass |

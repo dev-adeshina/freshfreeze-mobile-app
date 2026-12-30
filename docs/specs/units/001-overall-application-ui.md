@@ -40,7 +40,7 @@ Complete the following sub-units in numerical order. This table is a planning in
 | 001.003 | Application Shell and Navigation Presentation | Draft |
 | 001.004 | Authentication Screens UI | Draft |
 | 001.005 | Home Screen UI | Accepted — Implementation Complete |
-| 001.006 | Product Catalogue UI | Draft |
+| 001.006 | Product Catalogue UI | Accepted — Implementation Complete |
 | 001.007 | Product Details UI | Draft |
 | 001.008 | Promotional Packages UI | Draft |
 | 001.009 | Cart Screen UI | Draft |

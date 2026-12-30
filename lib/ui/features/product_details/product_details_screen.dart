@@ -4,9 +4,13 @@ import 'package:provider/provider.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../core/widgets/app_button.dart';
+import '../../core/widgets/route_not_found_screen.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_image_container.dart';
 import 'view_models/product_details_view_model.dart';
+
+import 'package:freshfreeze/data/models/product.dart';
+import 'package:freshfreeze/data/repositories/product_repository.dart';
 
 /// Product details screen for the Fresh Freeze customer application.
 ///
@@ -14,19 +18,28 @@ import 'view_models/product_details_view_model.dart';
 /// [ProductDetailsViewModel] through Provider. No cart or backend
 /// behaviour is introduced.
 class ProductDetailsScreen extends StatelessWidget {
-  const ProductDetailsScreen({super.key});
+  const ProductDetailsScreen({super.key, required this.productId});
+
+  final String productId;
 
   @override
   Widget build(BuildContext context) {
+    final product = ProductRepository.findById(productId);
+    if (product == null) {
+      return const RouteNotFoundScreen();
+    }
     return ChangeNotifierProvider<ProductDetailsViewModel>(
       create: (_) => ProductDetailsViewModel(),
-      child: const _ProductDetailsScreenBody(),
+      child: _ProductDetailsScreenBody(product: product),
     );
   }
 }
 
 class _ProductDetailsScreenBody extends StatelessWidget {
-  const _ProductDetailsScreenBody();
+  const _ProductDetailsScreenBody({required this.product});
+
+  final Product product;
+
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +52,7 @@ class _ProductDetailsScreenBody extends StatelessWidget {
             const SizedBox(height: 8),
             const _ProductHero(),
             const SizedBox(height: 16),
-            const _ProductIdentityPanel(),
+            _ProductIdentityPanel(product: product),
             const SizedBox(height: 16),
             const _WeightSelector(),
             const SizedBox(height: 16),
@@ -116,9 +129,12 @@ class _ProductHero extends StatelessWidget {
             Positioned(
               top: 12,
               left: 12,
-              child: _CircularControlButton(
-                icon: Icons.chevron_left,
-                onPressed: null,
+              child: GestureDetector(
+                onTap: () => Navigator.of(context).pop(),
+                child: _CircularControlButton(
+                  icon: Icons.chevron_left,
+                  onPressed: null,
+                ),
               ),
             ),
             // Favourite button (upper-right)
@@ -341,7 +357,9 @@ class _ImageControls extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _ProductIdentityPanel extends StatelessWidget {
-  const _ProductIdentityPanel();
+  const _ProductIdentityPanel({required this.product});
+
+  final Product product;
 
   @override
   Widget build(BuildContext context) {
@@ -392,8 +410,8 @@ class _ProductIdentityPanel extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Expanded(
-                child: const Text(
-                  'Boneless Beef',
+                child: Text(
+                  product.name,
                   style: TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     fontSize: 23,
@@ -405,8 +423,8 @@ class _ProductIdentityPanel extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              const Text(
-                '₦8,500/kg',
+              Text(
+                product.price,
                 style: TextStyle(
                   fontFamily: AppTypography.fontFamily,
                   fontSize: 24,
@@ -418,8 +436,8 @@ class _ProductIdentityPanel extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           // Product attributes line
-          const Text(
-            'Premium cut • Lean & Tender • Ibadan',
+          Text(
+            product.detail,
             style: TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 10,
@@ -437,8 +455,8 @@ class _ProductIdentityPanel extends StatelessWidget {
                 size: 14,
               ),
               const SizedBox(width: 4),
-              const Text(
-                'In Stock',
+              Text(
+                product.available ? 'In Stock' : 'Unavailable',
                 style: TextStyle(
                   fontFamily: AppTypography.fontFamily,
                   fontSize: 9,
@@ -936,33 +954,36 @@ class _RelatedProductCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      product.price,
-                      style: const TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.primaryBlue,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          product.price,
+                          style: const TextStyle(
+                            fontFamily: AppTypography.fontFamily,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.primaryBlue,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                    ),
-                    Container(
-                      width: 20,
-                      height: 20,
-                      decoration: BoxDecoration(
-                        color: AppColors.primaryBlue,
-                        shape: BoxShape.circle,
+                      Container(
+                        width: 20,
+                        height: 20,
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryBlue,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.add,
+                          color: AppColors.white,
+                          size: 12,
+                        ),
                       ),
-                      child: const Icon(
-                        Icons.add,
-                        color: AppColors.white,
-                        size: 12,
-                      ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
               ],
             ),
           ),

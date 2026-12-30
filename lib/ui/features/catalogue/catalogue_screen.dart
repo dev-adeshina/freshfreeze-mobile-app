@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/config/app_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -9,6 +12,8 @@ import '../../core/widgets/app_image_container.dart';
 import '../../core/widgets/app_text_field.dart';
 import '../../core/widgets/section_header.dart';
 import 'view_models/catalogue_browsing_view_model.dart';
+
+import 'package:freshfreeze/data/models/product.dart';
 
 /// Product catalogue screen for the Fresh Freeze customer application.
 ///
@@ -40,19 +45,20 @@ class CatalogueScreen extends StatelessWidget {
             const SizedBox(height: 16),
             _FilterAndSortControls(vm: vm),
             const SizedBox(height: 16),
-            if (!vm.hasProducts)
-              const _EmptyCatalogueStateExample()
+            if (vm.isLoading)
+              const _LoadingState()
+            else if (!vm.hasProducts)
+              const _EmptyCatalogueState()
             else if (vm.hasNoResults)
-              const _NoResultsStateExample()
+              const _NoResultsState()
             else
               _ProductGrid(
                 products: vm.filteredProducts,
                 itemCount: vm.filteredProducts.length,
+                onProductSelected: (product) {
+                  GoRouter.of(context).push('${AppRoutes.product}/${product.id}');
+                },
               ),
-            const SizedBox(height: 16),
-            const _LoadingStateExample(),
-            const SizedBox(height: 16),
-            const _EmptyStateExample(),
           ],
         ),
       ),
@@ -71,7 +77,8 @@ class _CatalogueCategoryMock {
 }
 
 const _categories = <_CatalogueCategoryMock>[
-  _CatalogueCategoryMock(name: 'Beef', selected: true),
+  _CatalogueCategoryMock(name: allCategories, selected: true),
+  _CatalogueCategoryMock(name: 'Beef', selected: false),
   _CatalogueCategoryMock(name: 'Chicken', selected: false),
   _CatalogueCategoryMock(name: 'Turkey', selected: false),
   _CatalogueCategoryMock(name: 'Fish', selected: false),
@@ -358,10 +365,12 @@ class _ProductGrid extends StatelessWidget {
   const _ProductGrid({
     required this.products,
     required this.itemCount,
+    required this.onProductSelected,
   });
 
-  final List<CatalogueProductMock> products;
+  final List<Product> products;
   final int itemCount;
+  final void Function(Product product) onProductSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -390,7 +399,10 @@ class _ProductGrid extends StatelessWidget {
           ),
           itemCount: itemCount,
           itemBuilder: (context, index) {
-            return _ProductCard(product: products[index]);
+            return _ProductCard(
+              product: products[index],
+              onTap: () => onProductSelected(products[index]),
+            );
           },
         ),
       ],
@@ -399,13 +411,17 @@ class _ProductGrid extends StatelessWidget {
 }
 
 class _ProductCard extends StatelessWidget {
-  const _ProductCard({required this.product});
+  const _ProductCard({required this.product, required this.onTap});
 
-  final CatalogueProductMock product;
+  final Product product;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: onTap,
+      child: AppCard(
       padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -524,6 +540,7 @@ class _ProductCard extends StatelessWidget {
           ),
         ],
       ),
+      ),
     );
   }
 }
@@ -532,8 +549,8 @@ class _ProductCard extends StatelessWidget {
 // Loading state example
 // ---------------------------------------------------------------------------
 
-class _LoadingStateExample extends StatelessWidget {
-  const _LoadingStateExample();
+class _LoadingState extends StatelessWidget {
+  const _LoadingState();
 
   @override
   Widget build(BuildContext context) {
@@ -585,74 +602,11 @@ class _LoadingStateExample extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Empty state example
+// Runtime no-results state (search/filter/category produced zero matches)
 // ---------------------------------------------------------------------------
 
-class _EmptyStateExample extends StatelessWidget {
-  const _EmptyStateExample();
-
-  @override
-  Widget build(BuildContext context) {
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Empty state',
-            style: TextStyle(
-              fontFamily: AppTypography.fontFamily,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: AppColors.primaryText,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              const Icon(
-                Icons.inventory_outlined,
-                color: AppColors.secondaryText,
-                size: 20,
-              ),
-              const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'No products found',
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.secondaryText,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Try adjusting your filters or search term.',
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontFamily,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.secondaryText,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Runtime empty catalogue state (no products in data)
-// ---------------------------------------------------------------------------
-
-class _EmptyCatalogueStateExample extends StatelessWidget {
-  const _EmptyCatalogueStateExample();
+class _EmptyCatalogueState extends StatelessWidget {
+  const _EmptyCatalogueState();
 
   @override
   Widget build(BuildContext context) {
@@ -704,8 +658,8 @@ class _EmptyCatalogueStateExample extends StatelessWidget {
 // Runtime no-results state (search/filter produced zero matches)
 // ---------------------------------------------------------------------------
 
-class _NoResultsStateExample extends StatelessWidget {
-  const _NoResultsStateExample();
+class _NoResultsState extends StatelessWidget {
+  const _NoResultsState();
 
   @override
   Widget build(BuildContext context) {

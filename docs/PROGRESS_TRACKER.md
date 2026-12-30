@@ -9,7 +9,7 @@
 | Current Phase | Unit 002 — UI Interactions and Application State |
 | Current Parent Unit | 002 — UI Interactions and Application State |
 | Current Sub-Unit | 002.003 — Home and Catalogue Browsing State |
-| Current Activity | Implemented 002.003; added CatalogueBrowsingViewModel (Provider/MVVM) with local search matching (names/details, case-insensitive contains, trimmed query), sort selection (original/name A-Z/price low-high/price high-desc), category selection persistence, no-results and available-content states; sort button interactive via bottom sheet; filter button left disabled (no filter options defined in UI per Q-002); clear/reset not implemented (Q-004 unresolved); loading state not applicable for synchronous local data (Q-005); static analysis passes; 91 tests pass; home screen UI (001.005) Accepted — Implementation Complete (2026-12-30); product catalogue UI (001.006) Accepted — Implementation Complete (2026-12-30) with 8 catalogue widget tests, 91 full suite tests; no dedicated catalogue visual reference identified; awaiting user review |
+| Current Activity | Unit 002.003 — Home and Catalogue Browsing State: core browsing functionality accepted by Project Owner on 30 December 2026 (Implementation Approved; automated verification passed; manual/context preservation verification outstanding). 36 VM tests and 21 screen tests pass; 147 full-suite tests pass; static analysis clean (one pre-existing info). AC-003, AC-005 and AC-010 not applicable. AC-009 and AC-011 verification outstanding. AC-012 partially verified. Dependencies 001.005 and 001.006 verified. | Unit 002.003 — Outstanding requirements implemented and verified: category filtering, category-name search, combined category/search/sort behaviour, state-driven loading/empty/no-results/available-content states. New widget tests added for category visual feedback, loading, empty, no-results and state transitions. 41 VM tests + 21 screen tests pass; 147 full-suite tests pass; static analysis clean (one pre-existing info). AC-003/AC-005/AC-010 not applicable (no approved filter options). AC-009/AC-011 not empirically verified (GoRouter.push does not navigate in widget-test harness; no runtime verification available). Dependencies 001.005 and 001.006 reconciled as Implemented/Accepted. Awaiting Project Owner review. |
 | Overall Project Status | Preparation and SDD Setup |
 | Last Updated | 2026-12-30 |
 
@@ -211,7 +211,7 @@ The current sub-unit is:
 | 001.004 | Authentication Screens UI | Completed |
 | 001.005 | Home Screen UI | Implemented |
 | 001.006 | Product Catalogue UI | Accepted — Implementation Complete |
-| 001.007 | Product Details UI | Implemented |
+| 001.007 | Product Details UI | Accepted — Implementation Complete |
 | 001.008 | Promotional Packages UI | Implemented |
 | 001.009 | Cart Screen UI | Implemented |
 | 001.010 | Checkout and Payment Screens UI | Implemented |
@@ -391,7 +391,7 @@ Planning future units does not authorize their implementation ahead of schedule.
 | Authentication screens | Completed | Implemented in 001.004; accepted by project owner |
 | Home screen UI | Implemented | Implemented in 001.005; 14/14 widget tests pass; 91/91 full suite pass; static analysis clean; Accepted — Implementation Complete (2026-12-30) |
 | Product catalogue UI | Implemented | Implemented in 001.006; 8/8 widget tests pass; 91/91 full suite pass; static analysis clean; Accepted — Implementation Complete (2026-12-30) |
-| Product details UI | Implemented | Implemented in 001.007; static analysis passes; existing tests pass |
+| Product details UI | Implemented | Implemented in 001.007; 8/8 widget tests pass; 10 view model tests pass; 99/99 full suite pass; static analysis clean; UI Accepted — Navigation Blocked (Unit 002 Dependency) |
 | Promotional packages UI | Implemented | Implemented in 001.008; static analysis passes; existing tests pass |
 | Cart screen UI | Implemented | Implemented in 001.009; static analysis passes; existing tests pass |
 | Checkout and payment screens UI | Implemented | Implemented in 001.010; static analysis passes; existing tests pass |

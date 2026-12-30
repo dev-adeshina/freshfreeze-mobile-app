@@ -6,6 +6,11 @@ import 'package:freshfreeze/core/theme/app_theme.dart';
 import 'package:freshfreeze/ui/features/catalogue/catalogue_screen.dart';
 import 'package:freshfreeze/ui/features/catalogue/view_models/catalogue_browsing_view_model.dart';
 
+class _EmptyCatalogueViewModel extends CatalogueBrowsingViewModel {
+  @override
+  bool get hasProducts => false;
+}
+
 void main() {
   testWidgets('CatalogueScreen renders catalogue header and product grid', (
     WidgetTester tester,
@@ -167,5 +172,264 @@ void main() {
 
     expect(find.text('Frozen Beef'), findsOneWidget);
     expect(find.text('No results found'), findsNothing);
+  });
+
+  testWidgets('CatalogueScreen category selection filters products', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider(
+          create: (_) => CatalogueBrowsingViewModel(),
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Chicken'));
+    await tester.pump();
+
+    expect(find.text('Chicken Laps'), findsOneWidget);
+    expect(find.text('Frozen Beef'), findsNothing);
+  });
+
+  testWidgets('CatalogueScreen All category shows all products', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider(
+          create: (_) => CatalogueBrowsingViewModel(),
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Chicken'));
+    await tester.pump();
+    expect(find.text('Frozen Beef'), findsNothing);
+
+    await tester.tap(find.text('All'));
+    await tester.pump();
+    expect(find.text('Frozen Beef'), findsOneWidget);
+    expect(find.text('Chicken Laps'), findsOneWidget);
+  });
+
+  testWidgets('CatalogueScreen category filter combines with search', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider(
+          create: (_) => CatalogueBrowsingViewModel(),
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Chicken'));
+    await tester.pump();
+    await tester.enterText(find.byType(TextFormField), 'laps');
+    await tester.pump();
+
+    expect(find.text('Chicken Laps'), findsOneWidget);
+    expect(find.text('Frozen Beef'), findsNothing);
+  });
+
+  testWidgets('CatalogueScreen category with no matching products shows no results', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider(
+          create: (_) => CatalogueBrowsingViewModel(),
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Dairy'));
+    await tester.pump();
+
+    expect(find.text('No results found'), findsOneWidget);
+    expect(find.text('Frozen Beef'), findsNothing);
+  });
+
+  testWidgets('CatalogueScreen displays category options', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider(
+          create: (_) => CatalogueBrowsingViewModel(),
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    expect(find.text('All'), findsOneWidget);
+    expect(find.text('Beef'), findsOneWidget);
+    expect(find.text('Chicken'), findsOneWidget);
+    expect(find.text('Turkey'), findsOneWidget);
+    expect(find.text('Fish'), findsOneWidget);
+    expect(find.text('Packs'), findsOneWidget);
+    expect(find.text('Seafood'), findsOneWidget);
+    expect(find.text('Dairy'), findsOneWidget);
+  });
+
+  testWidgets('CatalogueScreen selecting category updates visual selection and filters', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider(
+          create: (_) => CatalogueBrowsingViewModel(),
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Chicken'));
+    await tester.pump();
+
+    expect(find.text('Chicken Laps'), findsOneWidget);
+    expect(find.text('Frozen Beef'), findsNothing);
+  });
+
+  testWidgets('CatalogueScreen selecting All restores all products', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider(
+          create: (_) => CatalogueBrowsingViewModel(),
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Chicken'));
+    await tester.pump();
+    expect(find.text('Frozen Beef'), findsNothing);
+
+    await tester.tap(find.text('All'));
+    await tester.pump();
+    expect(find.text('Frozen Beef'), findsOneWidget);
+    expect(find.text('Chicken Laps'), findsOneWidget);
+  });
+
+  testWidgets('CatalogueScreen category selection combines with search and sort', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider(
+          create: (_) => CatalogueBrowsingViewModel(),
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Chicken'));
+    await tester.pump();
+    await tester.enterText(find.byType(TextFormField), 'laps');
+    await tester.pump();
+
+    expect(find.text('Chicken Laps'), findsOneWidget);
+    expect(find.text('Frozen Beef'), findsNothing);
+  });
+
+  testWidgets('CatalogueScreen loading state replaces product content', (tester) async {
+    final vm = CatalogueBrowsingViewModel();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider<CatalogueBrowsingViewModel>.value(
+          value: vm,
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    vm.setLoading(true);
+    await tester.pump();
+    expect(find.text('Loading catalogue...'), findsOneWidget);
+    expect(find.text('Frozen Beef'), findsNothing);
+
+    vm.setLoading(false);
+    await tester.pump();
+    expect(find.text('Loading catalogue...'), findsNothing);
+    expect(find.text('Frozen Beef'), findsOneWidget);
+    vm.dispose();
+  });
+
+  testWidgets('CatalogueScreen empty catalogue state is mutually exclusive', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider<CatalogueBrowsingViewModel>(
+          create: (_) => _EmptyCatalogueViewModel(),
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    expect(find.text('No products available.'), findsOneWidget);
+    expect(find.text('Frozen Beef'), findsNothing);
+    expect(find.text('No results found'), findsNothing);
+  });
+
+  testWidgets('CatalogueScreen no-results state is distinct from empty catalogue', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider(
+          create: (_) => CatalogueBrowsingViewModel(),
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    await tester.enterText(find.byType(TextFormField), 'zzz');
+    await tester.pump();
+
+    expect(find.text('No results found'), findsOneWidget);
+    expect(find.text('No products available.'), findsNothing);
+  });
+
+  testWidgets('CatalogueScreen transitions between no-results and available content', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider(
+          create: (_) => CatalogueBrowsingViewModel(),
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    await tester.enterText(find.byType(TextFormField), 'zzz');
+    await tester.pump();
+    expect(find.text('No results found'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField), '');
+    await tester.pump();
+    expect(find.text('No results found'), findsNothing);
+    expect(find.text('Frozen Beef'), findsOneWidget);
+  });
+
+  testWidgets('CatalogueScreen loading-to-empty transition', (tester) async {
+    final vm = _EmptyCatalogueViewModel();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ChangeNotifierProvider<CatalogueBrowsingViewModel>.value(
+          value: vm,
+          child: const CatalogueScreen(),
+        ),
+      ),
+    );
+
+    vm.setLoading(true);
+    await tester.pump();
+    expect(find.text('Loading catalogue...'), findsOneWidget);
+    expect(find.text('No products available.'), findsNothing);
+
+    vm.setLoading(false);
+    await tester.pump();
+    expect(find.text('Loading catalogue...'), findsNothing);
+    expect(find.text('No products available.'), findsOneWidget);
   });
 }

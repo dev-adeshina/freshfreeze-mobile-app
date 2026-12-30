@@ -6,6 +6,7 @@ import 'package:freshfreeze/ui/features/checkout/checkout_screen.dart';
 import 'package:freshfreeze/ui/features/notifications/notifications_screen.dart';
 import 'package:freshfreeze/ui/features/orders/order_detail_screen.dart';
 import 'package:freshfreeze/ui/features/packages/promotional_packages_screen.dart';
+import 'package:freshfreeze/ui/features/product_details/product_details_screen.dart';
 import 'package:freshfreeze/ui/features/quotation_requests/quotation_requests_screen.dart';
 import 'package:freshfreeze/ui/core/widgets/app_shell.dart';
 import 'package:freshfreeze/ui/core/widgets/route_not_found_screen.dart';
@@ -76,6 +77,17 @@ GoRouter createAppRouter() {
         return PromotionalPackageDetailsScreen(packageId: packageId);
       },
     ),
+    // Product Details route pushed above the application shell.
+    GoRoute(
+      path: '${AppRoutes.product}/:productId',
+      builder: (BuildContext context, GoRouterState state) {
+        final productId = state.pathParameters['productId'];
+        if (productId == null || productId.isEmpty) {
+          return const RouteNotFoundScreen();
+        }
+        return ProductDetailsScreen(productId: productId);
+      },
+    ),
     // Standalone feature screens reached through navigation actions.
     GoRoute(
       path: AppRoutes.checkout,
@@ -110,6 +122,7 @@ class AppRoutes {
   static const String shell = '/shell';
   static const String order = '/order';
   static const String package = '/package';
+  static const String product = '/product';
   static const String checkout = '/checkout';
   static const String notifications = '/notifications';
   static const String quotations = '/quotations';

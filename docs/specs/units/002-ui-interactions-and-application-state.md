@@ -104,19 +104,19 @@ Additional rules:
 
 Complete the following sub-units in numerical order. This table is a planning index; each child file contains its own scope and acceptance criteria.
 
-| Sub-Unit | Title | Initial Status |
-|---|---|---|
-| 002.001 | Navigation and Application Shell Interactions | Approved |
-| 002.002 | Authentication Form Interactions | Draft |
-| 002.003 | Home and Catalogue Browsing State | Draft |
-| 002.004 | Product Details and Selection State | Draft |
-| 002.005 | Promotional Package Selection State | Draft |
-| 002.006 | Cart Local State and Interactions | Draft |
-| 002.007 | Profile and Address Form Interactions | Draft |
-| 002.008 | Checkout and Payment Selection State | Draft |
-| 002.009 | Orders and Tracking Presentation State | Draft |
-| 002.010 | Notifications and Quotation Form Interactions | Draft |
-| 002.011 | Global UI Feedback and State Handling | Draft |
+| Sub-Unit | Title | Approval Status | Implementation Status |
+|---|---|---|---|
+| 002.001 | Navigation and Application Shell Interactions | Approved | Implemented — Needs Review (commit b3cd769) |
+| 002.002 | Authentication Form Interactions | Approved | Partial — Needs Review (commit 3457220) |
+| 002.003 | Home and Catalogue Browsing State | Approved | Partial — Needs Review (commit 7ec90fa) |
+| 002.004 | Product Details and Selection State | Approved | Partial — in progress (commit 8c752aa) |
+| 002.005 | Promotional Package Selection State | Draft | Not Started |
+| 002.006 | Cart Local State and Interactions | Draft | Not Started |
+| 002.007 | Profile and Address Form Interactions | Draft | Not Started |
+| 002.008 | Checkout and Payment Selection State | Draft | Not Started |
+| 002.009 | Orders and Tracking Presentation State | Draft | Not Started |
+| 002.010 | Notifications and Quotation Form Interactions | Draft | Not Started |
+| 002.011 | Global UI Feedback and State Handling | Draft | Not Started |
 
 ## 6. Entry Conditions
 

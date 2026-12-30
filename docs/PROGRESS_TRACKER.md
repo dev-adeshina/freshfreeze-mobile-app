@@ -9,9 +9,9 @@
 | Current Phase | Unit 002 — UI Interactions and Application State |
 | Current Parent Unit | 002 — UI Interactions and Application State |
 | Current Sub-Unit | 002.003 — Home and Catalogue Browsing State |
-| Current Activity | Implemented 002.003; added CatalogueBrowsingViewModel (Provider/MVVM) with local search matching (names/details, case-insensitive contains, trimmed query), sort selection (original/name A-Z/price low-high/price high-desc), category selection persistence, no-results and available-content states; sort button interactive via bottom sheet; filter button left disabled (no filter options defined in UI per Q-002); clear/reset not implemented (Q-004 unresolved); loading state not applicable for synchronous local data (Q-005); static analysis passes; 66 tests pass; emulator launch verified; AC-003/AC-005 blocked awaiting clarification; awaiting user review |
+| Current Activity | Implemented 002.003; added CatalogueBrowsingViewModel (Provider/MVVM) with local search matching (names/details, case-insensitive contains, trimmed query), sort selection (original/name A-Z/price low-high/price high-desc), category selection persistence, no-results and available-content states; sort button interactive via bottom sheet; filter button left disabled (no filter options defined in UI per Q-002); clear/reset not implemented (Q-004 unresolved); loading state not applicable for synchronous local data (Q-005); static analysis passes; 91 tests pass; home screen UI (001.005) Accepted — Implementation Complete (2026-12-30); product catalogue UI (001.006) Accepted — Implementation Complete (2026-12-30) with 8 catalogue widget tests, 91 full suite tests; no dedicated catalogue visual reference identified; awaiting user review |
 | Overall Project Status | Preparation and SDD Setup |
-| Last Updated | 2026-12-29 |
+| Last Updated | 2026-12-30 |
 
 ### Status Definitions
 
@@ -210,7 +210,7 @@ The current sub-unit is:
 | 001.003 | Application Shell and Navigation Presentation | Completed |
 | 001.004 | Authentication Screens UI | Completed |
 | 001.005 | Home Screen UI | Implemented |
-| 001.006 | Product Catalogue UI | Implemented |
+| 001.006 | Product Catalogue UI | Accepted — Implementation Complete |
 | 001.007 | Product Details UI | Implemented |
 | 001.008 | Promotional Packages UI | Implemented |
 | 001.009 | Cart Screen UI | Implemented |
@@ -243,7 +243,7 @@ Real API integration remains outside this unit unless explicitly approved.
 | 002.001 | Navigation and Application Shell Interactions | Needs Review |
 | 002.002 | Authentication Form Interactions | Needs Review |
 | 002.003 | Home and Catalogue Browsing State | Needs Review |
-| 002.004 | Product Details and Selection State | Draft |
+| 002.004 | Product Details and Selection State | Partial — Needs Review |
 | 002.005 | Promotional Package Selection State | Draft |
 | 002.006 | Cart Local State and Interactions | Draft |
 | 002.007 | Profile and Address Form Interactions | Draft |
@@ -389,7 +389,8 @@ Planning future units does not authorize their implementation ahead of schedule.
 | Shared error states | Not Started | |
 | App shell and navigation presentation | Completed | Implemented in 001.003; accepted by project owner |
 | Authentication screens | Completed | Implemented in 001.004; accepted by project owner |
-| Home screen UI | Implemented | Implemented in 001.005; awaiting verification and acceptance |
+| Home screen UI | Implemented | Implemented in 001.005; 14/14 widget tests pass; 91/91 full suite pass; static analysis clean; Accepted — Implementation Complete (2026-12-30) |
+| Product catalogue UI | Implemented | Implemented in 001.006; 8/8 widget tests pass; 91/91 full suite pass; static analysis clean; Accepted — Implementation Complete (2026-12-30) |
 | Product details UI | Implemented | Implemented in 001.007; static analysis passes; existing tests pass |
 | Promotional packages UI | Implemented | Implemented in 001.008; static analysis passes; existing tests pass |
 | Cart screen UI | Implemented | Implemented in 001.009; static analysis passes; existing tests pass |

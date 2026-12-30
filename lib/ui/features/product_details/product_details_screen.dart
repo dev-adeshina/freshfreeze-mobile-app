@@ -1,20 +1,32 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_image_container.dart';
+import 'view_models/product_details_view_model.dart';
 
 /// Product details screen for the Fresh Freeze customer application.
 ///
-/// This is a visual, UI-only screen inspired by the approved product
-/// details visual reference (docs/visual_representation/SECOND_SCREEN.md).
-/// All content uses clearly identified mock data. No real API integration,
-/// business behaviour, product selection, quantity modification, cart
-/// operations or backend communication is introduced in Unit 001.
+/// Weight selection and quantity controls are driven by
+/// [ProductDetailsViewModel] through Provider. No cart or backend
+/// behaviour is introduced.
 class ProductDetailsScreen extends StatelessWidget {
   const ProductDetailsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider<ProductDetailsViewModel>(
+      create: (_) => ProductDetailsViewModel(),
+      child: const _ProductDetailsScreenBody(),
+    );
+  }
+}
+
+class _ProductDetailsScreenBody extends StatelessWidget {
+  const _ProductDetailsScreenBody();
 
   @override
   Widget build(BuildContext context) {
@@ -505,6 +517,7 @@ class _WeightSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<ProductDetailsViewModel>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -528,12 +541,16 @@ class _WeightSelector extends StatelessWidget {
           height: 48,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: _weightOptions.length,
+            itemCount: ProductDetailsViewModel.weightOptions.length,
             itemBuilder: (context, index) {
-              final option = _weightOptions[index];
+              final option = ProductDetailsViewModel.weightOptions[index];
               return Padding(
                 padding: const EdgeInsets.only(right: 8),
-                child: _WeightOption(option: option),
+                child: _WeightOption(
+                  value: option,
+                  selected: viewModel.selectedWeight == option,
+                  onTap: () => viewModel.selectWeight(option),
+                ),
               );
             },
           ),
@@ -548,6 +565,7 @@ class _QuantityStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<ProductDetailsViewModel>();
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
@@ -557,11 +575,15 @@ class _QuantityStepper extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _StepperButton(icon: Icons.remove, isActive: false),
+          _StepperButton(
+            icon: Icons.remove,
+            isActive: viewModel.canDecrease,
+            onPressed: viewModel.canDecrease ? viewModel.decreaseQuantity : null,
+          ),
           const SizedBox(width: 8),
-          const Text(
-            '1',
-            style: TextStyle(
+          Text(
+            '${viewModel.quantity}',
+            style: const TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 15,
               fontWeight: FontWeight.w700,
@@ -579,7 +601,11 @@ class _QuantityStepper extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          _StepperButton(icon: Icons.add, isActive: true),
+          _StepperButton(
+            icon: Icons.add,
+            isActive: viewModel.canIncrease,
+            onPressed: viewModel.canIncrease ? viewModel.increaseQuantity : null,
+          ),
         ],
       ),
     );
@@ -587,67 +613,73 @@ class _QuantityStepper extends StatelessWidget {
 }
 
 class _StepperButton extends StatelessWidget {
-  const _StepperButton({required this.icon, required this.isActive});
+  const _StepperButton({
+    required this.icon,
+    required this.isActive,
+    this.onPressed,
+  });
 
   final IconData icon;
   final bool isActive;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 24,
-      height: 24,
-      decoration: BoxDecoration(
-        color: isActive ? AppColors.primaryBlue : AppColors.secondaryText.withValues(alpha: 0.2),
-        shape: BoxShape.circle,
-      ),
-      child: Icon(
-        icon,
-        color: AppColors.white,
-        size: 14,
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        width: 24,
+        height: 24,
+        decoration: BoxDecoration(
+          color: isActive
+              ? AppColors.primaryBlue
+              : AppColors.secondaryText.withValues(alpha: 0.2),
+          shape: BoxShape.circle,
+        ),
+        child: Icon(
+          icon,
+          color: AppColors.white,
+          size: 14,
+        ),
       ),
     );
   }
 }
 
-class _WeightOptionMock {
-  const _WeightOptionMock({required this.value, required this.selected});
-  final String value;
-  final bool selected;
-}
-
-const _weightOptions = <_WeightOptionMock>[
-  _WeightOptionMock(value: '1kg', selected: true),
-  _WeightOptionMock(value: '2kg', selected: false),
-  _WeightOptionMock(value: '5kg', selected: false),
-  _WeightOptionMock(value: '10kg', selected: false),
-];
+// (mock weight options removed; data now lives in ProductDetailsViewModel)
 
 class _WeightOption extends StatelessWidget {
-  const _WeightOption({required this.option});
+  const _WeightOption({
+    required this.value,
+    required this.selected,
+    required this.onTap,
+  });
 
-  final _WeightOptionMock option;
+  final String value;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 56,
-      height: 48,
-      decoration: BoxDecoration(
-        color: option.selected ? AppColors.primaryBlue : AppColors.white,
-        borderRadius: BorderRadius.circular(11),
-        border: option.selected
-            ? null
-            : Border.all(color: AppColors.border),
-      ),
-      child: Center(
-        child: Text(
-          option.value,
-          style: TextStyle(
-            fontFamily: AppTypography.fontFamily,
-            fontSize: 13,
-            fontWeight: option.selected ? FontWeight.w800 : FontWeight.w600,
-            color: option.selected ? AppColors.white : AppColors.navy,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 56,
+        height: 48,
+        decoration: BoxDecoration(
+          color: selected ? AppColors.primaryBlue : AppColors.white,
+          borderRadius: BorderRadius.circular(11),
+          border: selected ? null : Border.all(color: AppColors.border),
+        ),
+        child: Center(
+          child: Text(
+            value,
+            style: TextStyle(
+              fontFamily: AppTypography.fontFamily,
+              fontSize: 13,
+              fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+              color: selected ? AppColors.white : AppColors.navy,
+            ),
           ),
         ),
       ),

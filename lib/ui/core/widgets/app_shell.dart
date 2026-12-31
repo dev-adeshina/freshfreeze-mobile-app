@@ -1,6 +1,9 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/config/app_router.dart';
+import '../../../data/models/product.dart';
 import '../../features/cart/cart_screen.dart';
 import '../../features/catalogue/catalogue_screen.dart';
 import '../../features/catalogue/view_models/catalogue_browsing_view_model.dart';
@@ -68,7 +71,10 @@ class _AppShellState extends State<AppShell> {
           ),
           ChangeNotifierProvider(
             create: (_) => CatalogueBrowsingViewModel(),
-            child: const CatalogueScreen(),
+            child: CatalogueScreen(
+              onProductSelected: (product) =>
+                  _handleCatalogueProductSelection(context, product),
+            ),
           ),
           const CartScreen(),
           const OrdersScreen(),
@@ -91,6 +97,20 @@ class _AppShellState extends State<AppShell> {
             .toList(),
       ),
     );
+  }
+
+  /// 002.004 catalogue-product selection and product-ID handoff.
+  ///
+  /// Receives the selected catalogue product, obtains its stable ID, and
+  /// passes that ID to the 002.001 Product Details navigation action.
+  /// Missing or empty IDs are ignored so navigation never receives an
+  /// invalid identifier.
+  void _handleCatalogueProductSelection(BuildContext context, Product product) {
+    final productId = product.id;
+    if (productId.isEmpty) {
+      return;
+    }
+    GoRouter.of(context).push(AppRoutes.productDetailsPath(productId));
   }
 }
 

@@ -110,7 +110,7 @@ Complete the following sub-units in numerical order. This table is a planning in
 | 002.002 | Authentication Form Interactions | Approved | Partial — Needs Review (commit 3457220) |
 | 002.003 | Home and Catalogue Browsing State | Approved | Partial — Needs Review (commit 7ec90fa) |
 | 002.004 | Product Details and Selection State | Approved | Partial — in progress (commit 8c752aa) |
-| 002.005 | Promotional Package Selection State | Draft | Not Started |
+| 002.005 | Promotional Package Selection State | Approved | Accepted — Technical Implementation Complete (Project Owner acceptance approved 2026-12-31; automated verification passed; manual emulator/device verification outstanding — documented limitation) |
 | 002.006 | Cart Local State and Interactions | Draft | Not Started |
 | 002.007 | Profile and Address Form Interactions | Draft | Not Started |
 | 002.008 | Checkout and Payment Selection State | Draft | Not Started |

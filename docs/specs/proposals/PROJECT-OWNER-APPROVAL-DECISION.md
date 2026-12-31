@@ -1,15 +1,16 @@
 # Project Owner Approval Document — Catalogue to Product Details Navigation Amendment Package
 
-**Status: Consolidated Approval Document — Awaiting Project Owner Decision**
+**Status: Approved with Conditions — Proposed Amendments Accepted (2026-12-30); Implementation Not Authorised**
 
-This document consolidates five proposed amendments for one coordinated Project Owner review. It does not modify, approve, or supersede any canonical specification. The five source proposals remain separate proposal documents and remain labelled **Proposed Amendment — Awaiting Project-Owner Approval**.
+This document consolidates five proposed amendments for one coordinated Project Owner decision. The Project Owner approved the five proposed specification amendments on 2026-12-30, subject to the conditions, boundaries and outstanding decisions recorded in the affected canonical specifications and `ARCHITECTURAL-DECISION-RECORD.md` (`ADR-NAV-001`). This document records that approval outcome; it does not itself modify canonical specifications and does not authorise implementation. The five source proposals remain separate proposal documents and each records the same approval outcome and date in its review record.
 
 | Field | Details |
 |---|---|
 | Document ID | PO-APPROVAL-NAV-001 |
 | Package proposals | PROP-002.001-NAV-001, PROP-002.004-CAT-001, PROP-002.003-CTX-001, PROP-001.007-ID-001, PROP-001.006-BOUND-001 |
 | Date | 2026-12-30 |
-| Status | Awaiting Project Owner Decision |
+| Status | Approved with Conditions — Proposed Amendments Accepted (2026-12-30); Implementation Not Authorised |
+| Approval date | 2026-12-30 |
 | Prepared by | AI assistant, documentation-only |
 
 ---
@@ -140,39 +141,40 @@ These are technical prerequisites, not amendment-approval decisions. Implementat
 
 ## 5. Approval Outcome
 
-Select one outcome. Do not preselect or record an approval outcome in this document before Project Owner review.
+**Confirmed Project Owner decision (2026-12-30):** the five proposed specification amendments were approved on 2026-12-30, subject to the conditions, boundaries and outstanding decisions recorded in the affected canonical specifications and in `ARCHITECTURAL-DECISION-RECORD.md` (`ADR-NAV-001`). This is **specification-amendment approval only** and does **not** authorise implementation.
 
 - [ ] Approved — Proposed Amendments Accepted
-- [ ] Approved with Conditions (conditions stated below)
+- [x] Approved with Conditions (conditions stated below)
 - [ ] Returned for Revision — further proposal changes required
 - [ ] Not Approved
 
 Project Owner decision:
 
 ```text
-
-
+Approved with Conditions — the five proposed specification amendments (PROP-002.001-NAV-001, PROP-002.004-CAT-001, PROP-002.003-CTX-001, PROP-001.007-ID-001, PROP-001.006-BOUND-001) are accepted as approved specification amendments only. This decision does not authorise implementation.
 ```
 
 Conditions or comments:
 
 ```text
-
-
+Approval is subject to the conditions, scope boundaries, implementation prerequisites and outstanding decisions already recorded in the affected canonical specifications and in ADR-NAV-001. No additional conditions are recorded in this approval document, and no unresolved question is claimed to be decided here.
 ```
 
 Date:
 
 ```text
-
-
+2026-12-30
 ```
+
+### Separate architectural approval record
+
+`ARCHITECTURAL-DECISION-RECORD.md` (`ADR-NAV-001`) records **ARCHITECTURE APPROVED — READY FOR SPECIFICATION RECONCILIATION** with architecture approval date **2026-12-30**. The Project Owner approved the architectural decisions in ADR-NAV-001 §14 separately from the five proposed specification amendments above. Architectural approval establishes architecture, ownership boundaries and interfaces; it does **not** authorise implementation.
 
 ---
 
 ## 6. Post-Approval Sequence
 
-If the package is approved, the required sequence is:
+The approval sequence for the amendment package is:
 
 1. Project Owner approves or returns the amendment package.
 2. Approved amendments are reconciled into the relevant canonical specifications.
@@ -180,7 +182,7 @@ If the package is approved, the required sequence is:
 4. Individual implementation authorisation is obtained where required.
 5. Implementation, testing, and acceptance proceed under the approved specifications.
 
-None of these later steps has already occurred. Approval of this document does not authorise implementation.
+The 2026-12-30 approval outcome recorded in §5 establishes step 1, and the approved amendments are reconciled into the affected canonical specifications (step 2). This document does not establish that steps 3–5 have occurred. Approval of this document and the architectural decisions in ADR-NAV-001 does not authorise implementation.
 
 ---
 

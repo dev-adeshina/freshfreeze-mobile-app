@@ -199,19 +199,22 @@ After implementation, verify scroll position and browsing context at supported s
 
 ## 9. Product Details Field-Mapping Recommendation
 
+> **Amendment — Option C (Product Variations and Pack Sizes):** The earlier position below that "no product-specific options exist; keep weight controls as UI state, not product data" is superseded for the data structure only. Product variations and pack sizes are now supported as product data in the shared data layer. This approves the structure and its local interaction contract; it does **not** approve any actual FreshFreeze variation, pack size, default selection, or option-specific pricing. Actual product configurations and pricing rules require separate Project Owner approval.
+
 ### Fields from shared product data
 
 - Product name: use shared product `name`.
 - Product price: use shared product `price`.
 - Product detail/attributes: use shared product `detail` where available.
 - Availability: use shared product `available` to drive an approved availability presentation.
+- Variations and pack sizes (Option C): `Product.variations` may contain `ProductVariation` records with a stable ID, display name, availability state, and associated `PackSize` records (stable ID/value, display label, availability state). Pack sizes belong to individual variations. Products may have multiple variations with distinct pack-size sets, a single variation, or no configured variations/pack sizes. Existing product prices remain unchanged; option selection does not calculate or alter prices until approved pricing rules exist.
 
 ### Fields not available from existing product data
 
 - Product image: no image field exists; use an approved placeholder or asset strategy. Do not invent image URLs.
 - Description: no description field exists; retain clearly identified static content or omit it.
 - Category: no category field exists on the product model; retain a static presentation label or omit it.
-- Weight/options: no product-specific options exist; keep weight controls as UI state, not product data.
+- Actual variation/pack-size configurations: no real product offerings are approved. Keep the structure empty in `ProductRepository` until genuine configurations are approved; do not invent or derive options from names, descriptions, or sample values.
 - Assurance row: static presentation content, not product data.
 - Availability/delivery text: static presentation content, not product data.
 - Related products: no shared data or IDs exist; remain presentation-only and blocked for navigation.
@@ -219,7 +222,9 @@ After implementation, verify scroll position and browsing context at supported s
 
 ### Data receipt and resolution
 
-`ProductDetailsScreen` should accept `required String productId` and resolve the product from the shared data source. `ProductDetailsViewModel` should remain responsible for weight and quantity state only. Product resolution should not be placed in the ViewModel unless a separate approved data-access contract is introduced.
+`ProductDetailsScreen` should accept `required String productId` and resolve the product from the shared data source. `ProductDetailsViewModel` should remain responsible for selected variation, selected pack size, and quantity state only. Product resolution should not be placed in the ViewModel unless a separate approved data-access contract is introduced.
+
+When variations are configured, the screen displays available variations and, for the selected variation, only its available pack sizes. Products without configured variations or without available pack sizes show no empty or misleading option selectors, and no arbitrary default variation or pack size is assigned.
 
 ### Missing or optional information
 
@@ -308,7 +313,7 @@ Product
 - Display available product fields.
 - Missing/invalid/unresolved ID returns `RouteNotFoundScreen`.
 - No fallback to hardcoded sample product.
-- `ProductDetailsViewModel` remains weight and quantity state only.
+- `ProductDetailsViewModel` remains selected variation, selected pack size, and quantity state only.
 
 ### State contract
 
@@ -383,5 +388,7 @@ The architectural recommendations are complete and coherent. The Project Owner h
 **ARCHITECTURE APPROVED — READY FOR SPECIFICATION RECONCILIATION**
 
 Architecture approval date: 2026-12-30.
+
+**Separate approval record:** The Project Owner approved the architectural decisions in §14 on 2026-12-30. This architectural approval is recorded separately from the Project Owner's 2026-12-30 approval of the five proposed specification amendments (`docs/specs/proposals/PROJECT-OWNER-APPROVAL-DECISION.md`). It establishes architecture, ownership boundaries and interfaces only; it does **not** authorise implementation.
 
 This record remains an architectural decision document. It does not authorise implementation. Implementation prerequisites and separate implementation authorisation remain outstanding.

@@ -2,6 +2,10 @@ import 'package:freshfreeze/data/models/product.dart';
 
 /// Local shared product data source. No backend, API, database, or remote
 /// service is used.
+///
+/// Products currently have no approved variation/pack-size configurations, so
+/// [Product.variations] is left empty. Approved configurations can be added
+/// per product without changing identifiers, pricing, or catalogue navigation.
 class ProductRepository {
   const ProductRepository._();
 

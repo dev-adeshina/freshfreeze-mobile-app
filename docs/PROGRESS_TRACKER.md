@@ -11,7 +11,7 @@
 | Current Sub-Unit | 002.003 — Home and Catalogue Browsing State |
 | Current Activity | Unit 002.003 — Home and Catalogue Browsing State: core browsing functionality accepted by Project Owner on 30 December 2026 (Implementation Approved; automated verification passed; manual/context preservation verification outstanding). 36 VM tests and 21 screen tests pass; 147 full-suite tests pass; static analysis clean (one pre-existing info). AC-003, AC-005 and AC-010 not applicable. AC-009 and AC-011 verification outstanding. AC-012 partially verified. Dependencies 001.005 and 001.006 verified. | Unit 002.003 — Outstanding requirements implemented and verified: category filtering, category-name search, combined category/search/sort behaviour, state-driven loading/empty/no-results/available-content states. New widget tests added for category visual feedback, loading, empty, no-results and state transitions. 41 VM tests + 21 screen tests pass; 147 full-suite tests pass; static analysis clean (one pre-existing info). AC-003/AC-005/AC-010 not applicable (no approved filter options). AC-009/AC-011 not empirically verified (GoRouter.push does not navigate in widget-test harness; no runtime verification available). Dependencies 001.005 and 001.006 reconciled as Implemented/Accepted. Awaiting Project Owner review. |
 | Overall Project Status | Preparation and SDD Setup |
-| Last Updated | 2026-12-30 |
+| Last Updated | 2026-12-31 |
 
 ### Status Definitions
 
@@ -243,8 +243,8 @@ Real API integration remains outside this unit unless explicitly approved.
 | 002.001 | Navigation and Application Shell Interactions | Needs Review |
 | 002.002 | Authentication Form Interactions | Needs Review |
 | 002.003 | Home and Catalogue Browsing State | Needs Review |
-| 002.004 | Product Details and Selection State | Partial — Needs Review |
-| 002.005 | Promotional Package Selection State | Draft |
+| 002.004 | Product Details and Selection State | Accepted — Technical Implementation Complete (actual offerings/pricing pending business approval; manual verification outstanding; suggested-item navigation blocked) |
+| 002.005 | Promotional Package Selection State | Accepted — Technical Implementation Complete (Project Owner acceptance Approved and implementation approval Granted 2026-12-31; automated verification Passed: 31 focused package tests, 192 full-suite tests, static analysis 0 errors/0 warnings and 1 pre-existing info in `section_header.dart`; router-owned selection ViewModel disposal corrected 2026-12-31; debug build launch recorded 2026-12-30; manual emulator/device verification Outstanding — documented limitation because 001.008 package screens are preview-only and unreachable from active navigation; future dependent units unblocked with respect to 002.005 acceptance, subject to their own requirements and approvals — 002.006 remains Draft and not authorized) |
 | 002.006 | Cart Local State and Interactions | Draft |
 | 002.007 | Profile and Address Form Interactions | Draft |
 | 002.008 | Checkout and Payment Selection State | Draft |
@@ -410,7 +410,7 @@ This section tracks the major customer-facing application features. It does not 
 | Home | Completed | Not Started | Not Started | Implemented |
 | Product Catalogue | Completed | Not Started | Not Started | Implemented |
 | Product Details | Completed | Not Started | Not Started | Implemented |
-| Promotional Packages | Completed | Not Started | Not Started | Implemented |
+| Promotional Packages | Completed | Accepted (002.005; manual verification outstanding) | Not Started | Implemented |
 | Cart | Completed | Not Started | Not Started | Implemented |
 | Customer Profile | Completed | Not Started | Not Started | Implemented |
 | Address Management | Completed | Not Started | Not Started | Implemented |

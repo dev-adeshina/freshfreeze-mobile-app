@@ -2,12 +2,15 @@ import 'package:freshfreeze/core/theme/app_colors.dart';
 import 'package:freshfreeze/core/theme/app_typography.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/widgets/app_badge.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_image_container.dart';
 import '../../core/widgets/route_not_found_screen.dart';
 import '../../core/widgets/section_header.dart';
+import 'view_models/package_expansion_view_model.dart';
+import 'view_models/package_selection_view_model.dart';
 
 /// Promotional packages listing screen for the Fresh Freeze customer
 /// application.
@@ -22,19 +25,22 @@ class PromotionalPackagesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.paleBlue,
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          children: [
-            const SizedBox(height: 8),
-            const _PackagesHeader(),
-            const SizedBox(height: 16),
-            const _PackageList(),
-            const SizedBox(height: 16),
-            const _EmptyStateExample(),
-          ],
+    return ChangeNotifierProvider<PackageExpansionViewModel>(
+      create: (_) => PackageExpansionViewModel(),
+      child: Scaffold(
+        backgroundColor: AppColors.paleBlue,
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            children: const [
+              SizedBox(height: 8),
+              _PackagesHeader(),
+              SizedBox(height: 16),
+              _PackageList(),
+              SizedBox(height: 16),
+              _EmptyStateExample(),
+            ],
+          ),
         ),
       ),
     );
@@ -46,10 +52,7 @@ class PromotionalPackagesScreen extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class IncludedProductMock {
-  const IncludedProductMock({
-    required this.name,
-    required this.quantity,
-  });
+  const IncludedProductMock({required this.name, required this.quantity});
   final String name;
   final String quantity;
 }
@@ -132,10 +135,7 @@ class _PackagesHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      'Promotional Packages',
-      style: AppTypography.mainTitle,
-    );
+    return Text('Promotional Packages', style: AppTypography.mainTitle);
   }
 }
 
@@ -185,6 +185,9 @@ class _PackageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final expansionViewModel = context.watch<PackageExpansionViewModel>();
+    final isExpanded = expansionViewModel.isExpanded(package.id);
+
     return AppCard(
       padding: EdgeInsets.zero,
       onTap: () {
@@ -255,6 +258,19 @@ class _PackageCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
+                const SizedBox(height: 6),
+                _IncludedProductsToggle(
+                  packageId: package.id,
+                  isExpanded: isExpanded,
+                  onTap: () => expansionViewModel.toggleExpansion(package.id),
+                ),
+                if (isExpanded) ...[
+                  const SizedBox(height: 8),
+                  _ExpandedIncludedProducts(
+                    packageId: package.id,
+                    includedProducts: package.includedProducts,
+                  ),
+                ],
                 const SizedBox(height: 10),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -327,6 +343,117 @@ class _PackageCard extends StatelessWidget {
   }
 }
 
+class _IncludedProductsToggle extends StatelessWidget {
+  const _IncludedProductsToggle({
+    required this.packageId,
+    required this.isExpanded,
+    required this.onTap,
+  });
+
+  final String packageId;
+  final bool isExpanded;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = isExpanded
+        ? 'Hide included products'
+        : 'Show included products';
+    return Semantics(
+      button: true,
+      expanded: isExpanded,
+      label: label,
+      child: InkWell(
+        key: ValueKey<String>('included_products_toggle_$packageId'),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              label,
+              style: AppTypography.supporting.copyWith(
+                fontSize: 11,
+                color: AppColors.primaryBlue,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(width: 4),
+            Icon(
+              isExpanded ? Icons.expand_less : Icons.expand_more,
+              color: AppColors.primaryBlue,
+              size: 16,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ExpandedIncludedProducts extends StatelessWidget {
+  const _ExpandedIncludedProducts({
+    required this.packageId,
+    required this.includedProducts,
+  });
+
+  final String packageId;
+  final List<IncludedProductMock> includedProducts;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: ValueKey<String>('expanded_included_products_$packageId'),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.iceBlue,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        children: [
+          for (final product in includedProducts)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      product.name,
+                      style: AppTypography.supporting.copyWith(
+                        fontSize: 11,
+                        color: AppColors.navy,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      product.quantity,
+                      style: AppTypography.supporting.copyWith(
+                        fontSize: 11,
+                        color: AppColors.primaryBlue,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Empty state example
 // ---------------------------------------------------------------------------
@@ -382,10 +509,7 @@ class _EmptyStateExample extends StatelessWidget {
 /// eligibility, pricing calculations, cart operations or backend
 /// communication is introduced in Unit 001.
 class PromotionalPackageDetailsScreen extends StatelessWidget {
-  const PromotionalPackageDetailsScreen({
-    super.key,
-    required this.packageId,
-  });
+  const PromotionalPackageDetailsScreen({super.key, required this.packageId});
 
   final String packageId;
 
@@ -410,9 +534,7 @@ class PromotionalPackageDetailsScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
             const SizedBox(height: 8),
-            _PackageDetailsHeader(
-              onBack: () => Navigator.of(context).pop(),
-            ),
+            _PackageDetailsHeader(onBack: () => Navigator.of(context).pop()),
             const SizedBox(height: 16),
             _PackageDetailsImage(),
             const SizedBox(height: 16),
@@ -421,6 +543,8 @@ class PromotionalPackageDetailsScreen extends StatelessWidget {
             _IncludedProductsSection(package: package),
             const SizedBox(height: 16),
             _PackagePricingSection(package: package),
+            const SizedBox(height: 16),
+            _PackageSelectionControl(packageId: package.id),
             const SizedBox(height: 16),
             _UnavailableStateExample(),
             const SizedBox(height: 16),
@@ -469,10 +593,7 @@ class _PackageDetailsHeader extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: Text(
-            'Package Details',
-            style: AppTypography.sectionTitle,
-          ),
+          child: Text('Package Details', style: AppTypography.sectionTitle),
         ),
       ],
     );
@@ -545,15 +666,9 @@ class _PackageDetailsInfo extends StatelessWidget {
               ),
               const Spacer(),
               if (!package.available)
-                AppBadge(
-                  label: 'Unavailable',
-                  variant: AppBadgeVariant.error,
-                )
+                AppBadge(label: 'Unavailable', variant: AppBadgeVariant.error)
               else
-                AppBadge(
-                  label: 'Available',
-                  variant: AppBadgeVariant.success,
-                ),
+                AppBadge(label: 'Available', variant: AppBadgeVariant.success),
             ],
           ),
           const SizedBox(height: 10),
@@ -614,10 +729,8 @@ class _IncludedProductsSection extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: package.includedProducts.length,
-            separatorBuilder: (context, index) => const Divider(
-              height: 1,
-              color: AppColors.border,
-            ),
+            separatorBuilder: (context, index) =>
+                const Divider(height: 1, color: AppColors.border),
             itemBuilder: (context, index) {
               final product = package.includedProducts[index];
               return Padding(
@@ -776,6 +889,74 @@ class _PackagePricingSection extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Temporary package selection control (no cart or purchase action)
+// ---------------------------------------------------------------------------
+
+class _PackageSelectionControl extends StatelessWidget {
+  const _PackageSelectionControl({required this.packageId});
+
+  final String packageId;
+
+  @override
+  Widget build(BuildContext context) {
+    final selectionViewModel = context.watch<PackageSelectionViewModel>();
+    final isSelected = selectionViewModel.isSelected(packageId);
+    final label = isSelected ? 'Selected' : 'Select Package';
+
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: label,
+      child: GestureDetector(
+        onTap: () => selectionViewModel.toggleSelection(packageId),
+        child: AppCard(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          child: Container(
+            key: const Key('package_selection_control'),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: isSelected ? AppColors.iceBlue : AppColors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: isSelected ? AppColors.primaryBlue : AppColors.border,
+              ),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  isSelected
+                      ? Icons.check_circle
+                      : Icons.radio_button_unchecked,
+                  color: isSelected
+                      ? AppColors.primaryBlue
+                      : AppColors.secondaryText,
+                  size: 20,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    label,
+                    style: AppTypography.supporting.copyWith(
+                      fontSize: 13,
+                      color: isSelected
+                          ? AppColors.navy
+                          : AppColors.primaryText,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

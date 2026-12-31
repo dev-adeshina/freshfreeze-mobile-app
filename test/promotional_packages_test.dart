@@ -7,13 +7,12 @@ import 'package:go_router/go_router.dart';
 import 'package:freshfreeze/ui/core/widgets/app_card.dart';
 import 'package:freshfreeze/ui/core/widgets/app_image_container.dart';
 import 'package:freshfreeze/ui/features/packages/promotional_packages_screen.dart';
+import 'package:freshfreeze/ui/features/packages/view_models/package_selection_view_model.dart';
+import 'package:provider/provider.dart';
 
 Future<void> pumpApp(WidgetTester tester, GoRouter router) async {
   await tester.pumpWidget(
-    MaterialApp.router(
-      theme: AppTheme.lightTheme,
-      routerConfig: router,
-    ),
+    MaterialApp.router(theme: AppTheme.lightTheme, routerConfig: router),
   );
   await tester.pumpAndSettle();
 }
@@ -87,14 +86,22 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Unavailable state'), findsOneWidget);
-    expect(find.text('This package is currently unavailable for purchase.'), findsOneWidget);
+    expect(
+      find.text('This package is currently unavailable for purchase.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('AC-007 package details and back control', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.lightTheme,
-        home: const PromotionalPackageDetailsScreen(packageId: 'pkg-owambe-pack'),
+        home: ChangeNotifierProvider<PackageSelectionViewModel>.value(
+          value: PackageSelectionViewModel(),
+          child: const PromotionalPackageDetailsScreen(
+            packageId: 'pkg-owambe-pack',
+          ),
+        ),
       ),
     );
     await tester.pumpAndSettle();

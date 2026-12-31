@@ -1,7 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../core/config/app_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -22,7 +19,12 @@ import 'package:freshfreeze/data/models/product.dart';
 /// identified mock data. No real API integration or business behaviour
 /// is introduced in Unit 001.
 class CatalogueScreen extends StatelessWidget {
-  const CatalogueScreen({super.key});
+  const CatalogueScreen({super.key, this.onProductSelected});
+
+  /// Optional presentation callback: reports the selected catalogue product
+  /// without performing navigation. The 002.004 selection/ID handoff owns
+  /// forwarding the stable product ID to the 002.001 navigation layer.
+  final void Function(Product product)? onProductSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -55,9 +57,7 @@ class CatalogueScreen extends StatelessWidget {
               _ProductGrid(
                 products: vm.filteredProducts,
                 itemCount: vm.filteredProducts.length,
-                onProductSelected: (product) {
-                  GoRouter.of(context).push('${AppRoutes.product}/${product.id}');
-                },
+                onProductSelected: onProductSelected,
               ),
           ],
         ),
@@ -370,7 +370,7 @@ class _ProductGrid extends StatelessWidget {
 
   final List<Product> products;
   final int itemCount;
-  final void Function(Product product) onProductSelected;
+  final void Function(Product product)? onProductSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -401,7 +401,9 @@ class _ProductGrid extends StatelessWidget {
           itemBuilder: (context, index) {
             return _ProductCard(
               product: products[index],
-              onTap: () => onProductSelected(products[index]),
+              onTap: onProductSelected == null
+                  ? null
+                  : () => onProductSelected!(products[index]),
             );
           },
         ),
@@ -414,7 +416,7 @@ class _ProductCard extends StatelessWidget {
   const _ProductCard({required this.product, required this.onTap});
 
   final Product product;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {

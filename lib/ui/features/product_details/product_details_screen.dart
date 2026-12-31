@@ -10,17 +10,31 @@ import '../../core/widgets/app_image_container.dart';
 import 'view_models/product_details_view_model.dart';
 
 import 'package:freshfreeze/data/models/product.dart';
+import 'package:freshfreeze/data/models/product_option.dart';
 import 'package:freshfreeze/data/repositories/product_repository.dart';
 
 /// Product details screen for the Fresh Freeze customer application.
 ///
-/// Weight selection and quantity controls are driven by
-/// [ProductDetailsViewModel] through Provider. No cart or backend
+/// Product variation, pack-size selection, and quantity controls are driven
+/// by [ProductDetailsViewModel] through Provider. No cart or backend
 /// behaviour is introduced.
 class ProductDetailsScreen extends StatelessWidget {
-  const ProductDetailsScreen({super.key, required this.productId});
+  const ProductDetailsScreen({
+    super.key,
+    required this.productId,
+    this.variations,
+    this.initialVariationId,
+    this.initialPackSizeId,
+  });
 
   final String productId;
+
+  /// Optional illustrative/approved variation data override for tests.
+  /// Production uses the product's configured variations from
+  /// [ProductRepository].
+  final List<ProductVariation>? variations;
+  final String? initialVariationId;
+  final String? initialPackSizeId;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +43,11 @@ class ProductDetailsScreen extends StatelessWidget {
       return const RouteNotFoundScreen();
     }
     return ChangeNotifierProvider<ProductDetailsViewModel>(
-      create: (_) => ProductDetailsViewModel(),
+      create: (_) => ProductDetailsViewModel(
+        variations: variations ?? product.variations,
+        initialVariationId: initialVariationId,
+        initialPackSizeId: initialPackSizeId,
+      ),
       child: _ProductDetailsScreenBody(product: product),
     );
   }
@@ -39,7 +57,6 @@ class _ProductDetailsScreenBody extends StatelessWidget {
   const _ProductDetailsScreenBody({required this.product});
 
   final Product product;
-
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +71,7 @@ class _ProductDetailsScreenBody extends StatelessWidget {
             const SizedBox(height: 16),
             _ProductIdentityPanel(product: product),
             const SizedBox(height: 16),
-            const _WeightSelector(),
+            const _ProductOptionsSection(),
             const SizedBox(height: 16),
             const _AssuranceRow(),
             const SizedBox(height: 16),
@@ -147,11 +164,7 @@ class _ProductHero extends StatelessWidget {
               ),
             ),
             // Cart button with badge (upper-right)
-            Positioned(
-              top: 12,
-              right: 12,
-              child: _CartControlButton(),
-            ),
+            Positioned(top: 12, right: 12, child: _CartControlButton()),
             // Freshness Guaranteed label (lower-left over image)
             Positioned(
               bottom: 12,
@@ -159,11 +172,7 @@ class _ProductHero extends StatelessWidget {
               child: _FreshnessGuaranteedLabel(),
             ),
             // Image pagination dots + camera control (lower-right over image)
-            Positioned(
-              bottom: 12,
-              right: 12,
-              child: _ImageControls(),
-            ),
+            Positioned(bottom: 12, right: 12, child: _ImageControls()),
           ],
         ),
       ],
@@ -193,11 +202,7 @@ class _CircularControlButton extends StatelessWidget {
           ),
         ],
       ),
-      child: Icon(
-        icon,
-        color: AppColors.navy,
-        size: 20,
-      ),
+      child: Icon(icon, color: AppColors.navy, size: 20),
     );
   }
 }
@@ -209,10 +214,7 @@ class _CartControlButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        _CircularControlButton(
-          icon: Icons.shopping_cart,
-          onPressed: null,
-        ),
+        _CircularControlButton(icon: Icons.shopping_cart, onPressed: null),
         Positioned(
           right: 2,
           top: 2,
@@ -222,10 +224,7 @@ class _CartControlButton extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.primaryBlue,
               shape: BoxShape.circle,
-              border: Border.all(
-                color: AppColors.white,
-                width: 1.5,
-              ),
+              border: Border.all(color: AppColors.white, width: 1.5),
             ),
             child: const Center(
               child: Text(
@@ -465,11 +464,7 @@ class _ProductIdentityPanel extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              Container(
-                width: 2,
-                height: 10,
-                color: AppColors.border,
-              ),
+              Container(width: 2, height: 10, color: AppColors.border),
               const SizedBox(width: 10),
               const Text(
                 'Same-day delivery in Ibadan',
@@ -496,11 +491,7 @@ class _RatingDisplay extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(
-          Icons.star,
-          color: Color(0xFFF4C542),
-          size: 14,
-        ),
+        const Icon(Icons.star, color: Color(0xFFF4C542), size: 14),
         const SizedBox(width: 2),
         const Text(
           '4.8',
@@ -527,31 +518,44 @@ class _RatingDisplay extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Segment 03 — Select Weight
+// Segment 03 — Product options / quantity
 // ---------------------------------------------------------------------------
 
-class _WeightSelector extends StatelessWidget {
-  const _WeightSelector();
+class _ProductOptionsSection extends StatelessWidget {
+  const _ProductOptionsSection();
+
+  static const TextStyle _headingStyle = TextStyle(
+    fontFamily: AppTypography.fontFamily,
+    fontSize: 14,
+    fontWeight: FontWeight.w700,
+    color: AppColors.navy,
+  );
 
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<ProductDetailsViewModel>();
+    final availableVariations = viewModel.variations
+        .where((v) => v.available)
+        .toList(growable: false);
+
+    if (availableVariations.isEmpty) {
+      return const _QuantityStepper();
+    }
+
+    final availablePackSizes = viewModel.selectedVariation == null
+        ? const <PackSize>[]
+        : viewModel.availablePackSizes
+              .where((p) => p.available)
+              .toList(growable: false);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Select Weight',
-              style: TextStyle(
-                fontFamily: AppTypography.fontFamily,
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                color: AppColors.navy,
-              ),
-            ),
-            _QuantityStepper(),
+            const Text('Select Variation', style: _headingStyle),
+            const _QuantityStepper(),
           ],
         ),
         const SizedBox(height: 12),
@@ -559,20 +563,43 @@ class _WeightSelector extends StatelessWidget {
           height: 48,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: ProductDetailsViewModel.weightOptions.length,
+            itemCount: availableVariations.length,
             itemBuilder: (context, index) {
-              final option = ProductDetailsViewModel.weightOptions[index];
+              final variation = availableVariations[index];
               return Padding(
                 padding: const EdgeInsets.only(right: 8),
-                child: _WeightOption(
-                  value: option,
-                  selected: viewModel.selectedWeight == option,
-                  onTap: () => viewModel.selectWeight(option),
+                child: _OptionChip(
+                  label: variation.name,
+                  selected: viewModel.selectedVariation?.id == variation.id,
+                  onTap: () => viewModel.selectVariation(variation.id),
                 ),
               );
             },
           ),
         ),
+        if (availablePackSizes.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          const Text('Select Pack Size', style: _headingStyle),
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 48,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              itemCount: availablePackSizes.length,
+              itemBuilder: (context, index) {
+                final packSize = availablePackSizes[index];
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: _OptionChip(
+                    label: packSize.label,
+                    selected: viewModel.selectedPackSize?.id == packSize.id,
+                    onTap: () => viewModel.selectPackSize(packSize.id),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -596,7 +623,9 @@ class _QuantityStepper extends StatelessWidget {
           _StepperButton(
             icon: Icons.remove,
             isActive: viewModel.canDecrease,
-            onPressed: viewModel.canDecrease ? viewModel.decreaseQuantity : null,
+            onPressed: viewModel.canDecrease
+                ? viewModel.decreaseQuantity
+                : null,
           ),
           const SizedBox(width: 8),
           Text(
@@ -622,7 +651,9 @@ class _QuantityStepper extends StatelessWidget {
           _StepperButton(
             icon: Icons.add,
             isActive: viewModel.canIncrease,
-            onPressed: viewModel.canIncrease ? viewModel.increaseQuantity : null,
+            onPressed: viewModel.canIncrease
+                ? viewModel.increaseQuantity
+                : null,
           ),
         ],
       ),
@@ -654,26 +685,20 @@ class _StepperButton extends StatelessWidget {
               : AppColors.secondaryText.withValues(alpha: 0.2),
           shape: BoxShape.circle,
         ),
-        child: Icon(
-          icon,
-          color: AppColors.white,
-          size: 14,
-        ),
+        child: Icon(icon, color: AppColors.white, size: 14),
       ),
     );
   }
 }
 
-// (mock weight options removed; data now lives in ProductDetailsViewModel)
-
-class _WeightOption extends StatelessWidget {
-  const _WeightOption({
-    required this.value,
+class _OptionChip extends StatelessWidget {
+  const _OptionChip({
+    required this.label,
     required this.selected,
     required this.onTap,
   });
 
-  final String value;
+  final String label;
   final bool selected;
   final VoidCallback onTap;
 
@@ -682,7 +707,8 @@ class _WeightOption extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 56,
+        constraints: const BoxConstraints(minWidth: 56, maxWidth: 160),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         height: 48,
         decoration: BoxDecoration(
           color: selected ? AppColors.primaryBlue : AppColors.white,
@@ -691,7 +717,9 @@ class _WeightOption extends StatelessWidget {
         ),
         child: Center(
           child: Text(
-            value,
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontFamily: AppTypography.fontFamily,
               fontSize: 13,
@@ -795,11 +823,7 @@ class _AssuranceDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 1,
-      height: 20,
-      color: AppColors.border,
-    );
+    return Container(width: 1, height: 20, color: AppColors.border);
   }
 }
 
@@ -954,36 +978,36 @@ class _RelatedProductCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          product.price,
-                          style: const TextStyle(
-                            fontFamily: AppTypography.fontFamily,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.primaryBlue,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      Container(
-                        width: 20,
-                        height: 20,
-                        decoration: BoxDecoration(
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        product.price,
+                        style: const TextStyle(
+                          fontFamily: AppTypography.fontFamily,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
                           color: AppColors.primaryBlue,
-                          shape: BoxShape.circle,
                         ),
-                        child: const Icon(
-                          Icons.add,
-                          color: AppColors.white,
-                          size: 12,
-                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
-                    ],
-                  ),
+                    ),
+                    Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryBlue,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.add,
+                        color: AppColors.white,
+                        size: 12,
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),

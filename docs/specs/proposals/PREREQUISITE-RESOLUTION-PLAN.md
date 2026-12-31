@@ -1,15 +1,17 @@
 # Prerequisite Resolution Plan — Catalogue to Product Details Navigation
 
-**Status: Investigation and Recommendation Document — Awaiting Project Owner Review**
+**Status: Investigation and Recommendation Document — Approval Context Reconciled (2026-12-30)**
 
 This document records the investigation of the five implementation prerequisites for the approved Catalogue-to-Product-Details navigation amendment package. It does not modify any canonical specification, source code, test, tracker, or completion record, and it does not authorise implementation.
+
+> **Approval-history reconciliation (2026-12-30):** The five proposed amendments referenced in this investigation and the architectural decisions in `ARCHITECTURAL-DECISION-RECORD.md` (`ADR-NAV-001`) were approved by the Project Owner on 2026-12-30 (see `PROJECT-OWNER-APPROVAL-DECISION.md`). This document remains the original investigation record; its prerequisite findings, readiness classifications and outstanding questions are preserved as written at investigation time. ADR-NAV-001 §14 records approved architectural decisions for some of these items, while no unresolved question in this document is claimed to be decided here. Neither specification-amendment approval nor architectural approval authorises implementation.
 
 | Field | Details |
 |---|---|
 | Document ID | PREREQ-NAV-001 |
 | Related amendments | PROP-002.001-NAV-001, PROP-002.004-CAT-001, PROP-002.003-CTX-001, PROP-001.007-ID-001, PROP-001.006-BOUND-001 |
 | Date | 2026-12-30 |
-| Status | Awaiting Project Owner Review |
+| Status | Investigation and Recommendation Document — Approval Context Reconciled (2026-12-30) |
 | Prepared by | AI assistant, documentation-only |
 
 ---
@@ -427,3 +429,5 @@ No responsibility is reassigned by this investigation.
 | Product Details data-field mapping | Requires Project Owner Decision for unavailable fields; Requires Implementation for available fields |
 
 **Overall readiness:** Not implementation-ready. The five prerequisites require Project Owner decisions and, where applicable, specification amendments or explicit authorisation before implementation. No implementation is authorised by this document.
+
+**Approval-history note (2026-12-30):** The classifications above are preserved as this investigation's original findings. The Project Owner approved the five specification amendments and the architectural decisions in ADR-NAV-001 §14 on 2026-12-30; those approvals are recorded separately in `PROJECT-OWNER-APPROVAL-DECISION.md` and `ARCHITECTURAL-DECISION-RECORD.md`. This note does not resolve the outstanding questions in §11 or §14, does not mark any implementation requirement verified, and does not authorise implementation.

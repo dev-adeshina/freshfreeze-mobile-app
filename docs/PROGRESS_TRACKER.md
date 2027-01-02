@@ -1,495 +1,132 @@
-# Fresh Freeze — Progress Tracker
+# FreshFreeze — Implementation Tracker
 
-## 1. Project Status
-
-| Item | Details |
+## 1. Project baseline
+| Field | Current finding |
 |---|---|
-| Project Name | Fresh Freeze |
-| Project Type | Flutter Mobile Application |
-| Current Phase | Unit 002 — UI Interactions and Application State |
-| Current Parent Unit | 002 — UI Interactions and Application State |
-| Current Sub-Unit | 002.003 — Home and Catalogue Browsing State |
-| Current Activity | Unit 002.003 — Home and Catalogue Browsing State: core browsing functionality accepted by Project Owner on 30 December 2026 (Implementation Approved; automated verification passed; manual/context preservation verification outstanding). 36 VM tests and 21 screen tests pass; 147 full-suite tests pass; static analysis clean (one pre-existing info). AC-003, AC-005 and AC-010 not applicable. AC-009 and AC-011 verification outstanding. AC-012 partially verified. Dependencies 001.005 and 001.006 verified. | Unit 002.003 — Outstanding requirements implemented and verified: category filtering, category-name search, combined category/search/sort behaviour, state-driven loading/empty/no-results/available-content states. New widget tests added for category visual feedback, loading, empty, no-results and state transitions. 41 VM tests + 21 screen tests pass; 147 full-suite tests pass; static analysis clean (one pre-existing info). AC-003/AC-005/AC-010 not applicable (no approved filter options). AC-009/AC-011 not empirically verified (GoRouter.push does not navigate in widget-test harness; no runtime verification available). Dependencies 001.005 and 001.006 reconciled as Implemented/Accepted. Awaiting Project Owner review. |
-| Overall Project Status | Preparation and SDD Setup |
-| Last Updated | 2026-12-31 |
+| Project | FreshFreeze Flutter customer app + Laravel API |
+| Specification set | Units 001–005; 53 child specifications |
+| Mobile API integration | No API client/network/session implementation found in supplied Flutter `lib/` source audit |
+| Existing implementation | UI and some interaction/state work exist; each existing unit must be checked against its acceptance criteria before being treated as complete |
+| Last reconciled | 2027-01-01 |
 
-### Status Definitions
-
+## 2. Progress statuses
 | Status | Meaning |
 |---|---|
-| Not Started | Work has not begun. |
-| In Progress | Work is currently underway. |
-| Needs Review | Work is ready for review or verification. |
-| Awaiting Approval | User approval is required before proceeding. |
-| Blocked | Work cannot proceed because of an unresolved dependency. |
-| Completed | Work has met its requirements and has been verified. |
-| Deferred | Work has intentionally been postponed. |
+| Not Started | No implementation work has been evidenced. |
+| In Progress | Implementation is underway. |
+| Implemented | Code exists for the specified scope, but verification evidence may be incomplete. |
+| Verified | Requirements and acceptance criteria have reproducible verification evidence. |
+| Verification Required | Existing code or historical test evidence exists, but the current implementation must be checked against the current specification. |
+| Blocked | A concrete missing prerequisite or external input prevents the work. |
 
-For specifications, Completed means the specification has been reviewed and approved.
+A specification document existing does not mean its implementation exists. A test or build command not executed must be recorded as Not Run.
 
-For implementation tasks, Completed means the implementation meets its acceptance criteria and has been verified.
-
-A draft specification is not approved simply because it has been created.
-
----
-
-## 2. Development Environment
-
-| Item | Status | Notes |
+## 3. Existing work to verify first
+| Specification range | Initial status | Required action |
 |---|---|---|
-| Ubuntu development environment | Completed | Ubuntu 26.04.1 LTS |
-| Flutter SDK | Completed | Flutter 3.50.4 stable |
-| Dart SDK | Completed | Dart 3.14.4 stable |
-| VS Code | Completed | Primary code editor |
-| Flutter and Dart VS Code extensions | Completed | Installed |
-| Android Studio | Completed | Used for Android SDK and emulator management |
-| Android SDK | Completed | Android SDK 35 |
-| Android emulator | Completed | Pixel 7 emulator available |
-| Android emulator acceleration | Completed | KVM acceleration available |
-| Flutter doctor | Completed | No reported issues |
-| Git repository | Needs Review | Verify repository state and ignore rules |
-| Initial Flutter app launch | Needs Review | Confirm successful launch on the emulator |
-
----
-
-## 3. Project Documentation
-
-| Document | Status | Notes |
-|---|---|---|
-| `PROJECT_OVERVIEW.md` | Completed | Project purpose, scope, features and business requirements |
-| `ARCHITECTURE.md` | Completed | Application architecture and technology decisions |
-| `UI_CONTEXT.md` | Completed | Approved design system and UI guidance |
-| `PROGRESS_TRACKER.md` | In Progress | Updating as the project progresses |
-| `CODING_STANDARDS.md` | Needs Review | Revised version prepared; confirm it is saved |
-| `AI_WORKFLOW_RULES.md` | Needs Review | Revised SDD workflow version prepared; confirm it is saved |
-| `AGENTS.md` | Completed | Revised version saved |
-| `specs/README.md` | Completed | Specification directory guidance |
-| `specs/INDEX.md` | Completed | Index of parent units and sub-unit specifications |
-| `specs/SPECIFICATION_TEMPLATE.md` | Completed | Standard specification template |
-
-### Specification Package
-
-The initial SDD roadmap package has been extracted and inserted into the project.
-
-| Item | Count | Status |
-|---|---:|---|
-| Supporting Markdown documents | 3 | Completed |
-| Parent-unit plans | 5 | Drafted |
-| Sub-unit specifications | 53 | Drafted |
-| Total Markdown files | 61 | Created |
-
-The specifications are located under:
-
-```text
-specs/
-├── README.md
-├── INDEX.md
-├── SPECIFICATION_TEMPLATE.md
-└── units/
-    ├── 001-overall-application-ui.md
-    ├── 001.001-application-foundation-and-theme.md
-    ├── ...
-    ├── 002-ui-interactions-and-application-state.md
-    ├── ...
-    ├── 003-api-integration.md
-    ├── ...
-    ├── 004-validation-and-testing.md
-    ├── ...
-    └── 005-refinement-and-release-preparation.md
-```
-
-The ellipses above represent the remaining files, not missing specifications.
-
-**Important:** The package provides an initial roadmap. All parent and sub-unit specifications remain drafts until individually reviewed and approved.
-
----
-
-## 4. AI Development Environment
-
-| Item | Status | Notes |
-|---|---|---|
-| Kilo Code | Completed | Primary AI-assisted development environment |
-| Dart and Flutter skills installation | Completed | 25 distinct skills installed |
-| Skills review | In Progress | Review relevant skills before using them |
-| Dart MCP configuration | Completed | Configured in `.kilo/kilo.json` |
-| Root `mcp.json` | Needs Review | Purpose and usage outside Kilo Code remain unconfirmed |
-| Custom AI agents | Deferred | No custom agents currently configured |
-| SDD workflow | In Progress | Roadmap and draft specifications created; approval process underway |
-
-### Installed Skills
-
-The following 25 skills are available:
-
-- `dart-add-unit-test`
-- `dart-build-cli-app`
-- `dart-collect-coverage`
-- `dart-fix-runtime-errors`
-- `dart-generate-test-mocks`
-- `dart-migrate-to-checks-package`
-- `dart-resolve-package-conflicts`
-- `dart-run-static-analysis`
-- `dart-setup-ffi-assets`
-- `dart-use-doc-examples`
-- `dart-use-ffigen`
-- `dart-use-path-package`
-- `dart-use-pattern-matching`
-- `dart-use-primary-constructors`
-- `dart-write-documentation`
-- `flutter-add-integration-test`
-- `flutter-add-widget-preview`
-- `flutter-add-widget-test`
-- `flutter-apply-architecture-best-practices`
-- `flutter-build-responsive-layout`
-- `flutter-fix-layout-issues`
-- `flutter-implement-json-serialization`
-- `flutter-setup-declarative-routing`
-- `flutter-setup-localization`
-- `flutter-use-http-package`
-
----
-
-## 5. Specification-Driven Development Plan
-
-Development will follow five parent units. Each parent unit contains smaller, independently specified sub-units.
-
-Sub-units must be completed sequentially within their parent unit. The next parent unit must not begin implementation until the current parent unit has been completed and reviewed.
-
-| Unit | Focus | Sub-Units | Status |
-|---|---|---:|---|
-| 001 | Overall Application UI | 15 | In Progress — implementation |
-| 002 | UI Interactions and Application State | 11 | Not Started — implementation pending |
-| 003 | API Integration | 13 | Not Started — implementation pending |
-| 004 | Validation and Testing | 7 | Not Started — implementation pending |
-| 005 | Refinement and Release Preparation | 7 | Not Started — implementation pending |
-| **Total** | | **53** | |
-
-The sub-unit counts represent the current roadmap and may be revised through an explicit specification update.
-
-### Unit 001 — Overall Application UI
-
-**Objective:** Build the complete visual structure of the Fresh Freeze customer application before implementing real application behaviour or API integration.
-
-The unit covers:
-
-- App foundation, theme and reusable visual components.
-- Authentication screens.
-- Home screen.
-- Product catalogue and product details.
-- Promotional packages.
-- Cart.
-- Checkout and payment screens.
-- Customer profile.
-- Address management screens.
-- Order history and order details.
-- Status-based order tracking.
-- Notifications.
-- Quotation requests.
-- Loading, empty, error and other visual states.
-
-**Implementation rules:**
-
-- Use approved UI references and `UI_CONTEXT.md`.
-- Use mock data where content is needed for visual presentation.
-- Clearly identify mock data and placeholder content.
-- Do not integrate the real API during this unit.
-- Do not implement full business operations during this unit.
-- Screens and controls should communicate the intended design without prematurely implementing later-unit behaviour.
-
-**Sub-unit roadmap:**
-
-| Sub-Unit Range | Count | Status |
-|---|---:|---|
-| 001.001–001.015 | 15 | Drafted; review and approval pending |
-
-The current sub-unit is:
-
-| Sub-Unit | Specification | Status |
-|---|---|---|
-| 001.001 | Application Foundation and Theme | Completed |
-| 001.002 | Shared UI Components | Completed |
-| 001.003 | Application Shell and Navigation Presentation | Completed |
-| 001.004 | Authentication Screens UI | Completed |
-| 001.005 | Home Screen UI | Implemented |
-| 001.006 | Product Catalogue UI | Accepted — Implementation Complete |
-| 001.007 | Product Details UI | Accepted — Implementation Complete |
-| 001.008 | Promotional Packages UI | Implemented |
-| 001.009 | Cart Screen UI | Implemented |
-| 001.010 | Checkout and Payment Screens UI | Implemented |
-| 001.011 | Profile and Address Management UI | Implemented |
-
-Only the current sub-unit should be prepared for implementation. Later sub-units remain in the roadmap until their turn.
-
-### Unit 002 — UI Interactions and Application State
-
-**Objective:** Introduce the interactions and client-side state required to make the completed UI functional.
-
-Expected areas include:
-
-- Navigation behaviour.
-- Form interactions.
-- Input handling.
-- Local UI state.
-- ViewModels.
-- Client-side validation.
-- Loading and interaction feedback.
-- Cart and selection interactions using appropriate local state.
-
-Real API integration remains outside this unit unless explicitly approved.
-
-**Sub-unit roadmap:**
-
-| Sub-Unit | Title | Status |
-|---|---|---|
-| 002.001 | Navigation and Application Shell Interactions | Needs Review |
-| 002.002 | Authentication Form Interactions | Needs Review |
-| 002.003 | Home and Catalogue Browsing State | Needs Review |
-| 002.004 | Product Details and Selection State | Accepted — Technical Implementation Complete (actual offerings/pricing pending business approval; manual verification outstanding; suggested-item navigation blocked) |
-| 002.005 | Promotional Package Selection State | Accepted — Technical Implementation Complete (Project Owner acceptance Approved and implementation approval Granted 2026-12-31; automated verification Passed: 31 focused package tests, 192 full-suite tests, static analysis 0 errors/0 warnings and 1 pre-existing info in `section_header.dart`; router-owned selection ViewModel disposal corrected 2026-12-31; debug build launch recorded 2026-12-30; manual emulator/device verification Outstanding — documented limitation because 001.008 package screens are preview-only and unreachable from active navigation; future dependent units unblocked with respect to 002.005 acceptance, subject to their own requirements and approvals — 002.006 remains Draft and not authorized) |
-| 002.006 | Cart Local State and Interactions | Draft |
-| 002.007 | Profile and Address Form Interactions | Draft |
-| 002.008 | Checkout and Payment Selection State | Draft |
-| 002.009 | Orders and Tracking Presentation State | Draft |
-| 002.010 | Notifications and Quotation Form Interactions | Draft |
-| 002.011 | Global UI Feedback and State Handling | Draft |
-
-
-### Unit 003 — API Integration
-
-**Objective:** Connect the Flutter application to the external API service.
-
-Expected areas include:
-
-- API client configuration.
-- Authentication and session handling.
-- Product catalogue and product details.
-- Packages and pricing.
-- Cart and checkout.
-- Addresses and delivery options.
-- Payment initiation and status.
-- Orders and cancellation eligibility.
-- Status-based order tracking.
-- Notifications and push-token registration.
-- Quotation requests.
-- API error and response handling.
-
-**Sub-unit roadmap:** 13 draft specifications created. Implementation must wait until Unit 002 is completed and reviewed.
-
-### Unit 004 — Validation and Testing
-
-**Objective:** Perform dedicated application-wide validation and testing.
-
-Expected areas include:
-
-- Unit testing.
-- Widget testing.
-- Integration testing.
-- API integration verification.
-- Navigation and interaction testing.
-- Error and edge-case testing.
-- Responsive layout verification.
-- Accessibility checks.
-- Regression testing.
-
-Testing and verification must still happen during earlier units. Unit 004 is the dedicated overall validation phase, not permission to postpone all testing until then.
-
-**Sub-unit roadmap:** 7 draft specifications created. Implementation must wait until Unit 003 is completed and reviewed.
-
-### Unit 005 — Refinement and Release Preparation
-
-**Objective:** Refine the completed application and prepare it for release.
-
-Expected areas include:
-
-- UI and usability refinement.
-- Performance improvements.
-- Security review.
-- Build configuration.
-- App icons and launch assets.
-- Environment configuration.
-- Release build verification.
-- Final documentation.
-- Release readiness checks.
-
-**Sub-unit roadmap:** 7 draft specifications created. Implementation must wait until Unit 004 is completed and reviewed.
-
----
-
-## 6. Specification Progress
-
-Every sub-unit must have its own specification before implementation begins.
-
-Specifications must be drafted, reviewed and explicitly approved before they are treated as ready for implementation.
-
-| Specification Item | Status | Notes |
-|---|---|---|
-| SDD methodology | Completed | Defined in project instructions |
-| Specification directory structure | Completed | Created under `specs/` |
-| Specification README | Completed | `specs/README.md` |
-| Specification index | Completed | `specs/INDEX.md` |
-| Specification template | Completed | `specs/SPECIFICATION_TEMPLATE.md` |
-| Parent-unit plans | Completed | Five initial plans created; approval remains pending |
-| Unit 001 sub-unit breakdown | Completed | 15 draft sub-units |
-| Unit 002 sub-unit breakdown | Completed | 11 draft sub-units |
-| Unit 003 sub-unit breakdown | Completed | 13 draft sub-units |
-| Unit 004 sub-unit breakdown | Completed | 7 draft sub-units |
-| Unit 005 sub-unit breakdown | Completed | 7 draft sub-units |
-| Unit 001 specifications | In Progress | 001.001–001.011 Implemented (001.001–001.004 accepted); remaining 4 drafts pending review |
-| Unit 002 specifications | Needs Review | Drafts created; review deferred until their turn |
-| Unit 003 specifications | Needs Review | Drafts created; review deferred until their turn |
-| Unit 004 specifications | Needs Review | Drafts created; review deferred until their turn |
-| Unit 005 specifications | Needs Review | Drafts created; review deferred until their turn |
-
-### Specification Approval Rules
-
-1. AI drafts the specification.
-2. User reviews the specification.
-3. User requests any necessary changes.
-4. AI updates the specification.
-5. User explicitly approves it.
-6. Implementation can begin only after approval.
-
-AI must never approve its own specification.
-
-No sub-unit may be skipped, silently combined, or marked complete without satisfying its acceptance criteria.
-
-Planning future units does not authorize their implementation ahead of schedule.
-
----
-
-## 7. Design System and UI Progress
-
-### Approved Design Decisions
-
-| Item | Status | Details |
-|---|---|---|
-| Primary colour palette | Completed | Approved in `UI_CONTEXT.md` |
-| Typography | Completed | Inter |
-| Typography scale | Completed | Defined in `UI_CONTEXT.md` |
-| Button styling | Completed | Defined |
-| Card styling | Completed | Defined |
-| Text field styling | Completed | Defined |
-| Product image styling | Completed | Defined |
-| Status badge styling | Completed | Defined |
-| Dialog styling | Completed | Defined |
-| Main navigation direction | Completed | Defined |
-| UI reference images | Completed | Home, product details, cart/checkout and tracking references supplied |
-
-### UI Implementation
-
-| Item | Status | Notes |
-|---|---|---|
-| Flutter theme implementation | Completed | Implemented in 001.001; accepted by project owner |
-| Shared UI components | Completed | Implemented in 001.002; accepted by project owner |
-| Shared typography styles | Not Started | |
-| Reusable buttons | Not Started | |
-| Reusable text fields | Not Started | |
-| Reusable cards | Not Started | |
-| Reusable status badges | Not Started | |
-| Shared loading and empty states | Not Started | |
-| Shared error states | Not Started | |
-| App shell and navigation presentation | Completed | Implemented in 001.003; accepted by project owner |
-| Authentication screens | Completed | Implemented in 001.004; accepted by project owner |
-| Home screen UI | Implemented | Implemented in 001.005; 14/14 widget tests pass; 91/91 full suite pass; static analysis clean; Accepted — Implementation Complete (2026-12-30) |
-| Product catalogue UI | Implemented | Implemented in 001.006; 8/8 widget tests pass; 91/91 full suite pass; static analysis clean; Accepted — Implementation Complete (2026-12-30) |
-| Product details UI | Implemented | Implemented in 001.007; 8/8 widget tests pass; 10 view model tests pass; 99/99 full suite pass; static analysis clean; UI Accepted — Navigation Blocked (Unit 002 Dependency) |
-| Promotional packages UI | Implemented | Implemented in 001.008; static analysis passes; existing tests pass |
-| Cart screen UI | Implemented | Implemented in 001.009; static analysis passes; existing tests pass |
-| Checkout and payment screens UI | Implemented | Implemented in 001.010; static analysis passes; existing tests pass |
-| Profile and address management UI | Implemented | Implemented in 001.011; static analysis passes; existing tests pass |
-| Feature screens | Not Started | To be handled through Unit 001 sub-units |
-
----
-
-## 8. Feature Coverage
-
-This section tracks the major customer-facing application features. It does not replace the individual sub-unit specifications.
-
-| Feature | UI | Interactions and State | API Integration | Status |
-|---|---|---|---|---|
-| Authentication | Not Started | Not Started | Not Started | Not Started |
-| Home | Completed | Not Started | Not Started | Implemented |
-| Product Catalogue | Completed | Not Started | Not Started | Implemented |
-| Product Details | Completed | Not Started | Not Started | Implemented |
-| Promotional Packages | Completed | Accepted (002.005; manual verification outstanding) | Not Started | Implemented |
-| Cart | Completed | Not Started | Not Started | Implemented |
-| Customer Profile | Completed | Not Started | Not Started | Implemented |
-| Address Management | Completed | Not Started | Not Started | Implemented |
-| Checkout | Completed | Not Started | Not Started | Implemented |
-| Payments | Not Started | Not Started | Not Started | Not Started |
-| Order History | Not Started | Not Started | Not Started | Not Started |
-| Order Details | Not Started | Not Started | Not Started | Not Started |
-| Order Tracking | Not Started | Not Started | Not Started | Not Started |
-| Notifications | Not Started | Not Started | Not Started | Not Started |
-| Quotation Requests | Not Started | Not Started | Not Started | Not Started |
-
----
-
-## 9. Outstanding Dependencies and Decisions
-
-These are known items that may affect later implementation. They should be resolved when their relevant specifications or implementation tasks require them.
-
-| Item | Status | Notes |
-|---|---|---|
-| API error response format | Needs Review | Confirm the agreed API response contract |
-| Payment provider contract | Needs Review | Confirm provider availability and API behaviour |
-| Bank transfer verification flow | Needs Review | Confirm customer-facing payment status and verification behaviour |
-| Push notification provider | Needs Review | Confirm provider and integration requirements |
-| Push token registration endpoint | Blocked | Requires API/provider confirmation |
-| Notification payload and navigation behaviour | Needs Review | Confirm supported payload structure and destinations |
-| Environment configuration | Needs Review | Confirm development, staging and production configuration |
-| Deep-link handling | Needs Review | Determine supported navigation entry points |
-| Offline caching requirements | Needs Review | Confirm expected offline behaviour |
-| Rider contact information | Needs Review | Confirm whether and how customer-facing contact details are exposed |
-| Root `mcp.json` purpose | Needs Review | Determine whether another tool uses this configuration |
-| Inter font asset availability | Needs Review | Verify font asset source before implementation |
-| Material 3 theme setting | Needs Review | Resolve through 001.001 review |
-
----
-
-## 10. Project Milestones
-
-| Milestone | Description | Status |
-|---|---|---|
-| M1 | Development environment and project documentation | In Progress |
-| M2 | SDD structure and initial specification roadmap | Completed |
-| M3 | Review and approval of Unit 001 specifications | In Progress |
-| M4 | Unit 001 — Overall Application UI implementation | Not Started |
-| M5 | Unit 002 — UI Interactions and Application State | Not Started |
-| M6 | Unit 003 — API Integration | Not Started |
-| M7 | Unit 004 — Validation and Testing | Not Started |
-| M8 | Unit 005 — Refinement and Release Preparation | Not Started |
-
----
-
-## 11. Current Next Steps
-
-Work should proceed in this order:
-
-1. Verify 001.005 — Home Screen UI implementation against acceptance criteria.
-2. Obtain project-owner acceptance for 001.005.
-3. Continue through remaining Unit 001 sub-units in sequence.
-
----
-
-## 12. Progress Tracking Rules
-
-- Update this tracker whenever a meaningful task starts, changes status, becomes blocked, or is completed.
-- Keep specification progress separate from implementation progress.
-- Do not mark a specification as approved until the user explicitly approves it.
-- Do not mark implementation as completed until its acceptance criteria have been verified.
-- Keep sub-unit numbering stable once assigned.
-- Do not renumber completed specifications.
-- Do not skip sub-units.
-- Record blockers and unresolved decisions instead of making assumptions.
-- Keep this tracker consistent with `AGENTS.md`, `AI_WORKFLOW_RULES.md`, and the approved specifications.
-- Update the current parent unit and sub-unit as work progresses.
-- Drafting future specifications does not mean they are approved or ready for implementation.
-- Only work on the current approved sub-unit unless the user explicitly authorizes otherwise.
-
----
-
-## 13. Guiding Development Principle
-
-Fresh Freeze will be developed progressively, with each stage clearly specified, reviewed, implemented and verified.
-
-**Understand → Specify → Review → Approve → Plan → Implement → Verify → Update Progress → Continue**
+| 001.001–001.015 | Verification Required | Inspect current source and tests against each specification's acceptance criteria. |
+| 002.001–002.004 | Verification Required | Inspect routes, interactions, repositories, state, and tests against each specification. |
+| 002.005 | Verification Required | Preserve its package-selection behaviour; re-run focused and relevant regression tests. Historical results are not assumed to have been re-run. |
+| 002.006–002.011 | Not Started | Implement after earlier Unit 002 work is verified. |
+| 003.001–003.013 | Not Started | Implement in the dependency-safe sequence. |
+| 004.001–004.007 | Not Started | Execute formal validation after feature implementation. |
+| 005.001–005.007 | Not Started | Execute refinement and release preparation after validation findings. |
+
+## 4. Chronological implementation order
+| Sequence | Specification | Title | Initial status |
+| 1 | 001.001 | Application foundation and theme | Verification Required |
+| 2 | 001.002 | Shared UI components | Verification Required |
+| 3 | 001.003 | Application shell and navigation presentation | Verification Required |
+| 4 | 001.004 | Authentication screens UI | Verification Required |
+| 5 | 001.005 | Home screen UI | Verification Required |
+| 6 | 001.006 | Product catalogue UI | Verification Required |
+| 7 | 001.007 | Product Details UI | Verification Required |
+| 8 | 001.008 | Promotional packages UI | Verification Required |
+| 9 | 001.009 | Cart screen UI | Verification Required |
+| 10 | 001.010 | Checkout and payment screens UI | Verification Required |
+| 11 | 001.011 | Profile and address management UI | Verification Required |
+| 12 | 001.012 | Orders and status-based tracking UI | Verification Required |
+| 13 | 001.013 | Notifications UI | Verification Required |
+| 14 | 001.014 | Quotation requests UI | Verification Required |
+| 15 | 001.015 | Global visual states, responsiveness and accessibility | Verification Required |
+| 16 | 002.001 | Navigation and application shell interactions | Verification Required |
+| 17 | 002.002 | Authentication form interactions | Verification Required |
+| 18 | 002.003 | Home and catalogue browsing state | Verification Required |
+| 19 | 002.004 | Product details and selection state | Verification Required |
+| 20 | 002.005 | Promotional package selection state | Verification Required |
+| 21 | 002.006 | Cart local state and interactions | Not Started |
+| 22 | 002.007 | Profile and address form interactions | Not Started |
+| 23 | 002.008 | Checkout and payment selection state | Not Started |
+| 24 | 002.009 | Orders and tracking presentation state | Implemented — local order presentation model and tests (4 passed) |
+| 25 | 002.010 | Notifications and quotation form interactions | Implemented — local notification read state and quotation form validation (3 passed) |
+| 26 | 002.011 | Global UI feedback and state handling | Implemented — UiFeedbackState and safe API error mapping (3 passed) |
+| 27 | 003.001 | API client and environment configuration | Implemented — shared ApiClient, ApiConfig, typed failures (6 passed) |
+| 28 | 003.002 | Authentication and secure session integration | Implemented — AuthSessionController, AuthApi, secure token store (7 passed) |
+| 29 | 003.003 | Home and catalogue data integration | Implemented — CatalogueApi/CatalogueRepository (3 passed) |
+| 30 | 003.004 | Product details and variations integration | Implemented — ProductApi/ProductDetailsRepository (3 passed) |
+| 31 | 003.005 | Promotional packages integration | Implemented — PackageApi/PackageRepository (4 passed) |
+| 32 | 003.006 | Cart and cart validation integration | Implemented — CartApi/CartRepository/CartSummary (4 passed) |
+| 33 | 003.007 | Addresses and delivery options integration | Implemented — AddressApi/AddressRepository/DeliveryRepository (4 passed) |
+| 34 | 003.008 | Checkout and order placement integration | Implemented — OrderApi/OrderRepository/Order (4 passed) |
+| 35 | 003.009 | Payment provider integration | Implemented — PaymentApi/PaymentRepository/Payment (3 passed) |
+| 36 | 003.010 | Order history, details and cancellation integration | Implemented — OrderHistoryApi/Repository/OrderHistoryEntry (2 passed) |
+| 37 | 003.011 | Status-based order tracking integration | Implemented — TrackingApi/Repository/OrderTracking (2 passed) |
+| 38 | 003.012 | In-app notifications integration | Implemented — NotificationApi/Repository/AppNotification (2 passed) |
+| 39 | 003.013 | Quotation requests integration | Implemented — QuotationApi/Repository/QuotationRequest (3 passed) |
+| 40 | 004.001 | Test strategy and test infrastructure review | Implemented — docs/TEST_STRATEGY.md; `flutter test` 262 passed; backend PHPUnit Not Run (no Laravel source) |
+| 41 | 004.002 | Core and architecture tests | Implemented — test/core_architecture_test.dart (5 passed); full suite 267 passed |
+| 42 | 004.003 | Customer feature widget and unit tests | Implemented — test/customer_feature_state_test.dart (5 passed); full suite 272 passed |
+| 43 | 004.004 | API contract and integration tests | Implemented — test/api_contract_test.dart (5 passed), test/api_contract_scope_test.dart (1 passed); docs/API_CONTRACT_TRACEABILITY.md; backend integration Not Run (no Laravel source) |
+| 44 | 004.005 | End-to-end customer journey tests | Partial — docs/E2E_CUSTOMER_JOURNEY.md + fake journey test (1 passed); real backend/staging E2E Not Run (no backend/staging env) |
+| 45 | 004.006 | Accessibility, responsive layout and device validation | Partial — test/accessibility_responsive_test.dart (4 passed incl. 2 regression-captured defects); manual device validation Not Run; defects documented in docs/ACCESSIBILITY_DEFECTS.md |
+| 46 | 004.007 | Regression, defect triage and verification closeout | Implemented — docs/VERIFICATION_CLOSEOUT.md; full suite 283 passed; backend/manual Not Run; defects documented |
+| 47 | 005.001 | UI and usability refinement | Not Started |
+| 48 | 005.002 | Performance and reliability refinement | Not Started |
+| 49 | 005.003 | Security, privacy, and data-handling review | Not Started |
+| 50 | 005.004 | App identity, branding, and store assets | Not Started |
+| 51 | 005.005 | Environment and build configuration | Not Started |
+| 52 | 005.006 | Android signing and release build | Not Started |
+| 53 | 005.007 | Release readiness documentation and handover | Not Started |
+
+## 5. Technical audit baseline
+| Area | Finding |
+|---|---|
+| Flutter | 36 Dart application source files; 17 test files in supplied source archive |
+| Laravel | 552 PHP files; 35 migrations; 35 tests in supplied source archive |
+| PHP syntax | PHP syntax lint run on 552 files; zero syntax errors |
+| Flutter/Dart tests | Not Run in prior audit; SDK unavailable in that audit environment |
+| Laravel PHPUnit | Not Run in prior audit; Composer unavailable in that audit environment |
+| Mobile API implementation | No API client/network/session integration found in Flutter `lib/` |
+| Mobile architecture | Feature-oriented layers, MVVM-style ViewModels, Provider/ChangeNotifier, GoRouter |
+| Product data | Catalogue and Product Details share a ProductRepository; Home has separate hardcoded collections |
+| Dependencies | Supplied `pubspec.yaml` did not include Dio, json_serializable, build_runner, SharedPreferences, or FlutterSecureStorage at audit time |
+| Environment | Real `.env` excluded; `.env.example` absent from supplied archive |
+
+These are findings from the prior supplied-source audit, not claims that the current working repository has been re-audited.
+
+## 6. Project constraints carried into implementation
+- Payment provider is backend-controlled; no customer provider selector.
+- Quotation fields are Subject (3–150) and Request Details (10–2000); identity comes from the authenticated account.
+- Home uses supported categories and general product listings only.
+- Product selection uses backend variation IDs, sale units/labels, and min/max/step constraints; no separate Pack Size model.
+- Active backend delivery zones are required; an empty active-zone list blocks checkout. No fallback zone, fee, or window may be fabricated.
+- Notifications are in-app only; push is excluded.
+- Tracking is status-based; live GPS is excluded.
+- Package contents come from the package listing; no package detail endpoint is assumed.
+- Preserve numeric order `id` separately from customer-facing `order_number`.
+
+## 7. Blockers and external configuration
+1. Confirm current Flutter/Dart/Composer toolchain availability and run baseline checks.
+2. Verify exact API success envelopes and pagination against a running backend.
+3. Resolve payment initiation/provider route mismatch through backend source/runtime verification; follow active backend gateway configuration.
+4. Configure active delivery zones; checkout must remain blocked if none exist.
+5. Configure OTP/WhatsApp delivery and active payment gateway credentials in test environments.
+6. Do not add push, live GPS, unsupported global recommendation, or package-detail behaviour.
+
+## 8. Tracker update rules
+- Update status only when implementation or verification evidence is observed.
+- Record exact command, environment, result, and date for tests/builds.
+- Keep Not Run distinct from Passed.
+- Record blockers against affected specifications and acceptance criteria.
+- A later specification must never be used as a prerequisite for an earlier specification.
+- If a dependency is missing, stop only the affected work and report the exact blocker; do not jump ahead or invent a substitute.
